@@ -1,0 +1,27 @@
+% Physical 074; printed 66.
+\begin{dssourcepage}{66}{even}
+\noindent 个函数，因此，和每次调用相关的一个重要概念是递归函数运行的“层次”。假设调用该递归函数的主函数为第 0 层，则从主函数调用递归函数为进入第 1 层；从第 $i$ 层递归调用本函数为进入“下一层”，即第 $i+1$ 层。反之，退出第 $i$ 层递归应返回至“上一层”，即第 $i-1$ 层。为了保证递归函数正确执行，系统需设立一个“递归工作栈”作为整个递归函数运行期间使用的数据存储区。每一层递归所需信息构成一个工作记录，其中包括所有的实参、所有的局部变量，以及上一层的返回地址。每进入一层递归，就产生一个新的工作记录压入栈顶。每退出一层递归，就从栈顶弹出一个工作记录，则当前执行层的工作记录必是递归工作栈栈顶的工作记录，称这个记录为“\textbf{活动记录}”。
+\begin{dsfigure}{主函数 main 执行期间运行栈的状态}{fig:ds-runtime-stack}\input{assets/fig-3-9}\end{dsfigure}
+下面以图\,\ref{fig:ds-fact-pushframes} 所示的阶乘函数 Fact(4)为例，介绍递归过程中递归工作栈和活动记录的使用。主函数调用 Fact(4)，当函数运行结束后，控制返回到 RetLoc1，在此处 $n$ 被赋为 24（即 4!）：
+\begin{dsreturnlisting}{RetLoc1}{14}{31}
+\begin{dscode}[fontsize=\dsStackCodeSize,xleftmargin=0bp,vspace=0bp]
+void main( )
+{
+  long n;         //调用Fact (4)时记录进栈
+  n=Fact(4);      //返回地址RetLoc1在赋值语句
+}
+\end{dscode}
+\end{dsreturnlisting}
+\smallskip
+为说明方便起见，将阶乘函数算法改写为：
+\begin{dsreturnlisting}{RetLoc2}{59}{31}
+\begin{dscode}[fontsize=\dsStackCodeSize,xleftmargin=0bp,vspace=0bp]
+long Fact(long n )
+{
+  long temp;
+  if (n==0) return 1;          //活动记录退栈
+  else temp=n*Fact(n-1);       //活动记录进栈
+                               //返回地址RetLoc2在计算语句
+\end{dscode}
+\end{dsreturnlisting}
+\end{dssourcepage}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,font=\fontsize{7.5bp}{8bp}\selectfont]
+\dsophead{26}{3}
+\dsopnode{91}{3}{}
+\dsopnode{130}{3}{$a_{i-1}$}
+\dsopnode{171}{3}{$a_i$}
+\dsopnode{152}{36}{x}
+\draw[dsop arrow] (5,4)--(12,4)--(12,9.5)--(26,9.5);
+\node at (0,0){L};
+\draw[dsop arrow] (51,9.5)--(66,9.5);\draw[dsop arrow] (77,9.5)--(91,9.5);\draw[dsop arrow] (115,9.5)--(130,9.5);\draw[dsop arrow] (153,9.5)--(171,9.5);\draw[dsop arrow] (193,9.5)--(210,9.5);
+\node at (71,9.5){\ldots};\node at (215,9.5){\ldots};
+\draw[dsop arrow] (133,-11) node[left]{p} to[out=50,in=-95] (138,3);
+\node[dsop mark] at (139,-14){1};
+\draw[dsop arrow] (137,42) node[left]{s}--(152,42);
+\node[dsop mark] at (143,37){2};
+\node[dsop mark] at (165,42){3};
+\draw[dsop arrow change] (154,9.5)--(154,36);
+\node[dsop mark] at (160,20){5};
+\draw[dsop arrow change] (176,42)--(176,16);
+\node[dsop mark] at (181,24){4};
+\end{tikzpicture}

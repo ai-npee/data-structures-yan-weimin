@@ -1,0 +1,13 @@
+\begin{dssearchpic}[x=16.2bp,y=15bp]{索引表的最大关键字分别是二十二、四十八、八十六，起始地址为一、七、十三，指向各块的首记录。}
+\foreach \v [count=\i] in {22,12,13,8,9,20,33,42,44,38,24,48,60,58,74,49,86,53}{\dsforestarrayfield{\i}{0}{\v}}
+\foreach \col/\maxv/\first in {8/22/1,9.04/48/7,10.08/86/13}{%
+ \dsforestarrayfield{\col}{3.88}{\maxv}
+ \dsforestarrayfield{\col}{2.88}{\first}
+}
+\draw[ds/link] (8,2.38) .. controls (8,1.25) and (1,2.55) .. (1,.53);
+\draw[ds/link] (9.04,2.38) .. controls (9.04,1.12) and (7,1.55) .. (7,.53);
+\draw[ds/link] (10.08,2.38) .. controls (10.08,1.46) and (13,2.07) .. (13,.53);
+\node[anchor=east] at (7.4,3.88) {最大关键字};
+\node[anchor=east] at (7.4,2.88) {起始地址};
+\node at (9.04,5) {索引表};
+\end{dssearchpic}

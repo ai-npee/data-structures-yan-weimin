@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\scriptsize]
+\foreach \n/\x/\y in {R/37/90,A/12/68,B/37/68,C/60/68,D/0/49,E/20/49,F/60/49,G/44/28,H/60/28,K/74/28}{\dsTreeNode{\n}{\x}{\y}{\n}}
+\foreach \a/\b in {R/A,R/B,R/C,A/D,A/E,C/F,F/G,F/H,F/K}{\dsTreeEdge{\a}{\b}}
+\node[anchor=east] at (94,105){数组下标};
+\foreach \v/\parent[count=\i from 0] in {R/-1,A/0,B/0,C/0,D/1,E/1,F/3,G/6,H/6,K/6}{
+ \begin{scope}[yshift={-9.75*\i bp}]
+ \node at (89,95){\i};
+ \draw (99,90) rectangle ++(31,9.75); \draw (115,90)--++(0,9.75);
+ \node at (107,95){\v}; \node at (122.5,95){\parent};
+ \end{scope}
+}
+\end{tikzpicture}

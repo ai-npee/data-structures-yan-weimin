@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\scriptsize]
+\foreach \s[count=\k from 0] in {lchild,LTag,data,RTag,rchild}{
+\draw ({52*\k},0) rectangle ++(52,17);
+\node at ({52*(\k+.5)},8.5){\s};
+}
+\end{tikzpicture}

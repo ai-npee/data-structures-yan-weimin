@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\scriptsize,>=stealth]
+\foreach \n/\x/\y in {H/31/83,D/12/59,G/47/59,A/2/35,C/21/35,F/39/35,B/30/14,E/47/14}{\dsTreeNode{\n}{\x}{\y}{\n}}
+\foreach \a/\b in {H/D,H/G,D/A,D/C,C/B,G/F,F/E}{\dsTreeEdge{\a}{\b}}
+\foreach \a/\b/\out/\in in {A/B/-65/179,B/C/-25/-15,E/F/-25/-15,G/H/-45/-5}{
+ \draw[dashed,->] (\a) to[out=\out,in=\in,looseness=1.6] (\b);
+}
+\end{tikzpicture}

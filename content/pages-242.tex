@@ -1,0 +1,33 @@
+% Physical page 242; printed page 234.
+\dsforestturn{234}{0}
+\dssortrightopenertrue
+\chapter{排序}\label{ch:ds-sort}
+\dssortrightopenerfalse
+\gdef\dsforesttitle{第\,\thechapter\,章\quad 排序}
+排序是计算机程序设计中的一种重要操作，在很多领域中都有广泛的应用。如各种升学考试的录取工作，日常生活的各类竞赛活动等都离不开排序。排序的一个主要目的是便于查找，从第\,\dscheckedref{ch:ds-search}{7}\,章的讨论中容易看出，有序的顺序表可以采用查找效率较高的折半查找法。又如创建树表（无论是二叉排序树还是 B-树）的过程本身就是一个排序的过程。
+
+人们设计了大量的排序算法以满足不同的需求。例如，著名计算机科学家 D.E.Knuth 在他的巨著《计算机程序设计艺术》第三卷《排序和查找》中，就给出了 25 种排序方法，并且指出，这只不过是现有排序方法的一小部分。本章仅讨论几种典型的、常用的排序方法。读者在学习本章内容时应注意，除了掌握算法本身以外，更重要的是了解该算法在进行排序时所依据的原则，以利于学习和创造更加新的算法。
+\section{基本概念和排序方法概述}\label{sec:ds-sort-overview}
+\subsection{排序的基本概念}\label{sec:ds-sort-basics}
+\begin{dsminorhead}{排序}\end{dsminorhead}
+\textbf{排序}（Sorting）是按关键字的非递减或非递增顺序对一组记录重新进行排列的操作。确切描述如下。
+
+假设含 $n$ 个记录的序列为
+\begin{equation}
+\{R_1,R_2,\cdots,R_n\}\tag{8-1}\label{eq:ds-sort-records}
+\end{equation}
+\noindent 其相应的关键字序列为
+\[
+\{K_1,K_2,\cdots,K_n\}
+\]
+\noindent 需确定 $1,2,\cdots,n$ 的一种排列 $p_1,p_2,\cdots,p_n$，使其相应的关键字满足如下的非递减（或非递增）关系
+\begin{equation}
+K_{p_1}\leq K_{p_2}\leq\cdots\leq K_{p_n}\tag{8-2}\label{eq:ds-sort-order}
+\end{equation}
+\noindent 即使式（\ref{eq:ds-sort-records}）的序列成为一个按关键字有序的序列
+\begin{equation}
+\{R_{p_1},R_{p_2},\cdots,R_{p_n}\}\tag{8-3}\label{eq:ds-sort-ordered-records}
+\end{equation}
+\noindent 这样一种操作称为排序。
+\begin{dsminorhead}{排序的稳定性}\end{dsminorhead}
+当排序记录中的关键字 $K_i$（$i=1,2,\cdots,n$）都不相同时，则任何一个记录的无序序列经排序后得到的结果唯一；反之，当待排序的序列中存在两个或两个以上关键字相等的记录时，则排序

@@ -1,0 +1,56 @@
+% Physical 138; printed 130. Printed function typo InThrending retained.
+\begin{dssourcepage}{130}{even}
+\begin{dslinearalgorithm}{以结点 p 为根的子树中序线索化}{alg:ds-tree-thread-subtree}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 如果 p 非空，左子树递归线索化。
+\dsalgorithmstep 如果 p 的左孩子为空，则给 p 加上左线索，将其 LTag 置为 1，让 p 的左孩子指针指向 pre（前驱）；否则将 p 的 LTag 置为 0。
+\dsalgorithmstep 如果 pre 的右孩子为空，则给 pre 加上右线索，将其 RTag 置为 1，让 pre 的右孩子指针指向 p（后继）；否则将 pre 的 RTag 置为 0。
+\dsalgorithmstep 将 pre 指向刚访问过的结点 p，即 pre = p。
+\dsalgorithmstep 右子树递归线索化。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsTreeCodeSize,vspace=2bp]
+void InThreading(BiThrTree p)
+{//pre是全局变量，初始化时其右孩子指针为空，便于在树的最左点开始建线索
+  if(p)
+  {
+    InThreading(p->lchild);         //左子树递归线索化
+    if(!p->lchild)                 //p的左孩子为空
+    {
+      p->LTag=1;                   //给p加上左线索
+      p->lchild=pre;               //p的左孩子指针指向pre（前驱）
+    }                              //if
+    else p->LTag=0;
+    if(!pre->rchild)               //pre的右孩子为空
+    {
+      pre->RTag=1;                 //给pre加上右线索
+      pre->rchild=p;               //pre的右孩子指针指向p（后继）
+    }                              //if
+    else p->RTag=0;
+    pre=p;                         //保持pre指向p的前驱
+    InThrending(p->rchild);        //右子树递归线索化
+  }
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\begin{dslinearalgorithm}{带头结点的二叉树中序线索化}{alg:ds-tree-thread-whole}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsTreeCodeSize,vspace=2bp]
+void InOrderThreading(BiThrTree &Thrt,BiThrTree T)
+{//中序遍历二叉树T，并将其中序线索化，Thrt指向头结点
+  Thrt=new BiThrNode;             //建头结点
+  Thrt->LTag=0;                   //头结点有左孩子，若树非空，则其左孩子为树根
+  Thrt->RTag=1;                   //头结点的右孩子指针为右线索
+  Thrt->rchild=Thrt;             //初始化时右指针指向自己
+  if(!T) Thrt->lchild=Thrt;       //若树为空，则左指针也指向自己
+  else
+  {
+    Thrt->lchild=T; pre=Thrt;     //头结点的左孩子指向根，pre初值指向头结点
+    InThreading(T);              //调用算法5.7，对以T为根的二叉树进行中序线索化
+    pre->rchild=Thrt;             //算法5.7结束后，pre为最右结点，pre的右线索指向头结点
+    pre->RTag=1;
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dssourcepage}

@@ -1,0 +1,49 @@
+% Physical page 247; printed page 239.
+\dsforestturn{239}{1}
+\begin{dsforestcode}
+      {
+         m=(low+high)/2;                   //折半
+         if(L.r[0].key<L.r[m].key) high=m-1; //插入点在前一子表
+         else low=m+1;                     //插入点在后一子表
+      }                                    //while
+      for(j=i-1;j>=high+1; --j) L.r[j+1]=L.r[j]; //记录后移
+      L.r[high+1]=L.r[0];                   //将 r[0] 即原 r[i]，插入到正确位置
+   }                                       //for
+}
+\end{dsforestcode}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法分析}
+\begin{dsforeststeps}
+\dsforeststep 时间复杂度
+
+从时间上比较，折半查找比顺序查找快，所以就平均性能来说，折半插入排序优于直接插入排序。
+
+折半插入排序所需要的关键字比较次数与待排序序列的初始排列无关，仅依赖于记录的个数。不论初始序列情况如何，在插入第 $i$ 个记录时，需要经过 $\lfloor\log_2 i\rfloor+1$ 次比较，才能确定它应插入的位置。所以当记录的初始排列为正序或接近正序时，直接插入排序比折半插入排序执行的关键字比较次数要少。
+
+折半插入排序的对象移动次数与直接插入排序相同，依赖于对象的初始排列。
+
+在平均情况下，折半插入排序仅减少了关键字间的比较次数，而记录的移动次数不变。因此，折半插入排序的时间复杂度仍为 $O(n^2)$。
+\dsforeststep 空间复杂度
+
+折半插入排序所需附加存储空间和直接插入排序相同，只需要一个记录的辅助空间 \texttt{r[0]}，所以空间复杂度为 $O(1)$。
+\end{dsforeststeps}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法特点}
+\begin{dsforeststeps}
+\dsforeststep 稳定排序。
+\dsforeststep 因为要进行折半查找，所以只能用于顺序结构，不能用于链式结构。
+\dsforeststep 适合初始记录无序、$n$ 较大时的情况。
+\end{dsforeststeps}
+\end{dsalgdetail}
+\end{dsalgorithm}
+\subsection{希尔排序}\label{sec:ds-sort-shell}
+\textbf{希尔排序}（Shell's Sort）又称“缩小增量排序”（Diminishing Increment Sort），是插入排序的一种，因 D.L.Shell 于 1959 年提出而得名。
+
+直接插入排序，当待排序的记录个数较少且待排序序列的关键字基本有序时，效率较高。希尔排序基于以上两点，从“减少记录个数”和“序列基本有序”两个方面对直接插入排序进行了改进。
+\begin{dsalgorithm}{希尔排序}{alg:ds-sort-shell}
+\begin{dsalgdetail}{算法步骤}
+希尔排序实质上是采用分组插入的方法。先将整个待排序记录序列分割成几组，从而减少参与直接插入排序的数据量，对每组分别进行直接插入排序，然后增加每组的数据量，重新分组。这样当经过几次分组排序后，整个序列中的记录“基本有序”时，再对全体记录进行一次直接插入排序。
+
+希尔对记录的分组，不是简单地“逐段分割”，而是将相隔某个“增量”的记录分成一组。
+\begin{dsforestcirc}
+\item 第一趟取增量 $d_1$（$d_1<n$）把全部记录分成 $d_1$ 个组，所有间隔为 $d_1$ 的记录分在同一组，在各个组中进行直接插入排序。

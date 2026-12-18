@@ -1,0 +1,40 @@
+% Physical page 269; printed page 261.
+\dsforestturn{261}{1}
+\noindent 在外排中总共需进行 500 次的读/写。
+
+一般情况下，
+\begin{equation}
+\begin{aligned}
+\text{外部排序所需总的时间}={}&\text{内部排序（产生初始归并段）所需的时间}\ (m\times t_{\mathrm{IS}})+\\
+ &\text{外存信息读写的时间}\ (d\times t_{\mathrm{IO}})+\\
+ &\text{内部归并所需的时间}\ (s\times ut_{\mathrm{mg}})
+\end{aligned}\tag{8-4}\label{eq:ds-sort-external-time}
+\end{equation}
+其中，$t_{\mathrm{IS}}$ 是为得到一个初始归并段进行内部排序所需时间的均值；$t_{\mathrm{IO}}$ 是进行一次外存读/写时间的均值；$ut_{\mathrm{mg}}$ 是对 $u$ 个记录进行内部归并所需时间；$m$ 为经过内部排序之后得到的初始归并段的个数；$s$ 为归并的趟数；$d$ 为总的读/写次数。由此，上例 10\,000 个记录利用 2-路归并进行外排所需总的时间为：
+\[
+10\times t_{\mathrm{IS}}+500\times t_{\mathrm{IO}}+4\times10\,000t_{\mathrm{mg}}
+\]
+其中，$t_{\mathrm{IO}}$ 取决于所用的外存设备，显然，$t_{\mathrm{IO}}$ 较 $t_{\mathrm{mg}}$ 要大得多。因此，提高外排的效率应主要着眼于减少外存信息读写的次数 $d$。
+
+下面来分析 $d$ 和“归并过程”的关系。若对上例中所得的 10 个初始归并段进行 5-路平衡归并（即每一趟将 5 个或 5 个以下的有序子文件归并成一个有序子文件），则从图\,\ref{fig:ds-sort-5merge} 可见，仅需进行二趟归并，外排时总的读/写次数便减至 $2\times100+100=300$，比 2-路归并减少了 200 次的读/写。
+\begin{dsfigure}{5-路平衡归并}{fig:ds-sort-5merge}
+\input{assets/sort/fig-8-17}
+\end{dsfigure}
+可见，对同一文件而言，进行外排时所需读/写外存的次数和归并的趟数 $s$ 成正比。而在一般情况下，对 $m$ 个初始归并段进行 $k$-路平衡归并时，归并的趟数
+\begin{equation}
+s=\lceil\log_k m\rceil\tag{8-5}\label{eq:ds-sort-merge-rounds}
+\end{equation}
+此时，为了减少归并趟数 $s$，可以从以下两个方面进行改进：
+\begin{dsforeststeps}
+\dsforeststep 增加归并段的个数 $k$；
+\dsforeststep 减少初始归并段的个数 $m$。
+\end{dsforeststeps}
+其中，“多路平衡归并”的方法是通过增加归并段的个数来减少对数据的扫描趟数；“置换-选择”的方法是在扫描一遍的前提下，能够得到更长的初始归并段，从而减少了初始归并段的个数。
+
+下面分别就这两个方面讨论之。
+\subsection{多路平衡归并的实现}\label{sec:ds-sort-multiway-merge}
+从式\eqref{eq:ds-sort-merge-rounds} 得知，增加 $k$ 可以减少 $s$，从而减少外存读/写的次数。但是，从下面的讨论中又可发现，单纯增加 $k$ 将导致增加内部归并的时间 $ut_{\mathrm{mg}}$。那么，如何解决这个矛盾呢？
+
+先看 2-路归并。令 $u$ 个记录分布在两个归并段上，按 merge 过程进行归并。每得到归并后的一个记录，仅需一次比较即可，则得到含 $u$ 个记录的归并段需进行 $u-1$ 次比较。
+
+再看 $k$-路归并。令 $u$ 个记录分布在 $k$ 个归并段上，显然，归并后的第一个记录应是 $k$ 个归并段中关键字最小的记录，即应从每个归并段的第一个记录的相互比较中选出最小者，这需要进行

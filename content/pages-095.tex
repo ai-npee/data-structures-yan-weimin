@@ -1,0 +1,26 @@
+% Physical 095; printed 87.
+\begin{dssourcepage}{87}{opening}
+\chapter{串、数组和广义表}\label{ch:ds-strings-arrays-lists}
+计算机上的非数值处理的对象大部分是字符串数据，字符串一般简称为串。串是一种特殊的线性表，其特殊性体现在数据元素是一个字符，也就是说，串是一种内容受限的线性表。由于现今使用的计算机硬件结构是面向数值计算的需要而设计的，在处理字符串数据时比处理整数和浮点数要复杂得多。而且，在不同类型的应用中，所处理的字符串具有不同的特点，要有效地实现字符串的处理，就必须根据具体情况使用合适的存储结构。本章的第一部分主要讨论串的定义、存储结构和基本操作，重点讨论串模式匹配算法。
+
+本章后两部分讨论的多维数组和广义表可以看成是线性表的一种扩充，即线性表的数据元素自身又是一个数据结构。高级语言都支持数组，但在高级语言中，重点介绍数组的使用，而本章重点介绍数组的内部实现，并介绍对于一些特殊的二维数组如何实现压缩存储。最后介绍广义表的基本概念和存储结构。
+\section[串的定义]{串\quad 的\quad 定\quad 义}\label{sec:ds-string-definition}
+\textbf{串}（string）（或\textbf{字符串}）是由零个或多个字符组成的有限序列，一般记为
+\begin{dsStringDisplay}
+\dsmathdisplay{s=\dsStringQuote{a_1a_2\cdots a_n}\qquad(n\geqslant0)}
+\end{dsStringDisplay}
+\noindent 其中，$s$ 是串的名，用双引号括起来的字符序列是串的值；$a_i(1\leqslant i\leqslant n)$ 可以是字母、数字或其他字符；串中字符的数目 $n$ 称为串的\textbf{长度}。零个字符的串称为\textbf{空串}（null string），其长度为零。
+
+串中任意个连续的字符组成的子序列称为该串的\textbf{子串}。包含子串的串相应地称为\textbf{主串}。通常称字符在序列中的序号为该字符在串中的\textbf{位置}。子串在主串中的位置则以子串的第一个字符在主串中的位置来表示。
+
+例如，假设 $a$、$b$、$c$、$d$ 为如下的 4 个串：
+\begin{dsStringExamples}
+$a=$ & \dsLiteralString{BEI}， & $b=$ & \dsLiteralString{JING}\\
+$c=$ & \dsLiteralString{BEIJING}， & $d=$ & \dsLiteralString{BEI JING}
+\end{dsStringExamples}
+\noindent 则它们的长度分别为 3、4、7 和 8；并且 $a$ 和 $b$ 都是 $c$ 和 $d$ 的子串，$a$ 在 $c$ 和 $d$ 中的位置都是 1，而 $b$ 在 $c$ 中的位置是 4，在 $d$ 中的位置则是 5。
+
+称两个串是\textbf{相等}的，当且仅当这两个串的值相等。也就是说，只有当两个串的长度相等，并且各个对应位置的字符都相等时才相等。例如，上例中的串 $a$、$b$、$c$ 和 $d$ 彼此都不相等。
+
+在各种应用中，空格常常是串的字符集合中的一个元素；因而可以出现在其他字符中间。由
+\end{dssourcepage}

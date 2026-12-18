@@ -1,0 +1,35 @@
+% Physical 090; printed 82.
+\begin{dssourcepage}{82}{even}
+\begin{dsalgorithmcontinuation}{alg:ds-dance-partners}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+  {
+    p=GetHead(Mdancers)                 //取男士队头
+    cout<<"The first man to get a partner is: "<< p.name<<endl;
+  }
+}
+\end{dscode}
+\begin{dsalgorithmphase}{算法分析}
+若跳舞者人数总计为 $n$，则此算法的时间复杂度为 $O(n)$。空间复杂度取决于 Mdancers 队列和 Fdancers 队列的长度，二者长度之和不会超过 $n$，因此空间复杂度也同样为 $O(n)$。
+\end{dsalgorithmphase}
+\end{dsalgorithmcontinuation}
+队列在程序设计中也有很多应用，凡是符合先进先出原则的数学模型，都可以用队列。最典型的例子是操作系统中用来解决主机与外设之间速度不匹配问题或多个用户引起的资源竞争问题。
+
+例如，一个局域网上有一台共享的网络打印机，网上每个用户都可以将数据发送给网络打印机进行打印。为了保证能够正常打印，操作系统为网络打印机生成一个“作业队列”，每个申请打印的“作业”应按先后的顺序排队，打印机从作业队列中逐个提取作业进行打印。
+
+这方面的例子很多，在操作系统等后续课程中会涉及大量队列这种数据结构的应用。
+
+在实际应用中，队列应用的例子更是常见，通常用以模拟排队情景。例如，拿汽车加油站来说，通常的结构基本上是：入口和出口为单行道，加油车道可能有若干条。每辆车加油都要经过三段路程，第一段是在入口处排队等候进入加油车道；第二段是在加油车道排队等候加油；第三段是在进入出口处排队等候离开。实际上，这三段都是队列结构。若用算法模拟这个过程，总共需要设置的队列个数应该为加油车道数加上 2。
+\section[小结]{小\qquad 结}\label{sec:ds-stack-queue-summary}
+本章介绍了两种特殊的线性表：栈和队列，主要内容如下。
+\begin{dsparagraphlist}
+\dssummaryitem 栈是限定仅在表尾进行插入或删除的线性表，又称为后进先出的线性表。栈有两种存储表示，顺序表示（顺序栈）和链式表示（链栈）。栈的主要操作是进栈和出栈，对于顺序栈的进栈和出栈操作要注意判断栈满或栈空。
+\dssummaryitem 队列是一种先进先出的线性表。它只允许在表的一端进行插入，而在另一端删除元素。队列也有两种存储表示，顺序表示（循环队列）和链式表示（链队）。队列的主要操作是进队和出队，对于顺序的循环队列的进队和出队操作要注意判断队满或队空。凡是涉及队头或队尾指针的修改都要将其对 MAXQSIZE 求模。
+\dssummaryitem 栈和队列是在程序设计中被广泛使用的两种数据结构，其具体的应用场景都是与其表示方法和运算规则相互联系的。表\,\ref{tab:ds-stack-queue-compare} 分别从逻辑结构、存储结构和运算规则 3 方面对二者进行了比较。
+\end{dsparagraphlist}
+\begin{dstable}{栈和队列的比较}{tab:ds-stack-queue-compare}
+\begin{dsgridtable}{p{80bp}|T|T}
+\dsStackCompareHeader\\ \hline
+\centering\arraybackslash 逻辑结构 & 和线性表一样，数据元素之间存在一对一的关系 & 和线性表一样，数据元素之间存在一对一的关系\\
+\end{dsgridtable}
+\end{dstable}
+\end{dssourcepage}

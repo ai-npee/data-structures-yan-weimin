@@ -1,0 +1,32 @@
+% Physical page 164; printed page 156.
+\dsforestturn{156}{0}
+\noindent 点的信息，把这一结点看成链表的表头，其余结点存放有关边的信息，这样邻接表便由两部分组成：表头结点表和边表。
+\begin{dsforeststeps}
+\dsforeststep \textbf{表头结点表：}由所有表头结点以顺序结构的形式存储，以便可以随机访问任一顶点的边链表。表头结点包括\textbf{数据域}（data）和\textbf{链域}（firstarc）两部分，如图\,\ref{fig:ds-adjlist-fields}（a）所示。其中，数据域用于存储顶点 $v_i$ 的名称或其他有关信息；链域用于指向链表中第一个结点（即与顶点 $v_i$ 邻接的第一个邻接点）。
+\dsforeststep \textbf{边表：}由表示图中顶点间关系的 $2n$ 个边链表组成。边链表中边结点包括\textbf{邻接点域}（adjvex）、\textbf{数据域}（info）和\textbf{链域}（nextarc）三部分，如图\,\ref{fig:ds-adjlist-fields}（b）所示。其中，邻接点域指示与顶点 $v_i$ 邻接的点在图中的位置；数据域存储和边相关的信息，如权值等；链域指示与顶点 $v_i$ 邻接的下一条边的结点。
+\end{dsforeststeps}
+\begin{dsfigure}{表头结点和边结点}{fig:ds-adjlist-fields}
+\input{assets/graph/fig-6-11}
+\end{dsfigure}
+例如，图\,\ref{fig:ds-adjlist-diagrams}（a）和（b）所示分别为图\,\ref{fig:ds-directed-undirected} 中 $G_1$ 和 $G_2$ 的邻接表。
+
+在无向图的邻接表中，顶点 $v_i$ 的度恰为第 $i$ 个链表中的结点数；而在有向图中，第 $i$ 个链表中的结点个数只是顶点 $v_i$ 的出度，为求入度，必须遍历整个邻接表。在所有链表中，其邻接点域的值为 $i$ 的结点的个数是顶点 $v_i$ 的入度。有时，为了便于确定顶点的入度，可以建立一个有向图的逆邻接表，即对每个顶点 $v_i$ 建立一个链接所有进入 $v_i$ 的边的表，例如，图\,\ref{fig:ds-adjlist-diagrams}（c）所示为有向图 $G_1$ 的逆邻接表。
+\begin{dsfigure}{邻接表和逆邻接表}{fig:ds-adjlist-diagrams}
+\input{assets/graph/fig-6-12}
+\end{dsfigure}
+根据上述讨论，要定义一个邻接表，需要先定义其存放顶点的头结点和表示边的边结点。图的邻接表存储结构说明如下：
+\begin{dsgraphlisting}
+\dsforestsourcecodehead{图的邻接表存储表示}
+\begin{dsforestcode}
+    #define MVNum 100              //最大顶点数
+    typedef struct ArcNode         //边结点
+    {
+       int adjvex;                 //该边所指向的顶点的位置
+       struct ArcNode * nextarc;   //指向下一条边的指针
+       OtherInfo info;             //和边相关的信息
+    }ArcNode;
+    typedef struct VNode           //顶点信息
+    {
+       VerTexType data;
+\end{dsforestcode}
+% The data declaration continues on the following leaf.

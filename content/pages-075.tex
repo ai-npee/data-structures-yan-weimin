@@ -1,0 +1,26 @@
+% Physical 075; printed 67.
+\begin{dssourcepage}{67}{odd}
+\begin{dscode}[fontsize=\dsStackCodeSize,xleftmargin=.20\linewidth,vspace=1bp]
+    return temp;               //活动记录退栈
+}
+\end{dscode}
+这里暂忽略局部变量 temp 的入栈和出栈情况。RetLoc2 是递归调用 Fact (n-1)的返回地址，当 Fact(n-1)结束后，返回到 RetLoc2，在此处计算 $n*(n-1)!$，然后将结果赋给临时变量 temp。
+
+主函数执行后依次启动了 5 个函数调用。图\,\ref{fig:ds-fact-pushframes} 所示为每次函数调用时活动记录的进栈情况。主程序外部调用 Fact(4)的活动记录在栈底，Fact (1)调用 Fact (0)进栈的活动记录在栈顶。
+
+递归结束条件出现在函数 Fact(0)的内部，执行 Fact(0)引起了返回语句的执行。退出栈顶的活动记录，返回地址返回到上一层 Fact(1)的调用递归处 RetLoc2，继续执行语句 temp=1*1，接着执行 return temp 又引起新的退栈操作。此退栈过程直至 Fact(4)执行完毕后，将控制权转移给 main 为止，其过程如图\,\ref{fig:ds-fact-popframes} 所示。
+\begin{dsStackFigurePair}{.36}
+\begin{dsfigure}{求解 4!活动记录进栈过程}{fig:ds-fact-pushframes}\input{assets/fig-3-10}\end{dsfigure}
+\dsStackNextFigure{.62}
+\begin{dsfigure}{求解 4!活动记录退栈过程}{fig:ds-fact-popframes}\input{assets/fig-3-11}\end{dsfigure}
+\end{dsStackFigurePair}
+\subsection{递归算法的效率分析}\label{sec:ds-recur-efficiency}
+\begin{dsminorhead}{时间复杂度的分析}
+在算法分析中，当一个算法中包含递归调用时，其时间复杂度的分析可以转化为一个递归方程求解。实际上，这个问题是数学上求解渐近阶的问题，而递归方程的形式多种多样，其求解方法也不一而足。迭代法是求解递归方程的一种常用方法，其基本步骤是迭代地展开递归方程的右端，使之成为一个非递归的和式，然后通过对和式的估计来达到对方程左端（即方程的解）的估计。
+
+下面以阶乘的递归函数 Fact(n)为例，说明通过迭代法求解递归方程来计算时间复杂度的方法。
+
+设 Fact(n)的执行时间是 $T(n)$。此递归函数中语句 if(n==0) return 1;的执行时间是 $O(1)$，递归调用 Fact(n-1)的执行时间是 $T(n-1)$，所以 else return n*Fact(n-1);的执行时间是 $O(1)+T(n-1)$。其中，设两数相乘和赋值操作的执行时间为 $O(1)$，则对某常数 C、D 有如下递归方程：
+\dsmathdisplay{T(n)=\begin{cases}D&n=0\\C+T(n-1)&n\geqslant1\end{cases}}
+\end{dsminorhead}
+\end{dssourcepage}

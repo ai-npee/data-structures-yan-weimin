@@ -1,0 +1,26 @@
+% Physical page 204; printed page 196.
+\dsforestturn{196}{0}
+由此可见，折半查找法在查找成功时进行比较的关键字个数最多不超过树的深度。而判定树的形态只与表记录个数 $n$ 相关，而与关键字的取值无关，具有 $n$ 个结点的判定树的深度为 $\lfloor\log_2 n\rfloor+1$。所以，对于长度为 $n$ 的有序表，折半查找法在查找成功时和给定值进行比较的关键字个数至多为 $\lfloor\log_2 n\rfloor+1$。
+
+如果在图\,\ref{fig:ds-search-tree} 所示的判定树中所有结点的空指针域上加一个指向一个方形结点的指针，如图\,\ref{fig:ds-search-external-tree} 所示。并且，称这些方形结点为判定树的外部结点（与之相对，称那些圆形结点为内部结点），那么折半查找时查找失败的过程就是走了一条从根结点到外部结点的路径，和给定值进行比较的关键字个数等于该路径上内部结点的个数。例如，查找 65 的过程即为走了一条从根到结点 \fbox{$9\sim10$} 的路径。因此，折半查找在查找不成功时和给定值进行比较的关键字个数最多也不超过 $\lfloor\log_2 n\rfloor+1$。
+\begin{dsfigure}{加上外部结点的判定树和查找 65 的过程}{fig:ds-search-external-tree}
+\input{assets/search/fig-7-03}
+\end{dsfigure}
+
+借助于判定树，很容易求得折半查找的平均查找长度。为了讨论方便起见，假定有序表的长度 $n=2^h-1$，则判定树是深度为 $h=\log_2(n+1)$ 的满二叉树。树中层次为 1 的结点有 1 个，层次为 2 的结点有 2 个，$\cdots$，层次为 $h$ 的结点有 $2^{h-1}$ 个。假设表中每个记录的查找概率相等 $\left(P_i=\dfrac{1}{n}\right)$，则查找成功时折半查找的平均查找长度为
+\begin{equation}
+\begin{aligned}
+\mathrm{ASL}&=\sum_{i=1}^n P_i C_i\\
+ &=\frac1n\sum_{j=1}^h j\cdot2^{j-1}\\
+ &=\frac{n+1}{n}\log_2(n+1)-1
+\end{aligned}\tag{7-2}\label{eq:ds-search-binary-asl}
+\end{equation}
+当 $n$ 较大时，可有下列近似结果
+\begin{equation}
+\mathrm{ASL}=\log_2(n+1)-1\tag{7-3}\label{eq:ds-search-binary-asl-limit}
+\end{equation}
+\noindent 因此，折半查找的时间复杂度为 $O(\log_2 n)$。可见，折半查找的效率比顺序查找高，但折半查找只适用于有序表，且限于顺序存储结构。
+
+折半查找的优点是：比较次数少，查找效率高。其缺点是：对表结构要求高，只能用于顺序存储的有序表。查找前需要排序，而排序本身是一种费时的运算。同时为了保持顺序表的有序性，对有序表进行插入和删除时，平均比较和移动表中一半元素，这也是一种费时的运算。因此，折半查找不适用于数据元素经常变动的线性表。
+\end{dsalgdetail}
+\end{dsalgorithm}

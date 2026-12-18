@@ -1,0 +1,28 @@
+% Physical page 174; printed page 166.
+\dsforestturn{166}{0}
+\noindent 路。另一方面，由于 $T$ 是生成树，则在 $T$ 上必存在另一条边 $(u',v')$，其中 $u'\in U$，$v'\in V-U$，且 $u$ 和 $u'$ 之间、$v$ 和 $v'$ 之间均有路径相通。删去边 $(u',v')$，便可消除上述回路，同时得到另一棵生成树 $T'$。因为 $(u,v)$ 的权值不高于 $(u',v')$，则 $T'$ 的权值亦不高于 $T$，$T'$ 是包含 $(u,v)$ 的一棵最小生成树。由此和假设矛盾。
+
+普里姆（Prim）算法和克鲁斯卡尔（Kruskal）算法是两个利用 MST 性质构造最小生成树的算法。下面先介绍普里姆算法。
+\begin{dsminorhead}{普里姆算法}\end{dsminorhead}
+\begin{dsnameditem}{（1）普里姆算法的构造过程}\end{dsnameditem}
+假设 $N=(V,E)$ 是连通网，$TE$ 是 $N$ 上最小生成树中边的集合。
+\begin{dsforestcirc}
+\item $U=\{u_0\}(u_0\in V)$，$TE=\{\}$。
+\item 在所有 $u\in U$，$v\in V-U$ 的边 $(u,v)\in E$ 中找一条权值最小的边 $(u_0,v_0)$ 并入集合 $TE$，同时 $v_0$ 并入 $U$。
+\item 重复\dsforestcircleof{2}，直至 $U=V$ 为止。
+\end{dsforestcirc}
+此时 $TE$ 中必有 $n-1$ 条边，则 $T=(V,TE)$ 为 $N$ 的最小生成树。
+
+图\,\ref{fig:ds-prim-stages} 所示为一个连通网 $G_5$ 从 $v_1$ 开始构造最小生成树的例子。可以看出，普里姆算法逐步增加 $U$ 中的顶点，可称为“\textbf{加点法}”。
+\begin{dsfigure}{普里姆算法构造最小生成树的过程}{fig:ds-prim-stages}
+\input{assets/graph/fig-6-19}
+\end{dsfigure}
+\begin{dsgraphnotice}
+每次选择最小边时，可能存在多条同样权值的边可选，此时任选其一即可。
+\end{dsgraphnotice}
+\begin{dsnameditem}{（2）普里姆算法的实现}\end{dsnameditem}
+假设一个无向网 $G$ 以邻接矩阵形式存储，从顶点 $u$ 出发构造 $G$ 的最小生成树 $T$，要求输出 $T$ 的各条边。为实现这个算法需附设一个辅助数组 closedge，以记录从 $U$ 到 $V-U$ 具有最小权值的边。对每个顶点 $v_i\in V-U$，在辅助数组中存在一个相应分量 closedge[i-1]，它包括两个域：lowcost 和 adjvex，其中 lowcost 存储最小边上的权值，adjvex 存储最小边在 $U$ 中的那个顶点。显然，$\text{closedge[i-1].lowcost}=\operatorname{Min}\{\operatorname{cost}(u,v_i)\mid u\in U\}$，其中 $\operatorname{cost}(u,v_i)$ 表示赋于边 $(u,v_i)$ 的权。
+\begin{dsgraphlisting}
+\begin{dsforestcode}
+    //辅助数组的定义，用来记录从顶点集 U 到 V-U 的权值最小的边
+\end{dsforestcode}

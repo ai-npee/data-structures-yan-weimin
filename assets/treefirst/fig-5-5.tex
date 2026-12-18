@@ -1,0 +1,4 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,font=\fontsize{7.8bp}{9bp}\selectfont,line width=.54bp]
+\foreach \nm/\x/\y/\v in {R/30/0/$-$,X/13/26/$+$,Y/48/26/{$/$},A/4/50/a,B/22/50/$*$,E/40/50/e,F/58/50/f,C/16/71/b,D/34/71/$-$,L/28/93/c,M/46/93/d}{\dsTreeNode{\nm}{\x}{\y}{\v}}
+\foreach \p/\q in {R/X,R/Y,X/A,X/B,Y/E,Y/F,B/C,B/D,D/L,D/M}{\dsTreeEdge{\p}{\q}}
+\end{tikzpicture}

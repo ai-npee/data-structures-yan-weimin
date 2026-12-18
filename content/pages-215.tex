@@ -1,0 +1,21 @@
+% Physical page 215; printed page 207.
+\dsforestturn{207}{1}
+\noindent 就平衡了。由此，可以对树做一个向左逆时针“旋转”的操作，令结点\dssearchstonenumber{24}为根，而结点\dssearchstonenumber{13}为它的左子树，此时，结点\dssearchstonenumber{13}和\dssearchstonenumber{24}的平衡因子都为 0，而且仍保持二叉排序树的特性，如图\,\ref{fig:ds-search-avl-construction}（d）～（e）所示。
+\par\indent （3）在继续插入 90 和 53 之后，结点\dssearchstonenumber{37}的 BF 值由 $-1$ 变成 $-2$，排序树中出现了新的不平衡现象，需进行调整。但此时由于是结点\dssearchstonenumber{53}插在结点\dssearchstonenumber{90}的左子树上，因此不能如上做简单调整。离插入结点最近的最小不平衡子树是以结点\dssearchstonenumber{37}为根的子树。这时，必须以\dssearchstonenumber{53}作为根结点，而使\dssearchstonenumber{37}成为它的左子树的根，\dssearchstonenumber{90}成为它的右子树的根。这好比对树做了两次“旋转”操作，先向右顺时针旋转，后向左逆时针旋转（见图\,\ref{fig:ds-search-avl-construction}（f）～（h）），使二叉排序树由不平衡转化为平衡。
+
+一般情况下，假设最小不平衡子树的根结点为 A，则失去平衡后进行调整的规律可归纳为下列 4 种情况。
+\begin{dsforeststeps}
+\dsforeststep \textbf{LL 型}：由于在 A 左子树根结点的左子树上插入结点，A 的平衡因子由 1 增至 2，致使以 A 为根的子树失去平衡，则需进行一次向右的顺时针旋转操作，如图\,\ref{fig:ds-search-avl-ll} 所示。
+\begin{dsfigure}{LL 型调整操作示意图}{fig:ds-search-avl-ll}
+\input{assets/search/fig-7-13}
+\end{dsfigure}
+图\,\ref{fig:ds-search-avl-ll-samples} 所示为两个 LL 型调整的实例。
+\begin{dsfigure}{LL 型调整示例}{fig:ds-search-avl-ll-samples}
+\input{assets/search/fig-7-14}
+\end{dsfigure}
+\dsforeststep \textbf{RR 型}：由于在 A 的右子树根结点的右子树上插入结点，A 的平衡因子由 $-1$ 变为 $-2$，致使以 A 为根结点的子树失去平衡，则需进行一次向左的逆时针旋转操作，如图\,\ref{fig:ds-search-avl-rr} 所示。
+\begin{dsfigure}{RR 型调整操作示意图}{fig:ds-search-avl-rr}
+\input{assets/search/fig-7-15}
+\end{dsfigure}
+图\,\ref{fig:ds-search-avl-rr-samples} 所示为两个 RR 型调整的实例。
+\end{dsforeststeps}

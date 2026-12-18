@@ -1,0 +1,24 @@
+% Physical page 161; printed page 153.
+\dsforestturn{153}{1}
+\dsadtoperation{PutVex(\&G,v,value);}{图 $G$ 存在，$v$ 是 $G$ 中某个顶点。}{对 $v$ 赋值 value。}
+\dsadtoperation{FirstAdjVex(G,v)}{图 $G$ 存在，$v$ 是 $G$ 中某个顶点。}{返回 $v$ 的第一个邻接顶点。若 $v$ 在 $G$ 中没有邻接顶点，则返回“空”。}
+\dsadtoperation{NextAdjVex(G,v,w)}{图 $G$ 存在，$v$ 是 $G$ 中某个顶点，$w$ 是 $v$ 的邻接顶点。}{返回 $v$ 的（相对于 $w$ 的）下一个邻接顶点。若 $w$ 是 $v$ 的最后一个邻接点，则返回“空”。}
+\dsadtoperation{InsertVex(\&G,v)}{图 $G$ 存在，$v$ 和图中顶点有相同特征。}{在图 $G$ 中增添新顶点 $v$。}
+\dsadtoperation{DeleteVex(\&G,v)}{图 $G$ 存在，$v$ 是 $G$ 中某个顶点。}{删除 $G$ 中顶点 $v$ 及其相关的弧。}
+\dsadtoperation{InsertArc(\&G,v,w)}{图 $G$ 存在，$v$ 和 $w$ 是 $G$ 中两个顶点。}{在 $G$ 中增添弧 $\langle v,w\rangle$，若 $G$ 是无向图，则还增添对称弧 $\langle w,v\rangle$。}
+\dsadtoperation{DeleteArc(\&G,v,w)}{图 $G$ 存在，$v$ 和 $w$ 是 $G$ 中两个顶点。}{在 $G$ 中删除弧 $\langle v,w\rangle$，若 $G$ 是无向图，则还删除对称弧 $\langle w,v\rangle$。}
+\dsadtoperation{DFSTraverse(G)}{图 $G$ 存在。}{对图进行深度优先遍历，在遍历过程中对每个顶点访问一次。}
+\dsadtoperation{BFSTraverse(G)}{图 $G$ 存在。}{对图进行广度优先遍历，在遍历过程中对每个顶点访问一次。}
+\noindent\textbf{\}ADT Graph}
+\end{dsgraphadt}
+\section{图的存储结构}\label{sec:ds-graph-storage}
+由于图的结构比较复杂，任意两个顶点之间都可能存在联系，因此无法以数据元素在存储区中的物理位置来表示元素之间的关系，即图没有顺序存储结构，但可以借助二维数组来表示元素之间的关系，即邻接矩阵表示法。另一方面，由于图的任意两个顶点间都可能存在关系，因此，用链式存储表示图是很自然的事，图的链式存储有多种，有邻接表、十字链表和邻接多重表，应根据实际需要的不同选择不同的存储结构。
+\subsection{邻接矩阵}\label{sec:ds-graph-adjacency-matrix}
+\begin{dsminorhead}{邻接矩阵表示法}\end{dsminorhead}
+\textbf{邻接矩阵}（Adjacency Matrix）是表示顶点之间相邻关系的矩阵。设 $G(V,E)$ 是具有 $n$ 个顶点的图，则 $G$ 的邻接矩阵是具有如下性质的 $n$ 阶方阵
+\begin{equation*}
+A[i][j]=\begin{cases}
+1&\text{若 }\langle v_i,v_j\rangle\text{ 或 }(v_i,v_j)\in E\\
+0&\text{反之}
+\end{cases}
+\end{equation*}

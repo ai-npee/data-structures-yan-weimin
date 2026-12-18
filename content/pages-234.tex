@@ -1,0 +1,39 @@
+% Physical page 234; printed page 226.
+\dsforestturn{226}{0}
+\begin{dsforestcode}
+{//在散列表 HT 中查找关键字为 key 的元素，若查找成功，返回散列表的单元标号，否则返回-1
+   H0=H(key);                              //根据散列函数 H(key) 计算散列地址
+   if(HT[H0].key==NULLKEY) return -1;      //若单元 H0 为空，则所查元素不存在
+   else if(HT[H0].key==key) return H0;     //若单元 H0 中元素的关键字为 key，则查找成功
+   else
+   {
+      for(i=1;i<m;++i)
+      {
+         Hi=(H0+i)%m;                      //按照线性探测法计算下一个散列地址 Hi
+         if(HT[Hi].key==NULLKEY) return -1; //若单元 Hi 为空，则所查元素不存在
+         else if(HT[Hi].key==key) return Hi; //若单元 Hi 中元素的关键字为 key，则查找成功
+      }                                    //for
+      return -1;
+   }                                       //else
+}
+\end{dsforestcode}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法分析}
+从散列表的查找过程可见：
+\begin{dsforeststeps}
+\dsforeststep 虽然散列表在关键字与记录的存储位置之间建立了直接映像，但由于“冲突”的产生，使得散列表的查找过程仍然是一个给定值和关键字进行比较的过程。因此，仍需以平均查找长度作为衡量散列表查找效率的量度。
+\dsforeststep 查找过程中需和给定值进行比较的关键字的个数取决于三个因素：散列函数、处理冲突的方法和散列表的装填因子。
+
+散列表的\textbf{装填因子 $\alpha$} 定义为
+\[
+\alpha=\frac{\text{表中填入的记录数}}{\text{散列表的长度}}
+\]
+$\alpha$ 标志散列表的装满程度。直观地看，$\alpha$ 越小，发生冲突的可能性就越小；反之，$\alpha$ 越大，表中已填入的记录越多，再填记录时，发生冲突的可能性就越大，则查找时，给定值需与之进行比较的关键字的个数也就越多。
+\dsforeststep 散列函数的“好坏”首先影响出现冲突的频繁程度。但一般情况下认为：凡是“均匀的”散列函数，对同一组随机的关键字，产生冲突的可能性相同，假如所设定的散列函数是“均匀”的，则影响平均查找长度的因素只有两个——处理冲突的方法和装填因子 $\alpha$。
+
+表\,\ref{tab:ds-hash-asl} 给出了在等概率情况下，采用几种不同方法处理冲突时，得到的散列表查找成功和查找失败时的平均查找长度，证明过程从略。
+\begin{dstable}{用几种不同方法处理冲突时散列表的平均查找长度}{tab:ds-hash-asl}
+\input{assets/hash/table-7-3}
+\end{dstable}
+\dsforeststep 从表\,\ref{tab:ds-hash-asl} 可以看出，散列表的平均查找长度是 $\alpha$ 的函数，而不是记录个数 $n$ 的函数。由
+\end{dsforeststeps}

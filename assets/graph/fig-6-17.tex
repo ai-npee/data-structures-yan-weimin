@@ -1,0 +1,24 @@
+\begin{dsgraphpic}[x=10.9bp,y=9.5bp,ds/node/.append style={minimum size=9.5bp}]{三幅原图依次是无向图 G4，深度优先搜索过程，广度优先搜索过程。大圆为访问的顶点，小圆展示已访问的邻接点；实箭头表示访问方向，虚箭头表示回溯。}
+\dsgraphgroup{0,-1.8}{
+ \dsgraphvertices{a/4.3/0/\dsgraphv1,b/1.45/-1.35/\dsgraphv2,c/7.12/-1.35/\dsgraphv3,d/0/-3.05/\dsgraphv4,e/2.9/-3.05/\dsgraphv5,f/5.65/-3.05/\dsgraphv6,g/8.55/-3.05/\dsgraphv7,h/4.02/-4.85/\dsgraphv8}
+ \dsgraphlinks{a/b,a/c,b/d,b/e,c/f,c/g,f/g,d/h,e/h}
+ \node at (2.16,-.15) {$G_4$};
+ \node at (4.25,-6.18) {（a）无向图 $G_4$};}
+\dsgraphgroup{10.6,.1}{
+ \dsgraphvertices{a/3.7/0/\dsgraphv1,b/1.55/-1.95/\dsgraphv2,c/5.93/-1.95/\dsgraphv3,d/1.52/-3.55/\dsgraphv4,e/5.97/-3.55/\dsgraphv6,f/3.02/-5.14/\dsgraphv8,g/7.42/-5.14/\dsgraphv7,h/4.45/-6.67/\dsgraphv5,j/-.06/-3.47/1,k/3.17/-3.47/5,l/4.31/-3.47/1,m/7.48/-3.47/7,n/.18/-4.9/2,o/1.64/-6.6/4,p/4.5/-4.9/3,q/3.09/-8.23/2,r/5.74/-8.23/8}
+ \dsgrapharrows{a/b,a/c,b/d,d/f,f/h,c/e,e/g}
+ \dsgraphlinks{b/j,b/k,c/l,c/m,d/n,e/p,f/o,h/q,h/r}
+ \draw[ds/link,dashed] (h) to[bend right=19] (f);
+ \draw[ds/link,dashed] (f) to[bend right=23] (d);
+ \draw[ds/link,dashed] (k) to[bend right=33] (b);
+ \draw[ds/link,dashed] (b) -- (c);
+ \draw[ds/link,dashed] (g) to[bend right=24] (e);
+ \draw[ds/link,dashed] (m) to[bend right=26] (c);
+ \draw[ds/link,dashed] (c) to[bend right=31] (a);
+ \node at (3.85,-8.09-1.0) {（b）深度优先搜索的过程};}
+\dsgraphgroup{21.4,-1.0}{
+ \dsgraphvertices{a/5.3/0/\dsgraphv1,b/3.2/-1.82/\dsgraphv2,c/7.42/-1.82/\dsgraphv3,d/1.45/-3.35/\dsgraphv4,e/4.6/-3.35/\dsgraphv5,f/7.52/-3.35/\dsgraphv6,g/8.93/-3.35/\dsgraphv7,h/.22/-4.95/\dsgraphv8,i/3.19/-4.11/1,j/6.02/-4.11/1,k/2.64/-5.68/2,l/3.94/-5.68/2,m/5.23/-5.68/8,n/6.57/-5.68/3,o/7.75/-5.68/7,p/8.91/-5.68/3,q/10.24/-5.68/6,r/-.94/-6.92/4,s/1.47/-6.92/5}
+ \dsgrapharrows{a/b,a/c,b/d,b/e,c/f,c/g,d/h}
+ \dsgraphlinks{b/i,c/j,d/k,e/l,e/m,f/n,f/o,g/p,g/q,h/r,h/s}
+ \node at (4.63,-8.09) {（c）广度优先搜索的过程};}
+\end{dsgraphpic}

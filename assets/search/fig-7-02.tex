@@ -1,0 +1,6 @@
+\begin{dssearchpic}[x=15bp,y=10.8bp]{十一项判定树的根结点为六。虚线箭头指示查找二十七时比较的结点六、三、四。四条横虚线标出比较次数一至四。}
+\dssearchdecisiontree
+\draw[dashed,ds/link] ([yshift=3bp]n6.west) -- ([yshift=3bp]n3.north east);
+\draw[dashed,ds/link] ([xshift=2bp]n3.south) -- ([yshift=2bp]n4.north west);
+\foreach \xx/\yy/\i in {7.4/0/1,10/-2.2/2,11.8/-4.4/3,12.8/-6.6/4}{\draw[dashed] (\xx,\yy) -- ++(5,0) node[right] {比较\i 次};}
+\end{dssearchpic}

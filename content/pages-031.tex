@@ -1,0 +1,34 @@
+% Physical 031; printed 23.
+\begin{dssourcepage}{23}{odd}
+\begin{dsnoteresume}
+\noindent 于一元多项式的运算可以看作是线性表的合并，合并过程需要不断地进行元素的插入操作。其他如求线性表的拆分、复制等操作也都可以利用上述基本操作的组合来实现。
+\begin{dsparagraphlist}
+\setcounter{dsparagraphitem}{2}
+\dssummaryitem 对于不同的应用，基本操作的接口可能不同。例如，案例\,\ref{case:linear-sparse-polynomial} 的删除操作，如果要求删除图书表中 ISBN 为 $x$ 的图书，首先需要根据 $x$ 确定该图书在线性表中的位置，然后再利用 ListDelete(\&L,i)基本操作将该种图书记录从表中删除。
+\dssummaryitem 由抽象数据类型定义的线性表，可以根据实际所采用的存储结构形式，进行具体的表示和实现。
+\end{dsparagraphlist}
+\end{dsnoteresume}
+\section{线性表的顺序表示和实现}\label{sec:linear-sequential}
+\subsection{线性表的顺序存储表示}\label{sec:linear-seq-storage-subs}
+线性表的顺序表示指的是用一组地址连续的存储单元依次存储线性表的数据元素，这种表示也称作线性表的顺序存储结构或顺序映像。通常，称这种存储结构的线性表为\textbf{顺序表}（Sequential List）。其特点是，逻辑上相邻的数据元素，其物理次序也是相邻的。
+
+假设线性表的每个元素需占用 $l$ 个存储单元，并以所占的第一个单元的存储地址作为数据元素的存储起始位置。则线性表中第 $i+1$ 个数据元素的存储位置 $\mathrm{LOC}(a_{i+1})$ 和第 $i$ 个数据元素的存储位置 $\mathrm{LOC}(a_i)$ 之间满足下列关系：
+\begin{dscompactdisplays}
+\dsmathdisplay{\mathrm{LOC}(a_{i+1})=\mathrm{LOC}(a_i)+l}
+一般来说，线性表的第 $i$ 个数据元素 $a_i$ 的存储位置为：
+\dsmathdisplay{\mathrm{LOC}(a_i)=\mathrm{LOC}(a_1)+(i-1)\times l}
+\end{dscompactdisplays}
+\begin{dspreviewcolumns}
+\noindent 式中，$\mathrm{LOC}(a_1)$ 是线性表的第一个数据元素 $a_1$ 的存储位置，通常称作线性表的起始位置或\textbf{基地址}，表中相邻的元素 $a_i$ 和 $a_{i+1}$ 的存储位置 $\mathrm{LOC}(a_i)$ 和 $\mathrm{LOC}(a_{i+1})$ 是相邻的。每一个数据元素的存储位置都和线性表的起始位置相差一个常数，这个常数和数据元素在线性表中的位序成正比（见图\,\ref{fig:ds-seq-storage}）。由此，只要确定了存储线性表的起始位置，线性表中任一数据元素都可随机存取，所以线性表的顺序存储结构是一种\textbf{随机存取}的存储结构。
+
+由于高级程序设计语言中的数组类型也有随机存取的特性，因此，通常都用数组来描述数据结构中的顺序存储结构。在此，由于线性表的长度可变，且所需最大存储空间随问题不同而不同，则在 C 语言中可用动态分配的一维数组表示线性表，描述如下：
+\dsnextpreview
+\begin{dsfigure}{线性表的顺序存储结构示意图}{fig:ds-seq-storage}\resizebox{.98\linewidth}{!}{\input{assets/fig-2-2}}\end{dsfigure}
+\end{dspreviewcolumns}
+\begin{dscode}[baselinestretch=.90,vspace=1bp]
+//- - - - - 顺序表的存储结构- - - - -
+#define MAXSIZE 100            //顺序表可能达到的最大长度
+typedef struct
+{
+\end{dscode}
+\end{dssourcepage}

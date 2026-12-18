@@ -1,0 +1,39 @@
+% Physical page 149; printed page 141.
+\dsforestturn{141}{1}
+由于每个哈夫曼编码是变长编码，因此使用一个指针数组来存放每个字符编码串的首地址。
+\dsforestsourcecodehead{哈夫曼编码表的存储表示}
+\begin{dsforestcode}
+    typedef char **HuffmanCode;  //动态分配数组存储哈夫曼编码表
+\end{dsforestcode}
+各字符的哈夫曼编码存储在由 HuffmanCode 定义的动态分配的数组 HC 中，为了实现方便，数组的 0 号单元不使用，从 1 号单元开始使用，所以数组 HC 的大小为 $n+1$，即编码表 HC 包括 $n+1$ 行。但因为每个字符编码的长度事先不能确定，所以不能预先为每个字符分配大小合适的存储空间。为不浪费存储空间，动态分配一个长度为 $n$（字符编码长度一定小于 $n$）的一维数组 cd，用来临时存放当前正在求解的第 $i$（$1\leqslant i\leqslant n$）个字符的编码，当第 $i$ 个字符的编码求解完毕后，根据数组 cd 的字符串长度分配 HC[i] 的空间，然后将数组 cd 中的编码复制到 HC[i] 中。
+
+因为求解编码时是从哈夫曼树的叶子出发，向上回溯至根结点。所以对于每个字符，得到的编码顺序是从右向左的，故将编码向数组 cd 存放的顺序也是从后向前的，即每个字符的第 1 个编码存放在 cd[n-2] 中（cd[n-1] 存放字符串结束标志\texttt{'\textbackslash0'}），第 2 个编码存放在 cd[n-3] 中，依此类推，直到全部编码存放完毕。
+\begin{dsalgorithm}{根据哈夫曼树求哈夫曼编码}{alg:ds-huffman-code}
+\begin{dsalgdetail}{算法步骤}
+\begin{dsforestcirc}
+\item 分配存储 $n$ 个字符编码的编码表空间 HC，长度为 $n+1$；分配临时存储每个字符编码的动态数组空间 cd，cd[n-1]置为\texttt{'\textbackslash0'}。
+\item 逐个求解 $n$ 个字符的编码，循环 $n$ 次，执行以下操作：
+\begin{dsforestbullet}
+\item 设置变量 start 用于记录编码在 cd 中存放的位置，start 初始时指向最后，即编码结束符位置 $n-1$；
+\item 设置变量 c 用于记录从叶子结点向上回溯至根结点所经过的结点下标，c 初始时为当前待编码字符的下标 $i$，f 用于记录 $i$ 的双亲结点的下标；
+\item 从叶子结点向上回溯至根结点，求得字符 $i$ 的编码，当 f 没有到达根结点时，循环执行以下操作：
+\begin{dsforestarrowlist}
+\item 回溯一次 start 向前指一个位置，即--start；
+\item 若结点 c 是 f 的左孩子，则生成代码 0，否则生成代码 1，生成的代码 0 或 1 保存在 cd[start]中；
+\item 继续向上回溯，改变 c 和 f 的值。
+\end{dsforestarrowlist}
+\item 根据数组 cd 的字符串长度为第 $i$ 个字符编码分配空间 HC[i]，然后将数组 cd 中的编码复制到 HC[i]中。
+\end{dsforestbullet}
+\item 释放临时空间 cd。
+\end{dsforestcirc}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+    void CreatHuffmanCode(HuffmanTree HT,HuffmanCode &HC,int n)
+    {//从叶子到根逆向求每个字符的哈夫曼编码，存储在编码表 HC 中
+       HC=new char*[n+1];                          //分配存储 n 个字符编码的编码表空间
+       cd=new char[n];                             //分配临时存放每个字符编码的动态数组空间
+       cd[n-1]='\0';                               //编码结束符
+       for(i=1;i<=n;++i)                            //逐个字符求哈夫曼编码
+\end{dsforestcode}
+% This algorithm continues on the following original leaf.

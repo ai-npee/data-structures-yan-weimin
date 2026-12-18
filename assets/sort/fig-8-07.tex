@@ -1,0 +1,12 @@
+\begin{dssortpicture}[x=32.2bp,y=22.5bp,font=\fontsize{7.6bp}{9bp}\selectfont]{八名选手的锦标赛树。冠军 BAO；接着在与冠军相关路径上比较，选得亚军 CHA 和季军 DIAO。}
+\dssorttournament{a}{0,0}{BAO,BAO,DIAO,CHA,BAO,DIAO,WANG,ZHAO,CHA,LIU,BAO,DIAO,YANG,XUE,WANG}{冠军}
+\node at (0,-4.73) {（a）选拔冠军的比赛程序};
+\dssorttournament{b}{0,-5.9}{CHA,CHA,DIAO,CHA,LIU,DIAO,WANG,ZHAO,CHA,{},*,DIAO,YANG,XUE,WANG}{亚军}
+\draw[<->] ([xshift=28bp]bn2.east) -- ([xshift=-28bp]bn3.west);
+\draw[<->] (bn4.east) -- (bn5.west);
+\node at (0,-10.63) {（b）选拔亚军的两场比赛};
+\dssorttournament{c}{0,-11.8}{DIAO,LIU,DIAO,ZHAO,LIU,DIAO,WANG,{},*,{},{},DIAO,YANG,XUE,WANG}{季军}
+\draw[<->] ([xshift=28bp]cn2.east) -- ([xshift=-28bp]cn3.west);
+\draw[<->] (cn4.east) -- (cn5.west);
+\node at (0,-16.53) {（c）选拔季军的两场比赛};
+\end{dssortpicture}

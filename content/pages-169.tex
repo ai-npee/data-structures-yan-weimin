@@ -1,0 +1,27 @@
+% Physical page 169; printed page 161.
+\dsforestturn{161}{1}
+\noindent 仅访问一次。图的遍历算法是求解图的连通性问题、拓扑排序和关键路径等算法的基础。
+
+然而，图的遍历要比树的遍历复杂得多。因为图的任一顶点都可能和其余的顶点相邻接。所以在访问了某个顶点之后，可能沿着某条路径搜索之后，又回到该顶点上。例如，图\,\dsgraphchecked{fig:ds-directed-undirected}{6.1}（b）中所示的 $G_2$，由于图中存在回路，因此在访问了 $v_1$、$v_2$、$v_3$、$v_4$ 之后，沿着边 $\langle v_4,v_1\rangle$ 又可访问到 $v_1$。为了避免同一顶点被访问多次，在遍历图的过程中，必须记下每个已访问过的顶点。为此，设一个辅助数组 visited[n]，其初始值置为“false”或者 0，一旦访问了顶点 $v_i$，便置 visited[i]为“true”或者 1。
+
+根据搜索路径的方向，通常有两条遍历图的路径：\textbf{深度优先搜索}和\textbf{广度优先搜索}。它们对无向图和有向图都适用。
+\subsection{深度优先搜索}\label{sec:ds-graph-dfs}
+\begin{dsminorhead}{深度优先搜索遍历的过程}\end{dsminorhead}
+深度优先搜索（Depth First Search，DFS）遍历类似于树的先序遍历，是树的先序遍历的推广。
+
+对于一个连通图，深度优先搜索遍历的过程如下。
+\begin{dsforeststeps}
+\dsforeststep 从图中某个顶点 $v$ 出发，访问 $v$。
+\dsforeststep 找出刚访问过的顶点的第一个未被访问的邻接点，访问该顶点。以该顶点为新顶点，重复此步骤，直至刚访问过的顶点没有未被访问的邻接点为止。
+\dsforeststep 返回前一个访问过的且仍有未被访问的邻接点的顶点，找出该顶点的下一个未被访问的邻接点，访问该顶点。
+\dsforeststep 重复步骤（2）和（3），直至图中所有顶点都被访问过，搜索结束。
+\end{dsforeststeps}
+以图\,\ref{fig:ds-traversal-example}（a）中所示的无向图 $G_4$ 为例，深度优先搜索遍历图的过程如图\,\ref{fig:ds-traversal-example}（b）所示\dsgraphfoot{图中以带箭头的粗实线表示遍历时的访问路径，以带箭头的虚线表示回溯的路径。小圆圈表示已被访问过的邻接点，大圆圈表示访问的邻接点。}。具体过程如下。
+\begin{dsfigure}{遍历图的过程}{fig:ds-traversal-example}
+\input{assets/graph/fig-6-17}
+\end{dsfigure}
+\begin{dsforeststeps}
+\dsforeststep 从顶点 $v_1$ 出发，访问 $v_1$。
+\dsforeststep 在访问了顶点 $v_1$ 之后，选择第一个未被访问的邻接点 $v_2$，访问 $v_2$。以 $v_2$ 为新顶点，重复此步，访问 $v_4$、$v_8$、$v_5$。在访问了 $v_5$ 之后，由于 $v_5$ 的邻接点都已被访问，此步结束。
+\dsforeststep 搜索从 $v_5$ 回到 $v_8$，由于同样的理由，搜索继续回到 $v_4$，$v_2$ 直至 $v_1$，此时由于 $v_1$ 的另一个邻接点未被访问，则搜索又从 $v_1$ 到 $v_3$，再继续进行下去。由此，得到的顶点访问序列为：
+\end{dsforeststeps}

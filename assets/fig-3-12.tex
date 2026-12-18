@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,>=latex,line width=.50bp,font=\fontsize{7.65bp}{9bp}\selectfont]
+\begin{scope}[shift={(0,0)}]
+\dsQueueArray{31}{}
+\foreach \i in {0,...,5}{\node[anchor=east,inner sep=1.7bp] at (0,82.5-15*\i){\i};}
+\draw[->] (-42,82)--(-9,82); \node[above,inner sep=1bp] at (-29,82){Q.rear};
+\draw[->] (-42,91)--(-9,91); \node[above,inner sep=1bp] at (-29,91){Q.front};
+\node at (-5,104){（a）空队列};
+\end{scope}
+\begin{scope}[shift={(96,0)}]
+\dsQueueArray{31}{0/J_1,1/J_2,2/J_3}
+\dsQueuePointer{38}{Q.rear} \dsQueuePointer{89}{Q.front}
+\node[font=\fontsize{7.2bp}{8.7bp}\selectfont] at (-1,104){（b）$J_1$、$J_2$ 和 $J_3$ 相继入队};
+\end{scope}
+\begin{scope}[shift={(198,0)}]
+\dsQueueArray{31}{2/J_3}
+\dsQueuePointer{42}{Q.rear} \dsQueuePointer{57}{Q.front}
+\node[font=\fontsize{7.2bp}{8.7bp}\selectfont] at (-13,104){（c）$J_1$ 和 $J_2$ 相继出队};
+\end{scope}
+\begin{scope}[shift={(300,0)}]
+\dsQueueArray{31}{4/J_5,5/J_6}
+\dsQueuePointer{0}{Q.rear} \dsQueuePointer{26}{Q.front}
+\node[align=center,font=\fontsize{7.2bp}{8.7bp}\selectfont] at (-1,110){（d）$J_4$、$J_5$ 和 $J_6$ 相继入队之后，$J_3$ 和\\[4bp] $J_4$ 再相继出队};
+\end{scope}
+\end{tikzpicture}

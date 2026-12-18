@@ -1,0 +1,24 @@
+% Physical page 266; printed page 258.
+\dsforestturn{258}{0}
+\begin{dssortcontinuedfigure}{链式基数排序过程（续）}{fig:ds-sort-radix-trace-tail}
+\input{assets/sort/fig-8-15b}
+\end{dssortcontinuedfigure}
+算法实现时采用静态链表，以便于更有效地存储和重排记录。相关数据类型的定义如下：
+\begin{dsforestcode}
+#define MAXNUM_KEY 8                 //关键字项数的最大值
+#define RADIX 10                     //关键字基数，此时是十进制整数的基数
+#define MAX_SPACE 10000
+typedef struct
+{
+   KeysType keys[MAXNUM_KEY];         //关键字
+   InfoType otheritems;               //其他数据项
+   int next;
+}SLCell;                             //静态链表的结点类型
+typedef struct
+{
+   SLCell r[MAX_SPACE];              //静态链表的可利用空间，r[0] 为头结点
+   int keynum;                        //记录的当前关键字个数
+   int recnum;                        //静态链表的当前长度
+}SLList;                              //静态链表类型
+typedef int ArrType[RADIX]            //指针数组类型
+\end{dsforestcode}

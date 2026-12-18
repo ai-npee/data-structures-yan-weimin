@@ -1,0 +1,9 @@
+% Physical page 222; printed page 214.
+\dsforestturn{214}{0}
+\begin{dsminorhead}{B-树的插入}\end{dsminorhead}
+B-树是动态查找树，因此其生成过程是从空树起，在查找的过程中通过逐个插入关键字而得到。但由于 B-树中除根之外的所有非终端结点中的关键字个数必须大于等于 $\lceil m/2\rceil-1$，因此，每次插入一个关键字不是在树中添加一个叶子结点，而是首先在最低层的某个非终端结点中添加一个关键字，若该结点的关键字个数不超过 $m-1$，则插入完成，否则表明结点已满，要产生结点的“分裂”，将此结点在同一层分成两个结点。一般情况下，结点分裂方法是：以中间关键字为界把结点一分为二，成为两个结点，并把中间关键字向上插入到双亲结点上，若双亲结点已满，则采用同样的方法继续分解。最坏的情况下，一直分解到树根结点，这时 B-树高度增加 1。
+
+例如，图\,\ref{fig:ds-search-btree-insertion}（a）所示为 3 阶的 B-树（图中略去 F 结点（即叶子结点）），假设需依次插入关键字 30、26、85 和 7。首先通过查找确定应插入的位置。由根 \texttt{*a} 起进行查找，确定 30 应插入在 \texttt{*d} 结点中，由于 \texttt{*d} 中关键字数目不超过 2（即 $m-1$），故第一个关键字插入完成。插入 30 后的 B-树如图\,\ref{fig:ds-search-btree-insertion}（b）所示。同样，通过查找确定关键字 26 亦应插入在 \texttt{*d} 结点中。由于 \texttt{*d} 中关键字的数目超过 2，此时需将 \texttt{*d} 分裂成两个结点，关键字 26 及其前、后两个指针仍保留在 \texttt{*d} 结点中，而关键字 37 及其前、后两个指针存储到新产生的结点 \texttt{*d'} 中。同时，将关键字 30 和指示结点 \texttt{*d'} 的指针插入到其双亲结点中。由于 \texttt{*b} 结点中的关键字数目没有超过 2，则插入完成。插入后的 B-树如图\,\ref{fig:ds-search-btree-insertion}（d）所示。类似地，在 \texttt{*g} 中插入 85 之后需分裂成两个结点，而当 70 继而插入到双亲结点中时，由于 \texttt{*e} 中关键字数目超过 2，则再次分裂为结点 \texttt{*e} 和 \texttt{*e'}，如图\,\ref{fig:ds-search-btree-insertion}（g）所示。最后在插入关键字 7 时，\texttt{*c}、\texttt{*b} 和 \texttt{*a} 相继分裂，并生成一个新的根结点 \texttt{*m}，如图\,\ref{fig:ds-search-btree-insertion}（h）～（j）所示。
+\begin{dsfigure}{在 B-树中进行插入（省略叶子结点）}{fig:ds-search-btree-insertion}
+\input{assets/search/fig-7-25a}
+\end{dsfigure}

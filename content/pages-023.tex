@@ -1,0 +1,41 @@
+% Physical 023; original printed page 15.
+\begin{dssourcepage}{15}{odd}
+\noindent 查找的元素在数组中所有位置上出现的可能性均相同，则可取语句（2）的频度在最好情况与最坏情况下的平均值，即 $f(n)=n/2$，作为它的度量。
+
+此例说明，算法的时间复杂度不仅与问题的规模有关，还与问题的其他因素有关。再如某些排序的算法，其执行时间与待排序记录的初始状态有关。因此，有时会对算法有最好、最坏以及平均时间复杂度的评价。
+
+称算法在最好情况下的时间复杂度为\textbf{最好时间复杂度}，指的是算法计算量可能达到的最小值；称算法在最坏情况下的时间复杂度为\textbf{最坏时间复杂度}，指的是算法计算量可能达到的最大值；\textbf{算法的平均时间复杂度}是指算法在所有可能情况下，按照输入实例以等概率出现时，算法计算量的加权平均值。
+
+对算法时间复杂度的度量，人们更关心的是最坏情况下和平均情况下的时间复杂度。然而在很多情况下，算法的平均时间复杂度难于确定。因此，通常只讨论算法在最坏情况下的时间复杂度，即分析在最坏情况下，算法执行时间的上界。在本书后面内容中讨论的时间复杂度，除特别指明外，均指最坏情况下的时间复杂度。
+\subsection{算法的空间复杂度}\label{sec:ds-space-complexity}
+关于算法的存储空间需求，类似于算法的时间复杂度，我们采用\textbf{渐近空间复杂度（Space\linebreak{}Complexity）}作为算法所需存储空间的量度，简称空间复杂度，它也是问题规模 $n$ 的函数，记作：
+\begin{equation*} S(n)=O(f(n)) \end{equation*}
+一般情况下，一个程序在机器上执行时，除了需要寄存本身所用的指令、常数、变量和输入数据外，还需要一些对数据进行操作的辅助存储空间。其中，对于输入数据所占的具体存储量取决于问题本身，与算法无关，这样只需分析该算法在实现时所需要的辅助空间就可以了。若算法执行时所需要的辅助空间相对于输入数据量而言是个常数，则称这个算法为原地工作，辅助空间为 $O(1)$，本节中前面的示例都是如此。有的算法需要占用临时的工作单元数与问题规模 $n$ 有关，如第 8 章介绍的归并排序算法就属于这种情况。
+
+下面举一简单示例说明如何求算法的空间复杂度。
+\begin{dsexample}{ex:ds-array-reversal}数组逆序，将一维数组 $a$ 中的 $n$ 个数逆序存放到原数组中。
+\begin{dscomparison}
+\begin{dsalgorithmcase}{alg:ds-in-place-reversal}
+\begin{dscode}[baselinestretch=.9]
+for(i=0;i<n/2;i++)
+{   t=a[i];
+    a[i]=a[n-i-1];
+    a[n-i-1]=t;
+}
+\end{dscode}
+\end{dsalgorithmcase}
+\begin{dsalgorithmcase}{alg:ds-buffered-reversal}
+\begin{dscode}[baselinestretch=.9]
+for(i=0;i<n;i++)
+    b[i]=a[n-i-1];
+for(i=0;i<n;i++)
+    a[i]=b[i];
+\end{dscode}
+\end{dsalgorithmcase}
+\end{dscomparison}
+算法\,\ref{alg:ds-in-place-reversal} 仅需要另外借助一个变量 $t$，与问题规模 $n$ 大小无关，所以其空间复杂度为 $O(1)$。
+
+算法\,\ref{alg:ds-buffered-reversal} 需要另外借助一个大小为 $n$ 的辅助数组 $b$，所以其空间复杂度为 $O(n)$。
+\end{dsexample}
+对于一个算法，其时间复杂度和空间复杂度往往是相互影响的，当追求一个较好的时间%
+\end{dssourcepage}

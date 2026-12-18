@@ -1,0 +1,38 @@
+% Physical page 249; printed page 241.
+\dsforestturn{241}{1}
+\begin{dsforestcode}
+            L.r[j+dk]=L.r[j];              //记录后移，直到找到插入位置
+         L.r[j+dk]=L.r[0];                 //将 r[0] 即原 r[i]，插入到正确位置
+      }                                   //if
+}
+
+void ShellSort(SqList &L,int dt[],int t)
+{//按增量序列 dt[0..t-1] 对顺序表 L 作 t 趟希尔排序
+   for(k=0;k<t;++k)
+      ShellInsert(L,dt[k]);                //一趟增量为 dt[t] 的希尔插入排序
+}
+\end{dsforestcode}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法分析}
+\begin{dsforeststeps}
+\dsforeststep 时间复杂度
+
+当增量大于 1 时，关键字较小的记录就不是一步一步地挪动，而是跳跃式地移动，从而使得在进行最后一趟增量为 1 的插入排序中，序列已基本有序，只要做记录的少量比较和移动即可完成排序，因此希尔排序的时间复杂度较直接插入排序低。但要具体进行分析，则是一个复杂的问题，因为希尔排序的时间复杂度是所取“增量”序列的函数，这涉及一些数学上尚未解决的难题。因此，到目前为止尚未有人求得一种最好的增量序列，但大量的研究已得出一些局部的结论。如有人指出，当增量序列为 $\mathrm{dt}[k]=2^{t-k+1}-1$ 时，希尔排序的时间复杂度为 $O(n^{3/2})$，其中 $t$ 为排序趟数，$1\leq k\leq t\leq\lfloor\log_2(n+1)\rfloor$。还有人在大量的实验基础上推出：当 $n$ 在某个特定范围内，希尔排序所需的比较和移动次数约为 $n^{1.3}$，当 $n\to\infty$ 时，可减少到 $n(\log_2 n)^2$。
+\dsforeststep 空间复杂度
+
+从空间来看，希尔排序和前面两种排序方法一样，也只需要一个辅助空间 \texttt{r[0]}，空间复杂度为 $O(1)$。
+\end{dsforeststeps}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法特点}
+\begin{dsforeststeps}
+\dsforeststep 记录跳跃式地移动导致排序方法是不稳定的。
+\dsforeststep 只能用于顺序结构，不能用于链式结构。
+\dsforeststep 增量序列可以有各种取法，但应该使增量序列中的值没有除 1 之外的公因子，并且最后一个增量值必须等于 1。
+\dsforeststep 记录总的比较次数和移动次数都比直接插入排序要少，$n$ 越大时，效果越明显。所以适合初始记录无序、$n$ 较大的情况。
+\end{dsforeststeps}
+\end{dsalgdetail}
+\end{dsalgorithm}
+\section[交换排序]{交\quad 换\quad 排\quad 序}\label{sec:ds-sort-exchange}
+交换排序的基本思想是：两两比较待排序记录的关键字，一旦发现两个记录不满足次序要求时则进行交换，直到整个序列全部满足要求为止。本节首先介绍基于简单交换思想实现的冒泡排序，然后给出另一种在此基础上进行改进的排序方法——快速排序。
+\subsection{冒泡排序}\label{sec:ds-sort-bubble}
+\textbf{冒泡排序}（Bubble Sort）是一种最简单的交换排序方法，它通过两两比较相邻记录的关键字，如果发生逆序，则进行交换，从而使关键字小的记录如气泡一般逐渐往上“漂浮”（左移），或者

@@ -1,0 +1,17 @@
+\begin{dssortpicture}[x=16bp,y=17bp,font=\fontsize{6.55bp}{8bp}\selectfont]{扫雪车沿环形道路运行的平衡态。积雪从扫雪车前端的高度 h 沿整圈逐渐减少至零，环形路长度为 l。}
+\usetikzlibrary{patterns}
+\draw (-2.1,0) -- (7.1,0);
+\fill[pattern=north east lines] (0,0) -- (0,1.42) -- (7.05,0) -- cycle;
+\draw (0,0) -- (0,1.42) -- (7.05,0);
+\draw (-1.64,.23) -- (-1.64,.97) -- (-1.18,.97) -- (-1.05,.65) -- (-.62,.65) -- (-.62,.26) -- cycle;
+\draw (-1.42,.18) circle[radius=.18];\draw (-.82,.18) circle[radius=.18];
+\draw (-.45,.40) -- (-.45,.10) -- (-.15,.10);
+\draw (0,2.3) -- (0,-.91);\draw (7.05,2.3) -- (7.05,-.91);
+\draw[dashed] (0,1.42) -- (7.05,1.42);
+\foreach \x in {.75,1.52,2.29,3.06,3.83,4.60,5.37,6.14,6.90}{\draw[ds/link] (\x,2.26) -- (\x,1.48);}
+\draw[<->] (0,-.58) -- (7.05,-.58);
+\node[align=center] at (-1.2,1.72) {扫雪机前\\雪的高度 $h$};
+\node[fill=white,inner sep=.5bp] at (1.78,.44) {路上的积雪};
+\node at (5.63,1.13) {将落下的雪};
+\node[fill=white,inner sep=.6bp] at (3.53,-.58) {环形路总长 $l$};
+\end{dssortpicture}

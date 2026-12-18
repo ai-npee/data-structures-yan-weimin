@@ -1,0 +1,22 @@
+% Physical 129; printed 121.
+\begin{dssourcepage}{121}{odd}
+\begin{dsminorresume}
+\noindent （见图\,\ref{fig:ds-tree-node-storage}（a））由一个数据元素和分别指向其左、右子树的两个分支构成，则表示二叉树的链表中的结点至少包含 3 个域：数据域和左、右指针域，如图\,\ref{fig:ds-tree-node-storage}（b）所示。有时，为了便于找到结点的双亲，还可在结点结构中增加一个指向其双亲结点的指针域，如图\,\ref{fig:ds-tree-node-storage}（c）所示。利用这两种结点结构所得二叉树的存储结构分别称之为二叉链表和三叉链表，如图\,\ref{fig:ds-tree-linked-storage} 所示。链表的头指针指向二叉树的根结点。容易证得，在含有 $n$ 个结点的二叉链表中有 $n+1$ 个空链域。在\,\ref{sec:ds-bintree-traverse-thread}\,节中将会看到可以利用这些空链域存储其他有用信息，从而得到另一种链式存储结构——线索链表。
+\begin{dsfigure}{二叉树的结点及其存储结构}{fig:ds-tree-node-storage}
+\input{assets/treefirst/fig-5-9}
+\end{dsfigure}
+\begin{dsfigure}{链表存储结构}{fig:ds-tree-linked-storage}
+\input{assets/treefirst/fig-5-10}
+\end{dsfigure}
+在不同的存储结构中，实现二叉树的操作方法也不同，如找结点 x 的双亲 PARENT(T,e)，在三叉链表中很容易实现，而在二叉链表中则需从根指针出发巡查。由此，在具体应用中采用什么存储结构，除根据二叉树的形态之外还应考虑需进行何种操作。读者可试以\,\ref{sec:ds-bin-tree-properties}\,小节中定义的各种操作对以上定义的各种存储结构进行比较。在下一节的二叉树遍历及其应用的算法均采用以下定义的二叉链表形式实现。
+\begin{dscode}[fontsize=\dsTreeCodeSize,vspace=2bp]
+//-----二叉树的二叉链表存储表示-----
+typedef struct BiTNode{
+  TElemType data;                    //结点数据域
+  struct BiTNode *lchild,*rchild;     //左右孩子指针
+}BiTNode,*BiTree;
+\end{dscode}
+\end{dsminorresume}
+\section{遍历二叉树和线索二叉树}\label{sec:ds-bintree-traverse-thread}
+在二叉树的一些应用中，常常要求在树中查找具有某种特征的结点，或者是对树中的全部结点逐一进行处理，这就提出了一个遍历二叉树的问题。线索二叉树是在第一次遍历时将结点的前
+\end{dssourcepage}

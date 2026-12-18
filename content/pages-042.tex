@@ -1,0 +1,45 @@
+% Physical 042; printed 34.
+\begin{dssourcepage}{34}{even}
+\begin{dsalgorithmcontinuation}{alg:ds-linked-locate}
+\begin{dscode}[fontsize=\dsLinkedCodeSize,vspace=1bp]
+   while(p && p->data!=e)       //顺链域向后扫描，直到p为空或p所指结点的数据域等于e
+      p=p->next;                //p指向下一个结点
+   return p;                    //查找成功返回值为e的结点地址p，查找失败p为NULL
+}
+\end{dscode}
+\begin{dsalgorithmphase}{算法分析}
+该算法的执行时间与待查找的值 e 相关，其平均时间复杂度分析类似于算法\,\ref{alg:ds-linked-get}，也为 $O(n)$。
+\end{dsalgorithmphase}
+\end{dsalgorithmcontinuation}
+\begin{dsminorhead}{插入}
+假设要在单链表的两个数据元素 a 和 b 之间插入一个数据元素 x，已知 p 为其单链表存储结构中指向结点 a 的指针，如图\,\ref{fig:ds-single-link-insertion}（a）所示。
+\begin{dsfigure}{在单链表中插入结点时指针变化状况}{fig:ds-single-link-insertion}\input{assets/fig-2-11}\end{dsfigure}
+为插入数据元素 x，首先要生成一个数据域为 x 的结点，然后插入到单链表中。根据插入操作的逻辑定义，还需要修改结点 a 中的指针域，令其指向结点 x，而结点 x 中的指针域应指向结点 b，从而实现 3 个元素 a、b 和 x 之间逻辑关系的变化。插入后的单链表如图\,\ref{fig:ds-single-link-insertion}（b）所示。假设 s 为指向结点 x 的指针，则上述指针修改用语句描述即为
+\begin{dscode}[fontsize=\dsLinkedCodeSize,vspace=2bp]
+s->next = p->next; p->next = s;
+\end{dscode}
+\begin{dslinearalgorithm}{单链表的插入}{alg:ds-linked-insert}
+\begin{dsalgorithmphase}{算法步骤}
+将值为 e 的新结点插入到表的第 $i$ 个结点的位置上，即插入到结点 $a_{i-1}$ 与 $a_i$ 之间，具体插入过程如图\,\ref{fig:ds-link-insertion-walkthrough} 所示，图中对应的 5 个步骤说明如下。
+\dsalgorithmstep 查找结点 $a_{i-1}$ 并由指针 p 指向该结点。
+\dsalgorithmstep 生成一个新结点*s。
+\dsalgorithmstep 将新结点*s 的数据域置为 e。
+\dsalgorithmstep 将新结点*s 的指针域指向结点 $a_i$。
+\dsalgorithmstep 将结点*p 的指针域指向新结点*s。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsLinkedCodeSize,vspace=2bp]
+Status ListInsert(LinkList &L,int i,ElemType e)
+{//在带头结点的单链表L中第i个位置插入值为e的新结点
+   p=L;j=0;
+   while(p && (j<i-1))
+      {p=p->next;++j;}               //查找第i-1个结点，p指向该结点
+   if(!p||j>i-1) return ERROR;       //i>n+1 或者 i<1
+   s=new LNode;                      //生成新结点*s
+   s->data=e;                        //将结点*s的数据域置为e
+   s->next=p->next;                  //将结点*s的指针域指向结点ai
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\end{dssourcepage}

@@ -1,0 +1,22 @@
+% Physical 120; printed 112.
+\begin{dssourcepage}{112}{even}
+树的结构定义是一个递归的定义，即在树的定义中又用到树的定义，它道出了树的固有特性。
+
+树还可有其他的表示形式，如图\,\ref{fig:ds-tree-representations} 所示为图\,\ref{fig:ds-tree-example}（b）中树的各种表示。其中（a）是以嵌套集合（即是一些集合的集体，对于其中任何两个集合，或者不相交，或者一个包含另一个）的形式表示的；（b）是以广义表的形式表示的，根作为由子树森林组成的表的名字写在表的左边；（c）用的是凹入表示法（类似书的编目）。表示方法的多样化，正说明了树结构在日常生活中及计算机程序设计中的重要性。一般来说，分等级的分类方案都可用层次结构来表示，也就是说，都可由一个树结构来表示。
+\begin{dsfigure}{树的其他 3 种表示法}{fig:ds-tree-representations}\input{assets/treefirst/fig-5-2}\end{dsfigure}
+下面介绍树结构中的一些基本术语。
+\subsection{树的基本术语}\label{sec:ds-tree-terms}
+\begin{dsparagraphlist}
+\dssummaryitem \textbf{结点}：树中的一个独立单元。包含一个数据元素及若干指向其子树的分支，如图\,\ref{fig:ds-tree-example}（b）中的 A、B、C、D 等。（下面术语中均以图\,\ref{fig:ds-tree-example}（b）为例来说明）
+\dssummaryitem \textbf{结点的度}：结点拥有的子树数称为结点的度。例如，A 的度为 3，C 的度为 1，F 的度为 0。
+\dssummaryitem \textbf{树的度}：树的度是树内各结点度的最大值。图\,\ref{fig:ds-tree-example}（b）所示的树的度为 3。
+\dssummaryitem \textbf{叶子}：度为 0 的结点称为叶子或终端结点。结点 K、L、F、G、M、I、J 都是树的叶子。
+\dssummaryitem \textbf{非终端结点}：度不为 0 的结点称为非终端结点或分支结点。除根结点之外，非终端结点也称为内部结点。
+\dssummaryitem \textbf{双亲和孩子}：结点的子树的根称为该结点的孩子，相应地，该结点称为孩子的双亲。例如，B 的双亲为 A，B 的孩子有 E 和 F。
+\dssummaryitem \textbf{兄弟}：同一个双亲的孩子之间互称兄弟。例如，H、I 和 J 互为兄弟。
+\dssummaryitem \textbf{祖先}：从根到该结点所经分支上的所有结点。例如，M 的祖先为 A、D 和 H。
+\dssummaryitem \textbf{子孙}：以某结点为根的子树中的任一结点都称为该结点的子孙。如 B 的子孙为 E、K、L 和 F。
+\dssummaryitem \textbf{层次}：结点的层次从根开始定义起，根为第一层，根的孩子为第二层。树中任一结点的层次等于其双亲结点的层次加 1。
+\dssummaryitem \textbf{堂兄弟}：双亲在同一层的结点互为堂兄弟。例如，结点 G 与 E、F、H、I、J 互为
+\end{dsparagraphlist}
+\end{dssourcepage}

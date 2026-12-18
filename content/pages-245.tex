@@ -1,0 +1,44 @@
+% Physical page 245; printed page 237.
+\dsforestturn{237}{1}
+\noindent 插入到已排好序的有序表中，从而得到一个新的、记录数量增 1 的有序表。
+\begin{dsalgorithm}{直接插入排序}{alg:ds-sort-straight-insertion}
+\begin{dsalgdetail}{算法步骤}
+\begin{dsforestcirc}
+\item 设待排序的记录存放在数组 \texttt{r[1..n]} 中，\texttt{r[1]} 是一个有序序列。
+\item 循环 $n-1$ 次，每次使用顺序查找法，查找 \texttt{r[i]}（$i=2,\cdots,n$）在已排好序的序列 \texttt{r[1}$\cdots$\texttt{i-1]} 中的插入位置，然后将 \texttt{r[i]} 插入表长为 $i-1$ 的有序序列 \texttt{r[1}$\cdots$\texttt{i-1]}，直到将 \texttt{r[n]} 插入表长为 $n-1$ 的有序序列 \texttt{r[1}$\cdots$\texttt{n-1]}，最后得到一个表长为 $n$ 的有序序列。
+\end{dsforestcirc}
+\end{dsalgdetail}
+\begin{dsexample}{ex:ds-sort-insertion}
+已知待排序记录的关键字序列为 $\{49,38,65,97,76,13,27,\overline{49}\}$，请给出用直接插入排序法进行排序的过程。
+
+直接插入排序过程如图\,\ref{fig:ds-sort-insertion-trace} 所示，其中（ ）中为已排好序的记录的关键字。
+\begin{dsfigure}{直接插入排序过程}{fig:ds-sort-insertion-trace}
+\input{assets/sort/fig-8-01}
+\end{dsfigure}
+\end{dsexample}
+
+在具体实现 \texttt{r[i]} 向前面的有序序列插入时，有两种方法：一种是将 \texttt{r[i]} 与 \texttt{r[1]}, \texttt{r[2]}, $\cdots$, \texttt{r[i-1]} 从前向后顺序比较；另一种是将 \texttt{r[i]} 与 \texttt{r[i-1]}, \texttt{r[i-2]}, $\cdots$, \texttt{r[1]} 从后向前顺序比较。这里采用后一种方法，和顺序查找类似，为了在查找插入位置的过程中避免数组下标出界，在 \texttt{r[0]} 处设置监视哨。在自 $i-1$ 起往前查找插入位置的过程中，可以同时后移记录。
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+void InsertSort(SqList &L)
+{//对顺序表 L 做直接插入排序
+   for(i=2;i<=L.length;++i)
+      if(L.r[i].key<L.r[i-1].key)              //“<”，需将 r[i] 插入有序子表
+      {
+         L.r[0]=L.r[i];                        //将待插入的记录暂存到监视哨中
+         L.r[i]=L.r[i-1];                      //r[i-1] 后移
+         for(j=i-2; L.r[0].key<L.r[j].key; --j) //从后向前寻找插入位置
+            L.r[j+1]=L.r[j];                   //记录逐个后移，直到找到插入位置
+         L.r[j+1]=L.r[0];                      //将 r[0] 即原 r[i]，插入到正确位置
+      }                                        //if
+}
+\end{dsforestcode}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法分析}
+\begin{dsforeststeps}
+\dsforeststep 时间复杂度
+
+从时间来看，排序的基本操作为：比较两个关键字的大小和移动记录。
+
+对于其中的某一趟插入排序，算法\,\ref{alg:ds-sort-straight-insertion} 中内层的 for 循环次数取决于待插记录的关键字与前 $i-1$ 个记录的关键字之间的关系。其中，在最好情况（正序：待排序序列中记录按关键字非递减有序
+\end{dsforeststeps}

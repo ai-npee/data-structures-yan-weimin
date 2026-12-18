@@ -1,0 +1,11 @@
+% Physical page 217; printed page 209.
+\dsforestturn{209}{1}
+\par\indent （4）\textbf{RL 型}：由于在 A 的右子树根结点的左子树上插入结点，A 的平衡因子由 $-1$ 变为 $-2$，致使以 A 为根结点的子树失去平衡，则旋转方法和 LR 型相对称，也需进行两次旋转，先顺时针右旋，再逆时针左旋，如图\,\ref{fig:ds-search-avl-rl} 所示。
+\begin{dsfigure}{RL 型调整操作示意图}{fig:ds-search-avl-rl}
+\input{assets/search/fig-7-19}
+\end{dsfigure}
+同 LR 型旋转类似，RL 型旋转前后 A、B、C 三个结点的平衡因子的变化也分为 3 种情况，图\,\ref{fig:ds-search-avl-rl-samples} 所示为 3 种 RL 型调整的实例。
+\begin{dsfigure}{RL 型调整示例}{fig:ds-search-avl-rl-samples}
+\input{assets/search/fig-7-20}
+\end{dsfigure}
+上述 4 种情况中，（1）和（2）对称，（3）和（4）对称。旋转操作的正确性容易由“保持二叉排序树的特性：中序遍历所得关键字序列自小至大有序”证明之。同时，无论哪一种情况，在经过平衡旋转处理之后，以 B 或 C 为根的新子树为平衡二叉树，而且它们的深度和插入之前以 A 为根的子树相同。因此，当平衡的二叉排序树因插入结点而失去平衡时，仅需对最小不平衡子树进行平衡旋转处理即可。因为经过旋转处理之后的子树深度和插入之前相同，因而不影响插入路径上所有祖先结点的平衡度。

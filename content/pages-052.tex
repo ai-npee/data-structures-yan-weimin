@@ -1,0 +1,43 @@
+% Physical 052; printed 44.
+\begin{dssourcepage}{44}{even}
+\begin{dsalgorithmcontinuation}{alg:ds-linear-merge-sequential}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsLinkedCodeSize,vspace=2bp]
+void MergeList_Sq(SqList LA,SqList LB,SqList &LC)
+{//已知顺序有序表LA和LB的元素按值非递减排列
+ //归并LA和LB得到新的顺序有序表LC，LC的元素也按值非递减排列
+   LC.length=LA.length+LB.length;      //新表长度为待合并两表的长度之和
+   LC.elem=new ElemType[LC.length];    //为合并后的新表分配一个数组空间
+   pc=LC.elem;                         //指针pc指向新表的第一个元素
+   pa=LA.elem; pb=LB.elem;              //指针pa和pb的初值分别指向两个表的第一个元素
+   pa_last=LA.elem+LA.length-1;        //指针pa_last指向LA的最后一个元素
+   pb_last=LB.elem+LB.length-1;        //指针pb_last指向LB的最后一个元素
+   while((pa<=pa_last)&&(pb<=pb_last)) //LA和LB均未到达表尾
+   {
+      if(*pa<=*pb) *pc++=*pa++;        //依次“摘取”两表中值较小的结点插入到LC的最后
+      else *pc++=*pb++;
+   }
+   while(pa<=pa_last) *pc++=*pa++;    //LB已到达表尾，依次将LA的剩余元素插入LC的最后
+   while(pb<=pb_last) *pc++=*pb++;    //LA已到达表尾，依次将LB的剩余元素插入LC的最后
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法分析}
+若对算法\,\ref{alg:ds-linear-merge-sequential} 中第一个循环语句的循环体做如下修改：分出元素比较的第三种情况，当\linebreak{}*pa==*pb 时，只将两者中之一插入 LC，则该算法完成的操作和算法\,\ref{alg:ds-linear-union} 相同，但时间复杂度却不同。在算法\,\ref{alg:ds-linear-merge-sequential} 中，由于 LA 和 LB 中元素依值非递减，则对 LB 中的每个元素，不需要在 LA 中从表头至表尾进行全程搜索。如果两个表长分别记为 $m$ 和 $n$，则算法\,\ref{alg:ds-linear-merge-sequential} 循环最多执行的总次数为 $m+n$。所以算法的时间复杂度为 $O(m+n)$。
+
+此算法在归并时，需要开辟新的辅助空间，所以空间复杂度也为 $O(m+n)$，空间复杂度较高。利用链表来实现上述归并时，不需要开辟新的存储空间，可以使空间复杂度达到最低。
+\end{dsalgorithmphase}
+\end{dsalgorithmcontinuation}
+\begin{dsminorhead}{链式有序表的合并}
+假设头指针为 LA 和 LB 的单链表分别为线性表 LA 和 LB 的存储结构，现要归并 LA 和 LB 得到单链表 LC。因为链表结点之间的关系是通过指针指向建立起来的，所以用链表进行合并不需要另外开辟存储空间，可以直接利用原来两个表的存储空间，合并过程中只需把 LA 和 LB 两个表中的结点重新进行链接即可。
+
+按照例\,\ref{ex:ds-linear-ordered-union} 给出的合并思想，需设立 3 个指针 pa、pb 和 pc，其中 pa 和 pb 分别指向 LA 和 LB 中当前待比较插入的结点，而 pc 指向 LC 中当前最后一个结点（LC 的表头结点设为 LA 的表头结点）。指针的初值为：pa 和 pb 分别指向 LA 和 LB 表中的第一个结点，pc 指向空表 LC 中的头结点。同算法\,\ref{alg:ds-linear-merge-sequential} 一样，通过比较指针 pa 和 pb 所指向的元素的值，依次从 LA 或 LB 中“摘取”元素值较小的结点插入到 LC 的最后，当其中一个表变空时，只要将另一个表的剩余段链接在 pc 所指结点之后即可。
+\begin{dslinearalgorithm}{链式有序表的合并}{alg:ds-linear-merge-linked}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 指针 pa 和 pb 初始化，分别指向 LA 和 LB 的第一个结点。
+\dsalgorithmstep LC 的结点取值为 LA 的头结点。
+\dsalgorithmstep 指针 pc 初始化，指向 LC 的头结点。
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\end{dssourcepage}

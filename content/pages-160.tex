@@ -1,0 +1,28 @@
+% Physical page 160; printed page 152.
+\dsforestturn{152}{0}
+六度空间理论的出现使得人们对于自身的人际关系网络的威力有了新的认识。但为什么偏偏是“六度”，而不是“七度”、“八度”或者“千百度”呢？这可能要从人际关系网络的另外一个特征——“150 定律”来寻找解释。“150 定律”指出，人类智力允许人类拥有稳定社交网络的人数是 148 人，四舍五入大约是 150 人。这样我们可以对六度空间理论做如下数学解释（并非数学证明）：若每个人平均认识 150 人，其六度便是 $150^6=11\,390\,625\,000\,000$，消除一些重复的结点，也远远超过了整个地球人口的若干多倍。
+\begin{dsfigurepair}
+\begin{dsfigure}{SNS 社区有序化示意图}{fig:ds-network-services}
+\input{assets/graph/fig-6-07}
+\end{dsfigure}
+\nextdsfigure
+\begin{dsfigure}{六度空间理论示意图}{fig:ds-six-degrees}
+\input{assets/graph/fig-6-08}
+\end{dsfigure}
+\end{dsfigurepair}
+那么，如何从理论上验证六度空间理论呢？六度空间理论的数学模型属于图结构，我们把六度空间理论中的人际关系网络图抽象成一个无向图 $G$，用图 $G$ 中的一个顶点表示一个人，两个人“认识”与否，用代表这两个人的顶点之间是否有一条边来表示。然后利用本章所学的图的有关算法即可从理论上进行验证，本章\,\dsgraphchecked{sec:ds-graph-case-results}{6.7} 节将给出此案例的分析与实现。
+\section{图的类型定义}\label{sec:ds-graph-adt}
+图是一种数据结构，加上一组基本操作，就构成了抽象数据类型。抽象数据类型图的定义如下：
+\begin{dsgraphadt}
+\textbf{ADT Graph\{}
+\dsadtobject{数据对象}$V$ 是具有相同特性的数据元素的集合，称为顶点集。
+\dsadtobject{数据关系}
+\dsadtrelation{$R=\{VR\}$}
+\dsadtrelation{$VR=\{\langle v,w\rangle\mid v,w\in V$ 且 $P(v,w)$ $\langle v,w\rangle$ 表示从 $v$ 到 $w$ 的弧，}
+\dsadtrelation{谓词 $P(v,w)$ 定义了弧 $\langle v,w\rangle$ 的意义或信息$\}$}
+\dsadtobject{基本操作}
+\dsadtoperation{CreateGraph(\&G,V,VR)}{$V$ 是图的顶点集，$VR$ 是图中弧的集合。}{按 $V$ 和 $VR$ 的定义构造图 $G$。}
+\dsadtoperation{DestroyGraph(\&G)}{图 $G$ 存在。}{销毁图 $G$。}
+\dsadtoperation{LocateVex(G,u)}{图 $G$ 存在，$u$ 和 $G$ 中顶点有相同特征。}{若 $G$ 中存在顶点 $u$，则返回该顶点在图中的位置；否则返回其他信息。}
+\dsadtoperation{GetVex(G,v)}{图 $G$ 存在，$v$ 是 $G$ 中某个顶点。}{返回 $v$ 的值。}
+% ADT continues across the page break.

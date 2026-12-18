@@ -1,0 +1,35 @@
+% Physical 063; printed 55.
+\begin{dssourcepage}{55}{odd}
+\noindent 如果需要按照保存数据时相反的顺序来使用数据，则可以利用栈来实现。
+\subsection{队列的定义和特点}\label{sec:ds-queue-definition}
+和栈相反，\textbf{队列}（queue）是一种\textbf{先进先出}（First In First Out，FIFO）的线性表。它只允许在表的一端进行插入，而在另一端删除元素。这和日常生活中的排队是一致的，最早进入队列的元素最早离开。在队列中，允许插入的一端称为\textbf{队尾}（rear），允许删除的一端则称为\textbf{队头}（front）。假设队列为 $q=(a_1,a_2,\cdots,a_n)$，那么，$a_1$ 就是队头元素，$a_n$ 则是队尾元素。队列中的元素是
+\begin{dstextbesidefigure}
+\noindent 按照 $a_1,a_2,\cdots,a_n$ 的顺序进入的，退出队列也只能按照这个次序依次退出，也就是说，只有在 $a_1,a_2,\cdots,a_{n-1}$ 都离开队列之后，$a_n$ 才能退出队列。图\,\ref{fig:ds-queue} 所示为队列的示意图。
+
+队列在程序设计中也经常出现。一个最典型的例子就是操作系统中的作业排队。在允许多道程序
+\dsbesidefigure
+\begin{dsfigure}{队列的示意图}{fig:ds-queue}\input{assets/fig-3-2}\end{dsfigure}
+\end{dstextbesidefigure}
+\noindent 运行的计算机系统中，同时有几个作业运行。如果运行的结果都需要通过通道输出，那就要按请求输入的先后次序排队。每当通道传输完毕可以接受新的输出任务时，队头的作业先从队列中退出做输出操作。凡是申请输出的作业都从队尾进入队列。
+\section[案例引入]{案\quad 例\quad 引\quad 入}\label{sec:ds-stack-queue-cases}
+\begin{dscase}{case:ds-base-conversion}{数制的转换}
+十进制数 $N$ 和其他 $d$ 进制数的转换是计算机实现计算的基本问题，其解决方法很多，其中一个简单算法基于下列原理：
+\dsmathdisplay{N=(N\ \operatorname{div}\ d)\times d+N\bmod d\quad\text{（其中，div 为整除运算，mod 为求余运算）}}
+例如：$(1348)_{10}=(2504)_8$，其运算过程如下：
+\begin{dsarithwork}
+$N$ & $N\operatorname{div}8$ & $N\bmod 8$\\
+1348 & 168 & 4\\
+168 & 21 & 0\\
+21 & 2 & 5\\
+2 & 0 & 2
+\end{dsarithwork}
+假设现要编制一个满足下列要求的程序：对于输入的任意一个非负十进制整数，输出与其等值的八进制数。上述计算过程是从低位到高位顺序产生八进制数的各个数位；而输出过程应从高位到低位进行，恰好和计算过程相反，因而我们可以使用栈来解决这个问题。在计算过程中依次将得到的余数压入栈中，计算完毕后，再依次弹出栈中的余数就是数制转换的结果。
+\end{dscase}
+\begin{dscase}{case:ds-bracket-match}{括号匹配的检验}
+假设表达式中允许包含两种括号：圆括号和方括号，其嵌套的顺序随意，即 \texttt{([]())} 或 \texttt{[([]\allowbreak[])]} 等为正确的格式，\texttt{[(]} 或 \texttt{([())} 或 \texttt{(()])} 均为不正确的格式。检验括号是否匹配的方法可用“期待的急迫程度”这个概念来描述。例如，考虑下列括号序列：
+\begin{dspositiontrace}
+\texttt{[} & \texttt{(} & \texttt{[} & \texttt{]} & \texttt{[} & \texttt{]} & \texttt{)} & \texttt{]}\\
+1&2&3&4&5&6&7&8
+\end{dspositiontrace}
+\end{dscase}
+\end{dssourcepage}

@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,>=latex,line width=.5bp,font=\fontsize{7.6bp}{9bp}\selectfont]
+\dsQueueSentinel{25}{0}{}
+\dsQueueLinkedNode{25}{22}{}{}
+\dsQueueLinkedNode{25}{44}{}{}
+\dsQueueLinkedNode{25}{88}{}{$\wedge$}
+\node[above] at (34,0){data};\node[above] at (52,0){next};
+\draw[->] (1,7)--(25,7);\node[above] at (7,7){Q.front};
+\draw[->] (1,95)--(25,95);\node[above] at (7,95){Q.rear};
+\draw[->] (52,7)--(52,22);
+\draw[->] (52,29)--(52,44);
+\draw[->] (52,51)--(52,65);
+\draw[densely dotted,line cap=round] (52,67)--(52,74);
+\draw[->] (52,76)--(52,88);
+\node[anchor=west] at (63,29){队头};\node[anchor=west] at (63,95){队尾};
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+\begin{dsgraphpic}[x=12.1bp,y=11.5bp,ds/node/.append style={minimum size=9.75bp}]{拓扑排序示例。原 AOV 网依次输出六、一、四、三、二、五。每个小图只保留尚未输出的顶点和它们之间的弧。}
+\dsgraphgroup{0,0}{
+ \dsgraphvertices{a/0/0/\dsgraphv1,b/2.04/0/\dsgraphv2,c/2.04/-1.72/\dsgraphv3,d/0/-1.72/\dsgraphv4,e/2.04/-3.44/\dsgraphv5,f/0/-3.44/\dsgraphv6}
+ \dsgrapharrows{a/b,a/c,a/d,c/b,c/e,d/e,f/d,f/e}
+ \node at (1.02,-5) {（a）AOV-网};}
+\dsgraphgroup{5.5,0}{
+ \dsgraphvertices{a/0/0/\dsgraphv1,b/2.04/0/\dsgraphv2,c/2.04/-1.72/\dsgraphv3,d/0/-1.72/\dsgraphv4,e/2.04/-3.44/\dsgraphv5}
+ \dsgrapharrows{a/b,a/c,a/d,c/b,c/e,d/e}
+ \node at (1.02,-5) {（b）输出 $v_6$ 之后};}
+\dsgraphgroup{10.65,0}{
+ \dsgraphvertices{b/2.04/0/\dsgraphv2,c/2.04/-1.72/\dsgraphv3,d/0/-1.72/\dsgraphv4,e/2.04/-3.44/\dsgraphv5}
+ \dsgrapharrows{c/b,c/e,d/e}
+ \node at (1.02,-5) {（c）输出 $v_1$ 之后};}
+\dsgraphgroup{16.25,0}{
+ \dsgraphvertices{b/1.02/0/\dsgraphv2,c/1.02/-1.72/\dsgraphv3,e/1.02/-3.44/\dsgraphv5}
+ \dsgrapharrows{c/b,c/e}
+ \node at (1.02,-5) {（d）输出 $v_4$ 之后};}
+\dsgraphgroup{21.8,0}{
+ \dsgraphvertices{b/1.02/0/\dsgraphv2,e/1.02/-3.44/\dsgraphv5}
+ \node at (1.02,-5) {（e）输出 $v_3$ 之后};}
+\dsgraphgroup{27.28,0}{
+ \dsgraphvertices{e/1.02/-3.44/\dsgraphv5}
+ \node at (1.02,-5) {（f）输出 $v_2$ 之后};}
+\end{dsgraphpic}

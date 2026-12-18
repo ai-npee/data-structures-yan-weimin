@@ -1,0 +1,28 @@
+% Physical 115; printed 107.
+\begin{dssourcepage}{107}{odd}
+\begin{dsalgorithmcontinuation}{alg:ds-string-circular-toy}
+\begin{dscode}[fontsize=\dsStringCodeSize,vspace=2bp]
+    if(flag) outFile<<Vir+1<<"    "<<Person.ch+1<<" "<<"YES"<<endl;
+    else     outFile<<Vir+1<<"    "<<Person.ch+1<<" "<<"NO"<<endl;
+  }                                  //while
+}
+\end{dscode}
+\begin{dsalgorithmphase}{算法分析}
+对于每一个待检测的任务而言，该算法都需要执行 $m$ 次模式匹配，假设人的 DNA 序列长度为 $n$，由于 BF 算法的时间复杂度为 $O(m*n)$，因此，对于每一个待检测的任务，时间复杂度都为 $O(m*m*n)$。如果待检测的任务个数为 $num$，则上述算法的时间复杂度为 $O(num*m*m*n)$，时间复杂度较高。利用 KMP 算法完成模式匹配将有效地提高匹配效率，读者可以模仿该算法，实现利用 KMP 算法完成检测的方案。
+\end{dsalgorithmphase}
+\end{dsalgorithmcontinuation}
+\section[小结]{小\qquad 结}\label{sec:ds-strings-arrays-summary}
+本章介绍了三种数据结构：串、数组和广义表，主要内容如下。
+\begin{dsparagraphlist}
+\dssummaryitem 串是内容受限的线性表，它限定了表中的元素为字符。串有两种基本存储结构：顺序存储和链式存储，但多采用顺序存储结构。串的常用算法是模式匹配算法，主要有 BF 算法和 KMP 算法。BF 算法实现简单，但存在回溯，效率低，时间复杂度为 $O(m\times n)$。KMP 算法对 BF 算法进行改进，消除回溯，提高了效率，时间复杂度为 $O(m+n)$。
+\dssummaryitem 多维数组可以看成是线性表的推广，其特点是结构中的元素本身可以是具有某种结构的数据，但属于同一数据类型。一个 $n$ 维数组实质上是 $n$ 个线性表的组合，其每一维都是一个线性表。数组一般采用顺序存储结构，故存储多维数组时，应先将其确定转换为一维结构，有按“行”转换和按“列”转换两种。科学与工程计算中的矩阵通常用二维数组来表示，为了节省存储空间，对于几种常见形式的特殊矩阵，比如对称矩阵、三角矩阵和对角矩阵，在存储时可进行压缩存储，即为多个值相同的元只分配一个存储空间，对零元不分配空间。
+\dssummaryitem 广义表是另外一种线性表的推广形式，表中的元素可以是称为原子的单个元素，也可以是一个子表，所以线性表可以看成广义表的特例。广义表的结构相当灵活，在某种前提下，它可以兼容线性表、数组、树和有向图等各种常用的数据结构。广义表的常用操作有取表头和取表尾。广义表通常采用链式存储结构：头尾链表的存储结构和扩展线性链表的存储结构。
+\end{dsparagraphlist}
+学习完本章后，要求掌握串的存储方法，理解串的两种模式匹配算法，尤其是 KMP 算法。明确数组和广义表这两种数据结构的特点，掌握数组存储时地址计算方法，掌握几种特殊矩阵的压缩存储方法，了解广义表的两种链式存储结构。
+\begin{dsexercises}
+\begin{dsexercise}{ex:ds-strings-arrays-mcq}\textbf{选择题}
+\begin{dsmcq}{串是一种特殊的线性表，其特殊性体现在\dsemptychoice。}
+\end{dsmcq}
+\end{dsexercise}
+\end{dsexercises}
+\end{dssourcepage}

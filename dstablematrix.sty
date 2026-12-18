@@ -1,0 +1,12 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dstablematrix}[2026/12/18 semantic comparison tables]
+\RequirePackage{multirow}
+\newcommand\dsdiagonalcell[3]{\begin{tikzpicture}[x=1bp,y=-1bp,baseline=-10bp]
+ \draw[line width=.36bp] (0,0)--(#1,23);
+ \node[anchor=north east,inner sep=2bp] at (#1,0){#2};
+ \node[anchor=south west,inner sep=2bp] at (0,23){#3};
+\end{tikzpicture}}
+\newenvironment{dscomparegrid}{\begingroup\setlength\tabcolsep{3.3bp}\renewcommand\arraystretch{1.12}}{\endgroup}
+\newcommand\dsresumechoices[1]{\setcounter{dsquestionpart}{#1}\setcounter{dsoption}{0}}
+\newcommand\dscontinuedpart[1]{\par\refstepcounter{dsquestionpart}\indent（\arabic{dsquestionpart}）#1\par}
+\endinput

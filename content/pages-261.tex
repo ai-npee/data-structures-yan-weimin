@@ -1,0 +1,14 @@
+% Physical page 261; printed page 253.
+\dsforestturn{253}{1}
+\begin{dsfigure}{堆排序的过程}{fig:ds-sort-heap-trace}
+\input{assets/sort/fig-8-12}
+\end{dsfigure}
+\end{dsexample}
+\begin{dsalgdetail}{算法分析}
+\begin{dsforeststeps}
+\dsforeststep 时间复杂度
+
+堆排序的运行时间主要耗费在建初堆和调整堆时进行的反复“筛选”上。
+
+设有 $n$ 个记录的初始序列所对应的完全二叉树的深度为 $h$，建初堆时，每个非终端结点都要自上而下进行“筛选”。由于第 $i$ 层上的结点数小于等于 $2^{i-1}$，且第 $i$ 层结点最大下移的深度为 $h-i$，
+\end{dsforeststeps}

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.52bp,font=\fontsize{7.9bp}{9bp}\selectfont]
+\node[anchor=west,inner sep=0pt] at (0,1){调用者};
+\node at (61,1){参数表}; \node at (99,1){返回地址};
+\foreach \y/\who/\n in {12/Fact (1)/0,33/Fact (2)/1,54/Fact (3)/2,75/Fact (4)/3,96/main()/4}{
+ \node[anchor=west,inner sep=0pt] at (0,\y+6){\who};
+ \draw (49,\y) rectangle (118,\y+13);
+ \draw (72,\y)--(72,\y+13);
+ \node[anchor=east] at (71,\y+6){\n};
+}
+\end{tikzpicture}

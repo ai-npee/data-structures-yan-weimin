@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,font=\fontsize{7.9bp}{9.55bp}\selectfont,line width=.68bp]
+\node at (0,25){\large$\varnothing$};
+\node at (0,44){（a）空二叉树};
+\draw (118,25) circle (7.3);
+\node at (118,44){（b）仅有根结点的二叉树};
+\draw (275,-8) circle (7.3);
+\draw (270,-3)--(257,10);\dsTreeBlob{258}{11}{1}
+\node at (261,44){（c）右子树为空的二叉树};
+\draw (51,70) circle (7.3);
+\draw (46,75)--(33,87) (56,75)--(68,87);
+\dsTreeBlob{34}{86}{1}\dsTreeBlob{67}{86}{-1}
+\node at (45,117){（d）左、右子树均非空的二叉树};
+\draw (226,70) circle (7.3);\draw (231,75)--(245,88);\dsTreeBlob{244}{86}{-1}
+\node at (249,117){（e）左子树为空的二叉树};
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+\begin{dsdiagram}[x=1bp,y=-1bp,font=\fontsize{7bp}{8bp}\selectfont]{在内存中按地址顺序保存线性表各元素，最后位置后为剩余空间。}
+\node at (12,0){存储地址};\node at (74,0){内存状态};\node[align=center] at (125,4){数据元素在线性\\表中的位序};
+\draw (49,29) rectangle (102,177);
+\foreach \y in {43,57,78,92,113,127,141,163}{\draw (49,\y)--(102,\y);}
+\foreach \y/\address/\value/\pos in {36/{b}/{a_1}/1,50/{b+l}/{a_2}/2,67/{\vdots}/{\vdots}/{\vdots},85/{b+(i-1)l}/{a_i}/i,100/{\vdots}/{\vdots}/{\vdots},120/{b+(n-1)l}/{a_n}/n}{
+ \node[anchor=west] at (0,\y){$\address$};
+ \node at (75.5,\y){$\value$};
+ \node at (118,\y){$\pos$};
+}
+\node[anchor=west] at (0,134){$b+nl$};
+\node[anchor=west] at (12,151){$\vdots$};
+\node[anchor=east,inner sep=0pt,font=\fontsize{6.3bp}{7bp}\selectfont] at (47,170){$b+(\mathrm{maxlen}-1)l$};
+\draw[decorate,decoration={brace,amplitude=3bp}] (105,128)--(105,177) node[midway,right=4bp]{空闲};
+\end{dsdiagram}

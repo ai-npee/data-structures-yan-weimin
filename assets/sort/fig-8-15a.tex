@@ -1,0 +1,8 @@
+\begin{dssortpicture}[x=28.6bp,y=14.7bp,dsradix/.style={draw,minimum width=17.4bp,minimum height=11bp,inner sep=.1bp}]{链式基数排序初态、第一趟按个位分配、和收集完成后的链表。f 是链队列头指针，e 是尾指针。}
+\dssortRadixChain{a}{.42,0}{278,109,063,930,589,184,505,269,008,083}
+\node at (4.7,-1.15) {（a）初始状态};
+\dssortRadixBuckets{b}{0,-8.38}{0/{930},3/{063,083},4/{184},5/{505},8/{278,008},9/{109,589,269}}
+\node at (4.5,-9.52) {（b）第一趟分配之后};
+\dssortRadixChain{c}{.20,-11.06}{930,063,083,184,505,278,008,109,589,269}
+\node at (4.7,-12.2) {（c）第一趟收集之后};
+\end{dssortpicture}

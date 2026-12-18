@@ -1,0 +1,27 @@
+% Physical 121; printed 113.
+\begin{dssourcepage}{113}{odd}
+\noindent 堂兄弟。
+\begin{dsparagraphlist}
+\setcounter{dsparagraphitem}{11}
+\dssummaryitem \textbf{树的深度}：树中结点的最大层次称为树的深度或高度。图\,\ref{fig:ds-tree-example}（b）所示的树的深度为 4。
+\dssummaryitem \textbf{有序树和无序树}：如果将树中结点的各子树看成从左至右是有次序的（即不能互换），则称该树为有序树，否则称为无序树。在有序树中最左边的子树的根称为第一个孩子，最右边的称为最后一个孩子。
+\dssummaryitem \textbf{森林}：是 $m$（$m\geqslant0$）棵互不相交的树的集合。对树中每个结点而言，其子树的集合即为森林。由此，也可以用森林和树相互递归的定义来描述树。
+\end{dsparagraphlist}
+就逻辑结构而言，任何一棵树都是一个二元组 $\mathit{Tree}=(\mathit{root},F)$，其中 $\mathit{root}$ 是数据元素，称作树的根结点；$F$ 是 $m$（$m\geqslant0$）棵树的森林，$F=(T_1,T_2,\cdots,T_m)$，其中 $T_i=(r_i,F_i)$ 称作根 $\mathit{root}$ 的第 $i$ 棵子树；当 $m\ne0$ 时，在树根和其子树森林之间存在下列关系：
+\dsmathdisplay{RF=\{\langle\mathit{root},r_i\rangle\mid i=1,2,\cdots,m,\ m>0\}}
+这个定义将有助于得到森林和树与二叉树之间转换的递归定义。
+\subsection{二叉树的定义}\label{sec:ds-binary-tree-definition}
+\textbf{二叉树}（Binary Tree）是 $n$（$n\geqslant0$）个结点所构成的集合，它或为空树（$n=0$）；或为非空树，对于非空树 $T$：
+\begin{dsparagraphlist}
+\dssummaryitem 有且仅有一个称之为根的结点；
+\dssummaryitem 除根结点以外的其余结点分为两个互不相交的子集 $T_1$ 和 $T_2$，分别称为 $T$ 的左子树和右子树，且 $T_1$ 和 $T_2$ 本身又都是二叉树。
+\end{dsparagraphlist}
+二叉树与树一样具有递归性质，二叉树与树的区别主要有以下两点：
+\begin{dsparagraphlist}
+\dssummaryitem 二叉树每个结点至多只有两棵子树（即二叉树中不存在度大于 2 的结点）；
+\dssummaryitem 二叉树的子树有左右之分，其次序不能任意颠倒。
+\end{dsparagraphlist}
+二叉树的递归定义表明二叉树或为空，或是由一个根结点加上两棵分别称为左子树和右子树的、互不相交的二叉树组成。由于这两棵子树也是二叉树，则由二叉树的定义，它们也可以是空树。由此，二叉树可以有 5 种基本形态，如图\,\ref{fig:ds-binary-five-forms} 所示。
+\begin{dsfigure}{二叉树的 5 种基本形态}{fig:ds-binary-five-forms}\input{assets/treefirst/fig-5-3}\end{dsfigure}
+\ref{sec:ds-tree-terms}\,小节中引入的有关树的术语是都适用于二叉树。
+\end{dssourcepage}

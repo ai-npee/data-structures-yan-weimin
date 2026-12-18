@@ -1,0 +1,64 @@
+% Semantic graph-chapter helpers. Existing shared counters and diagrams remain authoritative.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dsgraph}[2026/12/18 structured graph chapter]
+\RequirePackage{dsforest}
+\newcounter{dsgraphterm}[chapter]
+\newif\ifdsgraphcontinuingexample
+\newenvironment{dsgraphterms}{\par\setcounter{dsgraphterm}{0}\ignorespaces}{\par}
+\newcommand\dsgraphterm[1]{\par\refstepcounter{dsgraphterm}\indent（\arabic{dsgraphterm}）\textbf{#1：}\ignorespaces}
+\newcommand\dsgraphtermrest[2]{\par\refstepcounter{dsgraphterm}\noindent\begin{minipage}[t]{.66\linewidth}\vspace{0pt}\setlength\parindent{2em}\indent（\arabic{dsgraphterm}）\textbf{#1：}#2\end{minipage}}
+\newcommand\dsgraphcase[2]{\par\refstepcounter{dsgraphcase}\label{#1}\indent\textbf{案例\,\thedsgraphcase：#2。}\par}
+\newcounter{dsgraphcase}[chapter]
+\renewcommand\thedsgraphcase{\thechapter.\arabic{dsgraphcase}}
+\newcommand\dsgraphchecked[2]{\dscheckedref{#1}{#2}}
+\newcommand\dsgraphvertices[1]{\foreach \id/\x/\y/\txt in {#1}{\dsnode{\id}{\x,\y}{\txt}}}
+\newcommand\dsgraphlinks[1]{\foreach \source/\target in {#1}{\dsedge{\source}{\target}}}
+\newcommand\dsgrapharrows[1]{\foreach \source/\target in {#1}{\dsarrow{\source}{\target}}}
+\newcommand\dsgraphv[1]{$V_{#1}$}
+\newcommand\dsgraphgroup[2]{\begin{scope}[shift={(#1)}]#2\end{scope}}
+\newenvironment{dsgraphpic}[2][]{\begin{dsdiagram}[x=10bp,y=10bp,font=\fontsize{7.5bp}{9bp}\selectfont,ds/node/.append style={minimum size=10bp,inner sep=0pt},#1]{#2}}{\end{dsdiagram}}
+\newenvironment{dsgraphadt}{\par\smallskip\begingroup\fontsize{8.3bp}{11.35bp}\selectfont\parindent=2.45em\ignorespaces}{\par\endgroup}
+\newcommand\dsadtobject[1]{\par\indent\textbf{#1：}\ignorespaces}
+\newcommand\dsadtrelation[1]{\par\noindent\hspace*{3.4em}#1\par}
+\newcommand\dsadtoperation[3]{\par\noindent\hspace*{2.5em}\texttt{#1}\par\nobreak\noindent\hspace*{3.4em}初始条件：#2\par\nobreak\noindent\hspace*{3.4em}操作结果：#3\par}
+\newcommand\dsgraphmatrix[1]{\ensuremath{\begin{bmatrix}#1\end{bmatrix}}}
+\newcommand\dsgraphadjrow[3]{%
+ \node[anchor=east,inner sep=1.5bp] at (-.53,-#1) {#1};
+ \dsforestarrayfield{0}{-#1}{\dsgraphv{#2}}
+ \if\relax\detokenize{#3}\relax
+  \dsforestarrayfield{1.04}{-#1}{$\wedge$}
+ \else
+  \dsforestarrayfield{1.04}{-#1}{}
+  \pgfmathtruncatemacro\DSgraphLast{dim({#3})}
+  \foreach \vert [count=\i] in {#3}{
+    \pgfmathsetmacro\DSx{3.08+2.73*(\i-1)}
+    \draw[ds/link] ({\DSx-2.04},-#1) -- ({\DSx-.52},-#1);
+    \dsforestfield{}{\DSx}{-#1}{\vert}
+    \ifnum\i=\DSgraphLast\relax\dsforestfield{}{\DSx+1.04}{-#1}{$\wedge$}\else\dsforestfield{}{\DSx+1.04}{-#1}{}\fi
+  }
+ \fi}
+\newenvironment{dsgraphnotice}{\par\smallskip\hrule\smallskip\noindent\textbf{注意}\quad\ignorespaces}{\par\smallskip\hrule\smallskip}
+\newenvironment{dsgraphlisting}{\par}{\par}
+
+\newcommand\dsgraphrecord[4]{%
+ \foreach \value [count=\field from 0] in {#4}{
+  \pgfmathsetmacro\dsfieldat{(#2)+\field}
+  \draw ({\dsfieldat-.5},{(#3)-.47}) rectangle ++(1,.94);
+  \node[inner sep=0pt] at (\dsfieldat,#3) {\value};
+  \coordinate (#1-\field) at (\dsfieldat,#3);
+  \coordinate (#1-n-\field) at (\dsfieldat,{(#3)+.47});
+  \coordinate (#1-s-\field) at (\dsfieldat,{(#3)-.47});
+ }
+ \coordinate (#1-west) at ({(#2)-.5},#3);
+}
+\newcommand\dsgraphrouted[1]{\draw[ds/link] #1;}
+\newcommand\dsgraphfoot[1]{\begingroup\renewcommand\thefootnote{\dsforestcircleof{\value{footnote}}}\footnote{#1}\endgroup}
+
+\newcommand\dsgraphweighted[1]{\foreach \start/\target/\weight/\side in {#1}{\draw (\start)--node[\side,inner sep=0.65bp]{\weight}(\target);}}
+\newcommand\dsgraphmstnodes{\dsgraphvertices{a/2.35/0/\dsgraphv1,b/0/-1.6/\dsgraphv2,c/2.35/-2.45/\dsgraphv3,d/4.7/-1.6/\dsgraphv4,e/.87/-4.32/\dsgraphv5,f/3.89/-4.32/\dsgraphv6}}
+\newcommand\dsgraphmstcaption[1]{\node at (2.38,-5.6) {（#1）};}
+\newcommand\dsgraphpairvalue[2]{\shortstack{#1\\#2}}
+\newenvironment{dsgraphcalc}{\par\begingroup\setlength{\parskip}{0pt}\fontsize{9.9bp}{13.3bp}\selectfont}{\par\endgroup}
+\newcommand\dsgraphcalcrow[1]{\par\indent\ensuremath{\displaystyle#1}\par}
+\newcommand\dsgraphchoices[4]{\par\nobreak\noindent\hspace*{2.3em}\makebox[.235\linewidth][l]{\dsforestchoice{#1}}\makebox[.22\linewidth][l]{\dsforestchoice{#2}}\makebox[.22\linewidth][l]{\dsforestchoice{#3}}\makebox[.23\linewidth][l]{\dsforestchoice{#4}}\par}
+\endinput

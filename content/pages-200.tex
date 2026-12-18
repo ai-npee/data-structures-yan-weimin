@@ -1,0 +1,48 @@
+% Physical page 200; printed page 192.
+\dsforestturn{192}{0}
+\noindent 在查找成功时的\textbf{平均查找长度}（Average Search Length，ASL）。
+
+对于含有 $n$ 个记录的表，查找成功时的平均查找长度为
+\begin{equation}
+\mathrm{ASL}=\sum_{i=1}^n P_i C_i \tag{7-1}\label{eq:ds-search-asl}
+\end{equation}
+\noindent 其中，$P_i$ 为查找表中第 $i$ 个记录的概率，且 $\displaystyle\sum_{i=1}^n P_i=1$；
+
+$C_i$ 为找到表中其关键字与给定值相等的第 $i$ 个记录时，和给定值已进行过比较的关键字个数。显然，$C_i$ 随查找过程不同而不同。
+
+由于查找算法的基本运算是关键字之间的比较操作，所以可用平均查找长度来衡量查找算法的性能。
+
+\section{线性表的查找}\label{sec:ds-search-linear}
+
+在查找表的组织方式中，线性表是最简单的一种。本节将介绍基于线性表的顺序查找、折半查找和分块查找。
+
+\subsection{顺序查找}\label{sec:ds-search-sequential}
+
+\textbf{顺序查找}（Sequential Search）的查找过程为：从表的一端开始，依次将记录的关键字和给定值进行比较，若某个记录的关键字和给定值相等，则查找成功；反之，若扫描整个表后，仍未找到关键字和给定值相等的记录，则查找失败。
+
+顺序查找方法既适用于线性表的顺序存储结构，又适用于线性表的链式存储结构。下面只介绍以顺序表作为存储结构时实现的顺序查找算法。
+
+数据元素类型定义如下：
+\begin{dsforestcode}
+typedef struct{
+   KeyType key;                           //关键字域
+   InfoType otherinfo;                    //其他域
+}ElemType;
+\end{dsforestcode}
+顺序表的定义同第\,\dscheckedref{ch:linear-lists}{2}\,章：
+\begin{dsforestcode}
+typedef struct{
+   ElemType *R;                           //存储空间基地址
+   int length;                            //当前长度
+}SSTable;
+\end{dsforestcode}
+
+在此定义下，顺序查找算法便与第\,\dscheckedref{ch:linear-lists}{2}\,章的算法\,\dscheckedref{alg:ds-seq-get}{2.2} 一样。在此假设元素从 \texttt{ST.R[1]} 开始顺序向后存放，\texttt{ST.R[0]} 闲置不用，查找时从表的最后开始比较，如算法\,\ref{alg:ds-search-seq} 所示。
+\begin{dsalgorithm}{顺序查找}{alg:ds-search-seq}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+int Search_Seq(SSTable ST,KeyType key)
+{//在顺序表 ST 中顺序查找其关键字等于 key 的数据元素。若找到，则函数值为该元素在表中的位置，否则为 0
+   for(i=ST.length;i>=1;--i)
+      if(ST.R[i].key==key) return i;      //从后往前找
+\end{dsforestcode}

@@ -1,0 +1,6 @@
+\begin{dsgridtable}{m{.17\linewidth}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X}
+\dssearchtablecorner{查找方法}{比较项目}&\centering 顺序查找&\centering 折半查找&\centering\arraybackslash 分块查找\\\hline
+查找时间复杂度&$O(n)$&$O(\log_2n)$&与确定所在块的查找方法有关\\\hline
+特点&算法简单，对表结构无任何要求，但查找效率较低&对表结构要求较高，查找效率较高&对表结构有一定要求，查找效率介于折半查找和顺序查找之间\\\hline
+适用情况&任何结构的线性表，不经常做插入和删除&有序的顺序表，不经常做插入和删除&块间有序、块内无序的顺序表，经常做插入和删除\\
+\end{dsgridtable}

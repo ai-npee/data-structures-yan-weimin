@@ -1,0 +1,44 @@
+% Physical page 262; printed page 254.
+\dsforestturn{254}{0}
+\noindent 每下移一层要做两次比较，所以建初堆时关键字总的比较次数为
+\[
+\sum_{i=h-1}^1 2^{i-1}\cdot2(h-i)=\sum_{i=h-1}^1 2^i\cdot(h-i)
+=\sum_{j=1}^{h-1}2^{h-j}\cdot j\leq2n\sum_{j=1}^{h-1} j/2^j\leq4n
+\]
+调整建新堆时要做 $n-1$ 次“筛选”，每次“筛选”都要将根结点下移到合适的位置。$n$ 个结点的完全二叉树的深度为 $\lfloor\log_2 n\rfloor+1$，则重建堆时关键字总的比较次数不超过
+\[
+2(\lfloor\log_2(n-1)\rfloor+\lfloor\log_2(n-2)\rfloor+\cdots+\log_2 2)<2n(\lfloor\log_2 n\rfloor)
+\]
+由此，堆排序在最坏的情况下，其时间复杂度也为 $O(n\log_2 n)$。
+
+实验研究表明，平均性能接近于最坏性能。
+\begin{dsforeststeps}
+\setcounter{dsforeststep}{1}
+\dsforeststep 空间复杂度
+
+仅需一个记录大小供交换用的辅助存储空间，所以空间复杂度为 $O(1)$。
+\end{dsforeststeps}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法特点}
+\begin{dsforeststeps}
+\dsforeststep 是不稳定排序。
+\dsforeststep 只能用于顺序结构，不能用于链式结构。
+\dsforeststep 初始建堆所需的比较次数较多，因此记录数较少时不宜采用。堆排序在最坏情况下时间复杂度为 $O(n\log_2 n)$，相对于快速排序最坏情况下的 $O(n^2)$ 而言是一个优点，当记录较多时较为高效。
+\end{dsforeststeps}
+\end{dsalgdetail}
+\end{dsalgorithm}
+\section[归并排序]{归\quad 并\quad 排\quad 序}\label{sec:ds-sort-merge}
+\textbf{归并排序}（Merging Sort）就是将两个或两个以上的有序表合并成一个有序表的过程。将两个有序表合并成一个有序表的过程称为 \textbf{2-路归并}，2-路归并最为简单和常用。下面以 2-路归并为例，介绍归并排序算法。
+
+归并排序算法的思想是：
+
+假设初始序列含有 $n$ 个记录，则可看成是 $n$ 个有序的子序列，每个子序列的长度为 1，然后两两归并，得到 $\lceil n/2\rceil$ 个长度为 2 或 1 的有序子序列；再两两归并，$\cdots\cdots$，如此重复，直至得到一个长度为 $n$ 的有序序列为止。
+\begin{dsexample}{ex:ds-sort-merge}
+已知待排序记录的关键字序列为 $\{49,38,65,97,76,13,27\}$，给出用 2-路归并排序法进行排序的过程。
+
+2-路归并排序的过程如图\,\ref{fig:ds-sort-merge-trace} 所示。
+\begin{dsfigure}{2-路归并排序过程}{fig:ds-sort-merge-trace}
+\input{assets/sort/fig-8-13}
+\end{dsfigure}
+\end{dsexample}
+2-路归并排序中的核心操作是，将待排序序列中前后相邻的两个有序序列归并为一个有序序列，其算法类似于第\,\dscheckedref{ch:linear-lists}{2}\,章的算法\,\dscheckedref{alg:ds-linear-merge-sequential}{2.16}。

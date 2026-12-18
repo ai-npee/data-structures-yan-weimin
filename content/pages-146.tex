@@ -1,0 +1,41 @@
+% Physical page 146; printed page 138.
+\dsforestturn{138}{0}
+\begin{dsminorhead}{哈夫曼算法的实现}\end{dsminorhead}
+哈夫曼树是一种二叉树，当然可以采用前面介绍过的通用存储方法，而由于哈夫曼树中没有度为 1 的结点，则一棵有 $n$ 个叶子结点的哈夫曼树共有 $2n-1$ 个结点，可以存储在一个大小为 $2n-1$ 的一维数组中。树中每个结点还要包含其双亲信息和孩子结点的信息，由此，每个结点的存储结构设计如图\,\ref{fig:ds-huffman-record} 所示。
+\begin{dsfigure}{哈夫曼树结点的形式}{fig:ds-huffman-record}
+\input{assets/forest/fig-5-27}
+\end{dsfigure}
+\dsforestsourcecodehead{哈夫曼树的存储表示}
+\begin{dsforestcode}
+    typedef struct{
+       int weight;                         //结点的权值
+       int parent,lchild,rchild;            //结点的双亲、左孩子、右孩子的下标
+    }HTNode,*HuffmanTree;                   //动态分配数组存储哈夫曼树
+\end{dsforestcode}
+哈夫曼树的各结点存储在由 HuffmanTree 定义的动态分配的数组中，为了实现方便，数组的 0 号单元不使用，从 1 号单元开始使用，所以数组的大小为 $2n$。将叶子结点集中存储在前面部分 $1\sim n$ 个位置，而后面的 $n-1$ 个位置存储其余非叶子结点。
+\begin{dsalgorithm}{构造哈夫曼树}{alg:ds-huffman-tree}
+\begin{dsalgdetail}{算法步骤}
+构造哈夫曼树算法的实现可以分成两大部分。
+\begin{dsforestcirc}
+\item \textbf{初始化：}首先动态申请 $2n$ 个单元；然后循环 $2n-1$ 次，从 1 号单元开始，依次将 1 至 $2n-1$ 所有单元中的双亲、左孩子、右孩子的下标都初始化为 0；最后再循环 $n$ 次，输入前 $n$ 个单元中叶子结点的权值。
+\item \textbf{创建树：}循环 $n-1$ 次，通过 $n-1$ 次的选择、删除与合并来创建哈夫曼树。选择是从当前森林中选择双亲为 0 且权值最小的两个树根结点 s1 和 s2；删除是指将结点 s1 和 s2 的双亲改为非 0；合并就是将 s1 和 s2 的权值和作为一个新结点的权值依次存入到数组的第 $n+1$ 之后的单元中，同时记录这个新结点左孩子的下标为 s1，右孩子的下标为 s2。
+\end{dsforestcirc}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+    void CreateHuffmanTree(HuffmanTree &HT,int n)
+    {//构造哈夫曼树 HT
+       if(n<=1) return;
+       m=2*n-1;
+       HT=new HTNode[m+1];             //0 号单元未用，所以需要动态分配 m+1 个单元，HT[m] 表示根结点
+       for(i=1;i<=m;++i)              //将 1~m 号单元中的双亲、左孩子，右孩子的下标都初始化为 0
+          {HT[i].parent=0;HT[i].lchild=0;HT[i].rchild=0;}
+       for(i=1;i<=n;++i)              //输入前 n 个单元中叶子结点的权值
+          cin>>HT[i].weight;
+    /*----------初始化工作结束，下面开始创建哈夫曼树----------*/
+       for(i=n+1;i<=m;++i)
+       {//通过 n-1 次的选择、删除、合并来创建哈夫曼树
+          Select(HT,i-1, s1, s2);
+          //在 HT[k] (1≤k≤i-1) 中选择两个其双亲域为 0 且权值最小的结点，并返回它们在 HT 中的序号 s1 和 s2
+\end{dsforestcode}
+% The immediately following physical page continues the same algorithm block.

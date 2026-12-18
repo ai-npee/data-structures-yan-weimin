@@ -1,0 +1,25 @@
+\begin{dssearchpic}[x=19bp,y=13.5bp]{LR 型调整：先将 B 的右孩子 C 左旋到 B 的位置，再从 A 右旋。最终 C 左接 B、右接 A；中间子树分别改接到 B 和 A。}
+\dssearchnamedavl{A}{3.55,0}{2}
+\dssearchnamedavl{B}{1.2,-1.12}{-1}
+\dssearchnamedavl{C}{3.15,-2.08}{1}
+\dsedge{A}{B}\dsedge{B}{C}
+\dssearchblock{BL}{.12,-2.27}{25}{B_L}{B}{0}
+\dssearchblock{CL}{2.2,-3.13}{25}{C_L}{C}{1}
+\dssearchblock{CR}{4.15,-3.13}{19}{C_R}{C}{0}
+\dssearchblock{AR}{6.05,-1.43}{25}{A_R}{A}{0}
+\dssearchheight{-.70}{-2.27}{-4.36}{h-1}
+\dssearchheight{1.36}{-3.13}{-5.22}{h-1}
+\dssearchheight{3.22}{-3.13}{-4.71}{h-2}
+\dssearchheight{6.86}{-1.43}{-3.51}{h-1}
+\draw[densely dashed] (CL.south east) -- (6.8,-5.22);
+\dssearchrotarrow{8.65,-2.7}{LR}
+\dsnode[minimum size=13bp,align=center,font=\fontsize{7bp}{7.5bp}\selectfont]{RC}{13,0}{0\\C}
+\dsnode[minimum size=13bp,align=center,font=\fontsize{7bp}{7.5bp}\selectfont]{RB}{11.05,-1.25}{0\\B}
+\dsnode[minimum size=13bp,align=center,font=\fontsize{7bp}{7.5bp}\selectfont]{RA}{14.95,-1.25}{$-1$\\A}
+\dsedge{RC}{RB}\dsedge{RC}{RA}
+\dssearchblock{RBL}{10.05,-2.52}{24}{B_L}{RB}{0}
+\dssearchblock{RCL}{12.1,-2.52}{24}{C_L}{RB}{0}
+\dssearchblock{RCR}{13.9,-2.52}{19}{C_R}{RA}{0}
+\dssearchblock{RAR}{16,-2.52}{24}{A_R}{RA}{0}
+\draw[densely dashed] (RCR.south west) -- ++(0,-.42) -- ([yshift=-5.04bp]RCR.south east) -- (RCR.south east);
+\end{dssearchpic}

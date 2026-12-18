@@ -1,0 +1,21 @@
+% Editable circles and edges; normalized from the geometry of the original fig. 1.3.
+\begin{dsdiagram}[x=.306bp,y=-.306bp,baseline,
+  samplevertex/.style={circle,draw,fill=white,line width=.65bp,minimum size=7bp,inner sep=0pt},
+  labeltext/.style={inner sep=0pt,font=\heiti\bfseries\fontsize{7.7bp}{9bp}\selectfont}]{四种基本逻辑结构关系图。集合结构、线性结构、树结构和图结构。}
+\foreach \x/\y in {102/129,161/128,200/109,221/146,242/104,280/91,242/70,201/53,141/91}
+  \node[samplevertex] at (\x,\y) {};
+\draw[line width=.75bp] (460,119)--(699,119);
+\foreach \x in {460,521,580,640,699} \node[samplevertex] at (\x,119) {};
+\node[labeltext] at (200,211) {集合结构};\node[labeltext] at (575,211) {线性结构};
+\foreach \n/\x/\y in {t0/167/289,t1/89/343,t2/156/343,t3/207/343,t4/268/343,t5/64/389,t6/111/389,t7/172/389,t8/211/389,t9/252/389,ta/309/389,tb/124/452,tc/195/452}
+   \coordinate (\n) at (\x,\y);
+\foreach \a/\b in {t0/t1,t0/t2,t0/t3,t0/t4,t1/t5,t1/t6,t3/t7,t3/t8,t3/t9,t4/ta,t7/tb,t7/tc}
+    \draw[line width=.75bp] (\a)--(\b);
+\foreach \n in {t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,ta,tb,tc}\node[samplevertex] at (\n) {};
+\foreach \n/\x/\y in {g0/568/286,g1/648/320,g2/487/360,g3/530/435,g4/628/397,g5/680/459}
+    \coordinate (\n) at (\x,\y);
+\foreach \a/\b in {g0/g1,g0/g2,g0/g3,g1/g4,g1/g5,g2/g3,g3/g4,g3/g5,g4/g5}
+    \draw[line width=.75bp] (\a)--(\b);
+\foreach \n in {g0,g1,g2,g3,g4,g5}\node[samplevertex] at (\n) {};
+\node[labeltext] at (177,512) {树结构};\node[labeltext] at (590,512) {图结构};
+\end{dsdiagram}

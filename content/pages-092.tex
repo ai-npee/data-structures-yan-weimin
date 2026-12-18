@@ -1,0 +1,50 @@
+% Physical 092; printed 84.
+\begin{dssourcepage}{84}{even}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+{//n大于等于0
+  if(n<=0) return 1;
+  else return n*fact(n-1);
+}
+\end{dscode}
+则计算 fact($n$)需要调用该函数的次数为\dsemptychoice。
+\dschoicepair{$n+1$}{$n-1$}
+\dschoicepair{$n$}{$n+2$}
+\begin{dsmcq}{栈在\dsemptychoice 中有所应用。}
+\dschoicepair{递归调用}{函数调用}
+\dschoicepair{表达式求值}{前三个选项都有}
+\end{dsmcq}
+\begin{dsmcq}{为解决计算机主机与打印机间速度不匹配问题，通常设一个打印数据缓冲区。主机将要输出的数据依次写入该缓冲区，而打印机则依次从该缓冲区中取出数据。该缓冲区的逻辑结构应该是\dsemptychoice。}
+\dschoicepair{队列}{栈}
+\dschoicepair{线性表}{有序表}
+\end{dsmcq}
+\begin{dsmcq}{设栈 S 和队列 Q 的初始状态为空，元素 e1、e2、e3、e4、e5 和 e6 依次进入栈 S，一个元素出栈后即进入 Q，若 6 个元素出队的序列是 e2、e4、e3、e6、e5 和 e1，则栈 S 的容量至少应该是\dsemptychoice。}
+\dschoicepair{2}{3}
+\dschoicepair{4}{6}
+\end{dsmcq}
+\begin{dsmcq}{若一个栈以向量 V[1..$n$]存储，初始栈顶指针 top 设为 $n+1$，则元素 x 进栈的正确操作是\dsemptychoice。}
+\dschoicepair{\texttt{top++; V[top]=x;}}{\texttt{V[top]=x; top++;}}
+\dschoicepair{\texttt{top--; V[top]=x;}}{\texttt{V[top]=x; top--;}}
+\end{dsmcq}
+\begin{dsmcq}{设计一个判别表达式中左、右括号是否配对出现的算法，采用\dsemptychoice 数据结构最佳。}
+\dschoicepair{线性表的顺序存储结构}{队列}
+\dschoicepair{线性表的链式存储结构}{栈}
+\end{dsmcq}
+\begin{dsmcq}{用链接方式存储的队列，在进行删除运算时\dsemptychoice。}
+\dschoicepair{仅修改头指针}{仅修改尾指针}
+\dschoicepair{头、尾指针都要修改}{头、尾指针可能都要修改}
+\end{dsmcq}
+\begin{dsmcq}{循环队列存储在数组 A[0..$m$]中，则入队时的操作为\dsemptychoice。}
+\dschoicepair{\texttt{rear=rear+1}}{\texttt{rear=(rear+1)\%(m-1)}}
+\dschoicepair{\texttt{rear=(rear+1)\%m}}{\texttt{rear=(rear+1)\%(m+1)}}
+\end{dsmcq}
+\begin{dsmcq}{最大容量为 $n$ 的循环队列，队尾指针是 rear，队头是 front，则队空的条件是\dsemptychoice。}
+\dschoicepair{\texttt{(rear+1)\%n==front}}{\texttt{rear==front}}
+\dschoicepair{\texttt{rear+1==front}}{\texttt{(rear-1)\%n==front}}
+\end{dsmcq}
+\begin{dsmcq}{栈和队列的共同点是\dsemptychoice。}
+\dschoicepair{都是先进先出}{都是先进后出}
+\dschoicepair{只允许在端点处插入和删除元素}{没有共同点}
+\end{dsmcq}
+\begin{dsmcq}{一个递归算法必须包括\dsemptychoice。}
+\end{dsmcq}
+\end{dssourcepage}

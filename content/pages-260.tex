@@ -1,0 +1,43 @@
+% Physical page 260; printed page 252.
+\dsforestturn{252}{0}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+void CreatHeap(SqList &L)
+{//把无序序列 L.r[1..n] 建成大根堆
+   n=L.length;
+   for(i=n/2;i>0; --i)                //反复调用 HeapAdjust
+      HeapAdjust(L,i,n);
+}
+\end{dsforestcode}
+\end{dsalgdetail}
+\begin{dsexample}{ex:ds-sort-heap-create}
+已知无序序列为 $\{49,38,65,97,76,13,27,\overline{49}\}$，用“筛选法”将其调整为一个大根堆，给出建堆的过程。
+
+从图\,\ref{fig:ds-sort-heap-build}（a）所示的无序序列的最后一个非终端结点开始筛选，即从第 4 个元素 97 开始，由于 $97>49$，则无需交换。同理，第 3 个元素 65 不小于其左、右子树根的值，仍无需交换。而第 2 个元素 $38<97$，被筛选之后序列的状态如图\,\ref{fig:ds-sort-heap-build}（b）所示，然后对根元素 49 筛选之后得到图\,\ref{fig:ds-sort-heap-build}（c）所示的大根堆。
+\begin{dsfigure}{建初堆的过程}{fig:ds-sort-heap-build}
+\input{assets/sort/fig-8-11}
+\end{dsfigure}
+\end{dsexample}
+\end{dsalgorithm}
+\begin{dsminorhead}{堆排序算法的实现}\end{dsminorhead}
+根据前面堆排序算法步骤的描述，可知堆排序就是将无序序列建成初堆以后，反复进行交换和堆调整。在建初堆和调整堆算法实现的基础上，下面给出堆排序算法的实现。
+\begin{dsalgorithm}{堆排序}{alg:ds-sort-heap}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+void HeapSort(SqList &L)
+{//对顺序表 L 进行堆排序
+   CreatHeap(L);                    //把无序序列 L.r[1..L.length] 建成大根堆
+   for( i=L.length;i>1;--i)
+   {
+      x=L.r[1];                     //将堆顶记录和当前未经排序子序列 L.r[1..i] 中最后一个记录互换
+      L.r[1]=L.r[i];
+      L.r[i]=x;
+      HeapAdjust(L, 1, i-1);        //将 L.r[1..i-1] 重新调整为大根堆
+   }                                //for
+}
+\end{dsforestcode}
+\end{dsalgdetail}
+\begin{dsexample}{ex:ds-sort-heap}
+已知待排序记录的关键字序列为 $\{49,38,65,97,76,13,27,\overline{49}\}$，给出用堆排序法进行排序的过程。
+
+首先将无序序列建初堆，过程如图\,\ref{fig:ds-sort-heap-build} 所示。在初始大根堆的基础上，反复交换堆顶元素和最后一个元素，然后重新调整堆，直至最后得到一个有序序列，整个堆排序过程如图\,\ref{fig:ds-sort-heap-trace} 所示。

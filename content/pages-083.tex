@@ -1,0 +1,53 @@
+% Physical 083; printed 75.
+\begin{dssourcepage}{75}{odd}
+\begin{dsalgorithmcontinuation}{alg:ds-linked-queue-dequeue}
+\dsalgorithmstep 临时保存队头元素的空间，以备释放。
+\dsalgorithmstep 修改队头指针，指向下一个结点。
+\dsalgorithmstep 判断出队元素是否为最后一个元素，若是，则将队尾指针重新赋值，指向头结点。
+\dsalgorithmstep 释放原队头元素的空间。
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+Status DeQueue(LinkQueue &Q,QElemType &e)
+{//删除Q的队头元素，用e返回其值
+  if(Q.front==Q.rear) return ERROR;     //若队列空，则返回ERROR
+  p=Q.front->next;                     //p指向队头元素
+  e=p->data;                           //e保存队头元素的值
+  Q.front->next=p->next;               //修改头指针
+  if(Q.rear==p) Q.rear=Q.front;         //最后一个元素被删，队尾指针指向头结点
+  delete p;                            //释放原队头元素的空间
+  return OK;
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dsalgorithmcontinuation}
+需要注意的是，在链队出队操作时还要考虑当队列中最后一个元素被删后，队列尾指针也丢失了，因此需对队尾指针重新赋值（指向头结点）。
+\begin{dsminorhead}{取队头元素}
+与循环队列一样，当队列非空时，此操作返回当前队头元素的值，队头指针保持不变。
+\begin{dslinearalgorithm}{取链队的队头元素。}{alg:ds-linked-queue-head}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+SElemType GetHead(LinkQueue Q)
+{//返回Q的队头元素，不修改队头指针
+  if(Q.front!=Q.rear)                 //队列非空
+    return Q.front->next->data;      //返回队头元素的值，队头指针不变
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\section{案例分析与实现}\label{sec:ds-stack-cases-realization}
+在\,\ref{sec:ds-stack-queue-cases}\,节我们引入了 3 个有关栈应用的案例和一个有关队列应用的案例。本节对这四个案例作进一步的分析，然后分别利用栈和队列的基本操作给出案例中相关算法的具体实现。
+\begin{dscaserevisit}{case:ds-base-conversion}{3.1}{数制的转换}
+\begin{dsalgorithmphase}{案例分析}
+当将一个十进制整数 N 转换为八进制数时，在计算过程中，把 N 与 8 求余得到的八进制数的各位依次进栈，计算完毕后将栈中的八进制数依次出栈输出，输出结果就是待求得的八进制数。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{案例实现}
+在具体实现时，栈可以采用顺序存储表示也可以采用链式存储表示。
+\begin{dslinearalgorithm}{数制的转换}{alg:ds-base-convert}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 初始化一个空栈 S。
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsalgorithmphase}
+\end{dscaserevisit}
+\end{dssourcepage}

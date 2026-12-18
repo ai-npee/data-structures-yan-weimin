@@ -1,0 +1,8 @@
+\begin{dssearchpic}[x=13.4bp,y=11bp]{相同六个关键字形成不同二叉排序树：左树根四十五、三层；右树从十二到九十三为单支树、六层。}
+\foreach \i/\x/\y in {45/4/-4.4,24/2.4/-6.35,53/5.6/-6.35,12/.8/-8.3,37/4/-8.3,93/7.2/-8.3}{\dsnode{l\i}{\x,\y}{\i}}
+\foreach \a/\b in {45/24,45/53,24/12,24/37,53/93}{\dsedge{l\a}{l\b}}
+\foreach \i [count=\pos from 0] in {12,24,37,45,53,93}{\dsnode{r\i}{{15+.99*\pos},{-1.66*\pos}}{\i}}
+\foreach \a/\b in {12/24,24/37,37/45,45/53,53/93}{\dsedge{r\a}{r\b}}
+\node[align=center,font=\fontsize{7.65bp}{9.6bp}\selectfont] at (4,-11.9) {（a）关键字序列为（45，24，53，12，37，93）的\\二叉排序树};
+\node[align=center,font=\fontsize{7.65bp}{9.6bp}\selectfont] at (17.5,-11.9) {（b）关键字序列为（12，24，37，45，53，93）的\\单支树};
+\end{dssearchpic}

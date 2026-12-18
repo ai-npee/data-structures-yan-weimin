@@ -1,0 +1,13 @@
+% Source curves are illustrative, not re-fit or corrected to computed data.
+\begin{dsdiagram}[x=1bp,y=1bp,font=\fontsize{6.8bp}{8bp}\selectfont]{常见函数增长率。原图标注包括2的n次方、n的三次方除以2、5n的平方、100n和2000log₂n。}
+\draw (0,0)--(151,0) node[below]{$n$};
+\draw (0,0)--(0,115) node[left]{$T(n)$};
+\foreach \x/\lab in {26/5,51/10,73/15,102/20}{\draw (\x,0)--(\x,3) node[below=3bp]{\lab};}
+\foreach \y/\lab in {27/1000,55/2000,84/3000}{\draw (0,\y)--(3,\y) node[left=3bp]{\lab};}
+\draw[dashed,line width=.35bp] (0,55)--(102,55)--(102,0) (73,0)--(73,39) (51,0)--(51,27);
+\draw[line width=.7bp] (0,0)--(138,75) node[right]{$100n$};
+\draw[line width=.7bp] (6,1).. controls (26,21) and (87,22)..(149,26) node[right,yshift=-5bp]{$2000\log_2n$};
+\draw[line width=.8bp] (12,0).. controls (42,0) and (73,22)..(132,89) node[right]{$5n^2$};
+\draw[line width=.8bp] (10,0).. controls (50,0) and (73,12)..(101,107) node[right]{$\frac{n^3}{2}$};
+\draw[line width=.8bp] (17,0).. controls (47,0) and (58,14)..(61,113) node[right]{$2^n$};
+\end{dsdiagram}

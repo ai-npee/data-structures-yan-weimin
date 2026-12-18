@@ -1,0 +1,49 @@
+% Physical 035; printed 27.
+\begin{dssourcepage}{27}{odd}
+\noindent 仅需比较一次；而查找表中最后一个记录时，则需比较 $n$ 次。一般情况下 $C_i$ 等于 $i$。
+
+假设每个元素的查找概率相等，即
+\begin{dscompactdisplays}
+\dsmathdisplay{p_i=1/n}
+\noindent 则式\eqref{eq:ds-asl} 可简化为式\eqref{eq:ds-asl-uniform}
+\begin{equation}\label{eq:ds-asl-uniform}
+ASL=\frac{1}{n}\sum_{i=1}^{n}i=\frac{n+1}{2}
+\end{equation}
+\end{dscompactdisplays}
+由此可见，顺序表按值查找算法的平均时间复杂度为 $O(n)$。
+\begin{dsminorhead}{插入}
+线性表的插入操作是指在表的第 $i$ 个位置插入一个新的数据元素 $e$，使长度为 $n$ 的线性表
+\begin{dscompactdisplays}
+\dsmathdisplay{(a_1,\cdots,a_{i-1},a_i,\cdots,a_n)}
+\noindent 变成长度为 $n+1$ 的线性表
+\dsmathdisplay{(a_1,\cdots,a_{i-1},e,a_i,\cdots,a_n)}
+\end{dscompactdisplays}
+\begin{dspreviewcolumns}
+数据元素 $a_{i-1}$ 和 $a_i$ 之间的逻辑关系发生了变化。在线性表的顺序存储结构中，由于逻辑上相邻的数据元素在物理位置上也是相邻的，因此，除非 $i=n+1$，否则必须移动元素才能反映这个逻辑关系的变化。
+
+例如，图\,\ref{fig:ds-seq-insert} 所示为一个线性表在插入前后数据元素在存储空间中的位置变化。为了在线性表的第 5 个位置上插入一个值为 25 的数据元素，则需将第 5 个至第 8 个数据元素依次向后移动一个位置。
+
+一般情况下，在第 $i$（$1\leqslant i\leqslant n$）个位置插入一个元素时，需从最后一个元素即第 $n$ 个元素开始，依次向后移动一个位置，直至第 $i$ 个元素（共 $n-i+1$ 个元素）。
+\dsnextpreview
+\begin{dsfigure}{线性表插入前后的状况}{fig:ds-seq-insert}\input{assets/fig-2-5}\end{dsfigure}
+\end{dspreviewcolumns}
+\begin{dslinearalgorithm}{顺序表的插入}{alg:ds-seq-insert}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 判断插入位置 $i$ 是否合法（$i$ 值的合法范围是 $1\leqslant i\leqslant n+1$），若不合法则返回 ERROR。
+\dsalgorithmstep 判断顺序表的存储空间是否已满，若满则返回 ERROR。
+\dsalgorithmstep 将第 $n$ 个至第 $i$ 个位置的元素依次向后移动一个位置，空出第 $i$ 个位置（$i=n+1$ 时无需移动）。
+\dsalgorithmstep 将要插入的新元素 $e$ 放入第 $i$ 个位置。
+\dsalgorithmstep 表长加 1。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dslinearcode}[fontsize={\fontsize{8.6bp}{11.35bp}\selectfont},vspace=1bp]
+Status ListInsert(SqList &L,int i ,ElemType e)
+{//在顺序表L中第i个位置之前插入新的元素e，i值的合法范围是1!dsLte@~i!dsLte@~L.length+1
+   if((i<1)||(i>L.length+1)) return ERROR;         //i值不合法
+   if(L.length==MAXSIZE) return ERROR;            //当前存储空间已满
+   for(j=L.length-1;j>=i-1;j--)
+\end{dslinearcode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\end{dssourcepage}

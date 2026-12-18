@@ -1,0 +1,52 @@
+% Physical page 180; printed page 172.
+\dsforestturn{172}{0}
+\item 一维数组 Path[i]：记录从源点 $v_0$ 到终点 $v_i$ 的当前最短路径上 $v_i$ 的直接前驱顶点序号。其初值为：如果从 $v_0$ 到 $v_i$ 有弧，则 Path[i]为 $v_0$；否则为 $-1$。
+\item 一维数组 D[i]：记录从源点 $v_0$ 到终点 $v_i$ 的当前最短路径长度。其初值为：如果从 $v_0$ 到 $v_i$ 有弧，则 D[i]为弧上的权值；否则为 $\infty$。
+\end{dsforestcirc}
+显然，长度最短的一条最短路径必为 $(v_0,v_k)$，满足以下条件：
+\begin{equation*}D[k]=\operatorname{Min}\{D[i]\mid v_i\in V-S\}\end{equation*}
+求得顶点 $v_k$ 的最短路径后，将其加入到第一组顶点集 $S$ 中。
+
+每当加入一个新的顶点到顶点集 $S$，对第二组剩余的各个顶点而言，多了一个“中转”顶点，从而多了一个“中转”路径，所以要对第二组剩余的各个顶点的最短路径长度进行更新。
+
+原来 $v_0$ 到 $v_i$ 的最短路径长度为 $D[i]$，加进 $v_k$ 之后，以 $v_k$ 作为中间顶点的“中转”路径长度为：$D[k]+\text{G.arcs}[k][i]$，若 $D[k]+\text{G.arcs}[k][i]< D[i]$，则用 $D[k]+\text{G.arcs}[k][i]$ 取代 $D[i]$。
+
+更新后，再选择数组 D 中值最小的顶点加入到第一组顶点集 $S$ 中，如此进行下去，直到图中所有顶点都加入到第一组顶点集 $S$ 中为止。
+\begin{dsalgorithm}{迪杰斯特拉算法}{alg:ds-graph-dijkstra}
+\begin{dsalgdetail}{算法步骤}
+\begin{dsforestcirc}
+\item 初始化：
+\begin{dsforestbullet}
+\item 将源点 $v_0$ 加到 $S$ 中，即 S[$v_0$] = true；
+\item 将 $v_0$ 到各个终点的最短路径长度初始化为权值，即 $D[i]=\text{G.arcs}[v_0][v_i]$，$(v_i\in V-S)$；
+\item 如果 $v_0$ 和顶点 $v_i$ 之间有弧，则将 $v_i$ 的前驱置为 $v_0$，即 Path[$i$]$=v_0$，否则 Path[$i$]$=-1$。
+\end{dsforestbullet}
+\item 循环 $n-1$ 次，执行以下操作：
+\begin{dsforestbullet}
+\item 选择下一条最短路径的终点 $v_k$，使得：
+\begin{equation*}D[k]=\operatorname{Min}\{D[i]\mid v_i\in V-S\}\end{equation*}
+\item 将 $v_k$ 加到 $S$ 中，即 S[$v_k$] = true；
+\item 根据条件更新从 $v_0$ 出发到集合 $V-S$ 上任一顶点的最短路径的长度，若条件 $D[k]+\text{G.arcs}[k][i]<D[i]$ 成立，则更新 $D[i]=D[k]+\text{G.arcs}[k][i]$，同时更改 $v_i$ 的前驱为 $v_k$；Path[$i$]$=k$。
+\end{dsforestbullet}
+\end{dsforestcirc}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+    void ShortestPath_DIJ(AMGraph G, int v0)
+    {//用 Dijkstra 算法求有向网 G 的 v0 顶点到其余顶点的最短路径
+       n=G.vexnum;                              //n 为 G 中顶点的个数
+       for(v=0;v<n;++v)                         //n 个顶点依次初始化
+       {
+          S[v]=false;                           //S 初始为空集
+          D[v]=G.arcs[v0][v];                   //将 v0 到各个终点的最短路径长度初始化为弧上的权值
+          if(D[v]<MaxInt) Path[v]=v0;           //如果 v0 和 v 之间有弧，则将 v 的前驱置为 v0
+          else Path[v]=-1;                      //如果 v0 和 v 之间无弧，则将 v 的前驱置为-1
+       }                                        //for
+       S[v0]=true;                              //将 v0 加入 S
+       D[v0]=0;                                 //源点到源点的距离为 0
+    /*---------初始化结束，开始主循环，每次求得 v0 到某个顶点 v 的最短路径，将 v 加到 S 集---------*/
+       for(i=1;i<n;++i)                         //对其余 n-1 个顶点，依次进行计算
+       {
+          min=MaxInt;
+          for(w=0;w<n;++w)
+\end{dsforestcode}

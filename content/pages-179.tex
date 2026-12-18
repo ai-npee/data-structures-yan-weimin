@@ -1,0 +1,33 @@
+% Physical page 179; printed page 171.
+\dsforestturn{171}{1}
+本节主要讨论两种最常见的最短路径问题：一种是求从某个源点到其余各顶点的最短路径，另一种是求每一对顶点之间的最短路径。
+\begin{dsminorhead}{从某个源点到其余各顶点的最短路径}\end{dsminorhead}
+本节将讨论单源点的最短路径问题：给定带权有向图 $G$ 和源点 $v_0$，求从 $v_0$ 到 $G$ 中其余各顶点的最短路径。迪杰斯特拉（Dijkstra）提出了一个按路径长度递增的次序产生最短路径的算法，称为迪杰斯特拉算法。
+\begin{dsnameditem}{（1）迪杰斯特拉算法的求解过程}\end{dsnameditem}
+对于网 $N=(V,E)$，将 $N$ 中的顶点分成两组：
+
+第一组 $S$：已求出的最短路径的终点集合（初始时只包含源点 $v_0$）。
+
+第二组 $V-S$：尚未求出的最短路径的顶点集合（初始时为 $V-\{v_0\}$）。
+
+算法将按各顶点与 $v_0$ 间最短路径长度递增的次序，逐个将集合 $V-S$ 中的顶点加入到集合 $S$ 中去。在这个过程中，总保持从 $v_0$ 到集合 $S$ 中各顶点的路径长度始终不大于到集合 $V-S$ 中各顶点的路径长度。
+
+这种求解方法能确保是正确的。因为，假设 $S$ 为已求得最短路径的终点的集合，则可证明：下一条最短路径（设其终点为 $x$）或者是边 $(v,x)$，或者是中间只经过 $S$ 中的顶点而最后到达顶点 $x$ 的路径。
+\begin{dsforestside}
+这可用反证法来证明。假设此路径上有一个顶点不在 $S$ 中，则说明存在一条终点不在 $S$ 而长度比此路径短的路径。但是，这是不可能的。因为算法是按路径长度递增的次序来产生最短路径的，故长度比此路径短的所有路径均已产生，它们的终点必定在 $S$ 中，即假设不成立。
+
+例如，图\,\ref{fig:ds-dijkstra-network} 所示的带权有向图 $G_6$ 中，从 $v_0$ 到其余各顶点之间的最短路径如表\,\ref{tab:ds-dijkstra-shortest} 所示。
+\dsforestaside{\begin{dsfigure}{带权有向图 $G_6$}{fig:ds-dijkstra-network}
+\input{assets/graph/fig-6-22}
+\end{dsfigure}}
+\end{dsforestside}
+\begin{dstable}{有向图 $G_6$ 中从 $v_0$ 到其余各点的最短路径}{tab:ds-dijkstra-shortest}
+\input{assets/graph/table-6-2}
+\end{dstable}
+根据迪杰斯特拉算法的求解过程，首先求出 $v_0$ 到 $v_2$ 的路径 $(v_0,v_2)$，然后按路径长度递增的次序依次得到 $v_0$ 到 $v_4$ 的路径 $(v_0,v_4)$，$v_0$ 到 $v_3$ 的路径 $(v_0,v_4,v_3)$，$v_0$ 到 $v_5$ 的路径 $(v_0,v_4,v_3,v_5)$，而从 $v_0$ 到 $v_1$ 没有路径。
+\begin{dsnameditem}{（2）迪杰斯特拉算法的实现}\end{dsnameditem}
+假设用带权的邻接矩阵 arcs 来表示带权有向网 $G$，G.arcs[i][j]表示弧 $\langle v_i,v_j\rangle$ 上的权值。若 $\langle v_i,v_j\rangle$ 不存在，则置 G.arcs[i][j]为 $\infty$，源点为 $v_0$。
+
+算法的实现要引入以下辅助的数据结构。
+\begin{dsforestcirc}
+\item 一维数组 S[i]：记录从源点 $v_0$ 到终点 $v_i$ 是否已被确定最短路径长度，true 表示确定，false 表示尚未确定。

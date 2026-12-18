@@ -1,0 +1,50 @@
+% Physical 140; printed 132.
+\begin{dssourcepage}{132}{even}
+\begin{dsTreeTextSide}
+例如，图\,\ref{fig:ds-tree-postorder-thread-example} 所示为后序线索二叉树，结点 B 的后继为结点 C，结点 C 的后继为结点 D，结点 F 的后继为结点 G，而结点 D 的后继为结点 E。
+
+可见，在先序线索化树上找前驱或在后序线索化树上找后继时都比较复杂，此时若需要，可直接建立含 4 个指针的线索链表。
+
+由于有了结点的前驱和后继的信息，线索二叉树的遍历操作无需设栈，避免了频繁的进栈、出栈，因此在时间和空间上都较
+\dsTreeTextAside{\begin{dsfigure}{后序后继线索二叉树}{fig:ds-tree-postorder-thread-example}
+\input{assets/treefirst/fig-5-17}
+\end{dsfigure}}
+\end{dsTreeTextSide}
+\noindent 遍历二叉树节省。如果遍历某种次序的线索二叉树，则只要从该次序下的根结点出发，反复查找其在该次序下的后继，直到叶子结点。下面以遍历中序线索二叉树为例介绍该算法。
+\begin{dslinearalgorithm}{遍历中序线索二叉树}{alg:ds-tree-thread-order-traverse}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 指针 p 指向根结点。
+\dsalgorithmstep p 为非空树或遍历未结束时，循环执行以下操作：
+\begin{dsTreeBullets}
+\item 沿左孩子向下，到达最左下结点*p，它是中序的第一个结点；
+\item 访问*p；
+\item 沿右线索反复查找当前结点*p 的后继结点并访问后继结点，直至右线索为 0 或者遍历结束；
+\item 转向 p 的右子树。
+\end{dsTreeBullets}
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsTreeCodeSize,vspace=2bp]
+void InOrderTraverse_Thr(BiThrTree T)
+{//T指向头结点，头结点的左链lchild指向根结点，可参见线索化算法5.8。
+ //中序遍历二叉线索树T的非递归算法，对每个数据元素直接输出
+  p=T->lchild;                       //p指向根结点
+  while(p!=T)                        //空树或遍历结束时，p==T
+  {
+    while(p->LTag==0) p=p->lchild;    //沿左孩子向下
+    cout<<p->data;                   //访问其左子树为空的结点
+    while(p->RTag==1&&p->rchild!=T)
+    {
+      p=p->rchild;cout<<p->data;     //沿右线索访问后继结点
+    }
+    p=p->rchild;                     //转向p的右子树
+  }
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法分析}
+遍历线索二叉树的时间复杂度为 $O(n)$，空间复杂度为 $O(1)$，这是因为线索二叉树的遍历不需要使用栈来实现递归操作。
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\section[树和森林]{树\quad 和\quad 森\quad 林}\label{sec:ds-tree-forest}
+本节将讨论树的表示及其遍历操作，并建立森林与二叉树的对应关系。
+\end{dssourcepage}

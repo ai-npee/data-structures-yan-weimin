@@ -1,0 +1,19 @@
+\begin{dssearchpic}[x=20bp,y=13bp]{RR 型逆时针左旋：以 B 为新根，A 为其左孩子。原 B 的左子树转接为 A 的右子树。}
+\dssearchnamedavl{A}{2.05,0}{-2}
+\dssearchnamedavl{B}{3.55,-1}{-1}
+\dsedge{A}{B}
+\dssearchblock{AL}{.45,-1.15}{19}{A_L}{A}{0}
+\dssearchblock{BL}{2.55,-2}{19}{B_L}{B}{0}
+\dssearchblock{BR}{4.6,-2}{24}{B_R}{B}{1}
+\dssearchheight{1.25}{-1.15}{-2.61}{h-1}
+\dssearchheight{3.45}{-2}{-3.46}{h-1}
+\dssearchheight{5.55}{-2}{-3.85}{h}
+\draw[dashed] (.15,-3.85) -- (BR.south west);
+\dssearchrotarrow{7,-2.2}{RR}
+\dsnode[minimum size=13bp,align=center,font=\fontsize{7bp}{7.5bp}\selectfont]{BB}{11,0}{0\\B}
+\dsnode[minimum size=13bp,align=center,font=\fontsize{7bp}{7.5bp}\selectfont]{AA}{9.3,-1.05}{0\\A}
+\dsedge{BB}{AA}
+\dssearchblock{afterAL}{8.35,-2.05}{23}{A_L}{AA}{0}
+\dssearchblock{afterBL}{10.3,-2.05}{23}{B_L}{AA}{0}
+\dssearchblock{afterBR}{12.45,-2.05}{23}{B_R}{BB}{0}
+\end{dssearchpic}

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,font=\fontsize{7.5bp}{8bp}\selectfont,arr/.style={-{Stealth[length=4bp,width=3bp]}}]
+\foreach \x/\y/\label in {0/0/a,40/0/b,93/0/a,133/0/b,113/25/x}{
+ \draw (\x,\y) rectangle ++(23,14);\draw (\x+11.5,\y)--(\x+11.5,\y+14);
+ \node at (\x+5.75,\y+7){\label};
+}
+\draw[arr] (-12,7)--(0,7);\draw[arr] (17,7)--(40,7);\draw[arr] (57,7)--(73,7);
+\draw[arr] (-12,-3) node[above]{p}--(0,3);
+\draw[arr] (80,7)--(93,7);\draw[arr] (150,7)--(166,7);
+\draw[arr] (80,-3) node[above]{p}--(93,3);
+\draw[arr,dashed] (110,7).. controls (134,18) and (91,16)..(113,31);
+\draw[arr,dashed] (130,32).. controls (155,29) and (109,18)..(133,7);
+\draw[arr] (102,32) node[left]{s}--(113,33);
+\node at (31,49){（a）插入前};\node at (127,49){（b）插入后};
+\end{tikzpicture}

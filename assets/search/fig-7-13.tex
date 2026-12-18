@@ -1,0 +1,19 @@
+\begin{dssearchpic}[x=20bp,y=13bp]{LL 型顺时针右旋：以 B 为新根，A 为其右孩子。原 B 的右子树转接为 A 的左子树。}
+\dssearchnamedavl{A}{3,0}{2}
+\dssearchnamedavl{B}{1.5,-1}{1}
+\dsedge{A}{B}
+\dssearchblock{BL}{.43,-2}{24}{B_L}{B}{1}
+\dssearchblock{BR}{2.55,-2}{19}{B_R}{B}{0}
+\dssearchblock{AR}{4.6,-1.15}{19}{A_R}{A}{0}
+\dssearchheight{-.04}{-2}{-3.85}{h}
+\dssearchheight{1.45}{-2}{-3.46}{h-1}
+\dssearchheight{5.33}{-1.15}{-2.61}{h-1}
+\draw[dashed] (BL.south east) -- (5.05,-3.85);
+\dssearchrotarrow{6.75,-2.2}{LL}
+\dsnode[minimum size=13bp,align=center,font=\fontsize{7bp}{7.5bp}\selectfont]{BB}{10,0}{0\\B}
+\dsnode[minimum size=13bp,align=center,font=\fontsize{7bp}{7.5bp}\selectfont]{AA}{11.7,-1.05}{0\\A}
+\dsedge{BB}{AA}
+\dssearchblock{afterBL}{8.55,-2.05}{23}{B_L}{BB}{0}
+\dssearchblock{afterBR}{10.9,-2.05}{23}{B_R}{AA}{0}
+\dssearchblock{afterAR}{12.65,-2.05}{23}{A_R}{AA}{0}
+\end{dssearchpic}

@@ -1,0 +1,34 @@
+% Physical page 144; printed page 136.
+\dsforestturn{136}{0}
+\item 先序遍历第一棵树的根结点的子树森林；
+\item 先序遍历除去第一棵树之后剩余的树构成的森林。
+\end{dsforestcirc}
+\begin{dsnameditem}{（2）中序遍历森林}
+若森林非空，则可按下述规则遍历：
+\end{dsnameditem}
+\begin{dsforestcirc}
+\item 中序遍历森林中第一棵树的根结点的子树森林；
+\item 访问第一棵树的根结点；
+\item 中序遍历除去第一棵树之后剩余的树构成的森林。
+\end{dsforestcirc}
+若对图\,\ref{fig:ds-forest-binary} 中所示的森林进行先序遍历和中序遍历，则分别得到森林的先序序列为：
+\dssequence{A B C D E F G H I J}
+中序序列为：
+\dssequence{B C D A F E H J I G}
+由\,\ref{sec:ds-transform-forest-binary} 小节森林与二叉树之间转换的规则可知，当森林转换成二叉树时，其第一棵树的子树森林转换成左子树；剩余树的森林转换成右子树，则上述森林的先序和中序遍历即为其对应的二叉树的先序和中序遍历。若对图\,\ref{fig:ds-forest-binary} 中所示的和森林对应的二叉树分别进行先序和中序遍历，可得和上述相同的序列。
+
+由此可见，当以二叉链表做树的存储结构时，树的先根遍历和后根遍历可借用二叉树的先序遍历和中序遍历的算法实现。
+
+\section{哈夫曼树及其应用}\label{sec:ds-huffman}
+树结构是一种应用非常广泛的结构，在一些特定的应用中，树具有一些特殊特点，利用这些特点可以解决很多工程问题。在\,\dscheckedref{sec:ds-case-examples-tree}{5.2} 节提出的应用案例\,\dscheckedref{case:ds-huffman-code}{5.1} 可以借助一种应用很广的树——哈夫曼树来解决，本节便以哈夫曼树为例，说明二叉树的一个具体应用。
+\subsection{哈夫曼树的基本概念}\label{sec:ds-huffman-concept}
+\textbf{哈夫曼（Huffman）树}又称\textbf{最优树}，是一类带权路径长度最短的树，在实际中有广泛的用途。哈夫曼树的定义，涉及路径、路径长度、权等概念，下面先给出这些概念的定义，然后再介绍哈夫曼树。
+\begin{dsforeststeps}
+\dsforeststep \textbf{路径：}从树中一个结点到另一个结点之间的分支构成这两个结点之间的路径。
+\dsforeststep \textbf{路径长度：}路径上的分支数目称作路径长度。
+\dsforeststep \textbf{树的路径长度：}从树根到每一结点的路径长度之和。
+\dsforeststep \textbf{权：}赋予某个实体的一个量，是对实体的某个或某些属性的数值化描述。在数据结构中，实体有结点（元素）和边（关系）两大类，所以对应有结点权和边权。结点权或边权具体代表什么意义，由具体情况决定。如果在一棵树中的结点上带有权值，则对应的就有带权树等概念。
+\dsforeststep \textbf{结点的带权路径长度：}从该结点到树根之间的路径长度与结点上权的乘积。
+\dsforeststep \textbf{树的带权路径长度：}树中所有叶子结点的带权路径长度之和，通常记作 $WPL=\displaystyle\sum_{k=1}^n w_k l_k$。
+\dsforeststep \textbf{哈夫曼树：}假设有 $m$ 个权值 $\{w_1,w_2,\dots,w_m\}$，可以构造一棵含 $n$ 个叶子结点的二叉树，每个叶子结点的权为 $w_i$，则其中带权路径长度 $WPL$ 最小的二叉树称做最优二叉树或哈夫曼树。
+\end{dsforeststeps}

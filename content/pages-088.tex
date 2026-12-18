@@ -1,0 +1,48 @@
+% Physical 088; printed 80.
+\begin{dssourcepage}{80}{even}
+\begin{dsalgorithmcontinuation}{alg:ds-expression-evaluate}
+另外需要特别说明的是，上述算法中的操作数只能是一位数，因为这里使用的 OPND 栈是字符栈，如果要进行多位数的运算，则需要将 OPND 栈改为数栈，读入的数字字符拼成数之后再入栈。读者可以改进此算法，使之能完成多位数的运算。
+\begin{dsalgorithmphase}{算法分析}
+同算法\,\ref{alg:ds-stack-bracket-match} 一样，此算法从头到尾扫描表达式中每个字符，若表达式的字符串长度为 $n$，则此算法的时间复杂度为 $O(n)$。算法在运行时所占用的辅助空间主要取决于 OPTR 栈和 OPND 栈的大小，显然，它们的空间大小之和不会超过 $n$，所以此算法的空间复杂度也同样为 $O(n)$。
+\end{dsalgorithmphase}
+\end{dsalgorithmcontinuation}
+\begin{dsexample}{ex:ds-expression-trace}
+算法表达式的求值过程。
+
+利用算法\,\ref{alg:ds-expression-evaluate} 对算术表达式 $3*(7-2)$进行求值，给出其求值的具体过程。
+
+在表达式两端先增加“\#”，改写为
+\dsmathdisplay{\#3*(7-2)\#}
+具体操作过程如表\,\ref{tab:ds-expression-trace} 所示。
+\begin{dstable}{算术表达式 3*(7–2)的求值过程}{tab:ds-expression-trace}
+\begin{dsTraceGrid}
+\begin{dsgridtable}{K|K|K|K|T}
+步骤 & OPTR 栈 & OPND 栈 & 读入字符 & \multicolumn{1}{c}{主要操作}\\ \hline
+1 & \# & & \dsCurrentScan{3}{*(7–2)\#} & Push(OPND, ‘3’ )\\ \hline
+2 & \# & 3 & \dsCurrentScan{*}{(7–2)\#} & Push(OPTR, ‘*’ )\\ \hline
+3 & \#* & 3 & \dsCurrentScan{(}{7–2)\#} & Push(OPTR, ‘(’ )\\ \hline
+4 & \#*( & 3 & \dsCurrentScan{7}{–2)\#} & Push(OPND, ‘7’ )\\ \hline
+5 & \#*( & 3 7 & \dsCurrentScan{–}{2)\#} & Push(OPTR, ‘-’ )\\ \hline
+6 & \#*(– & 3 7 & \dsCurrentScan{2}{)\#} & Push(OPND, ‘2’ )\\ \hline
+7 & \#*(– & 3 7 2 & \dsCurrentScan{)}{\#} & Push(OPND, Operate( ‘7’, ‘-’, ‘2’ ))\\ \hline
+8 & \#*( & 3 5 & \dsCurrentScan{)}{\#} & Pop(OPTR)\{消去一对括号\}\\ \hline
+9 & \#* & 3 5 & \dsCurrentChar{\#} & Push(OPND, Operate( ‘3’, ‘*’, ‘5’ ))\\ \hline
+10 & \# & 15 & \dsCurrentChar{\#} & return(GetTop(OPND))\\
+\end{dsgridtable}
+\end{dsTraceGrid}
+\end{dstable}
+\end{dsexample}
+在高级语言的编译处理过程中，实际上不只是表达式求值可以借助栈来实现，高级语言中一般语法成分的分析都可以借助栈来实现，在编译原理后续课程中会涉及栈在语法、语义等分析算法中的应用。
+\begin{dscaserevisit}{case:ds-dance}{3.4}{舞伴问题}
+\begin{dsalgorithmphase}{案例分析}
+对于舞伴配对问题，先入队的男士或女士先出队配成舞伴，因此设置两个队列分别存放男士和女士入队者。假设男士和女士的记录存放在一个数组中作为输入，然后依次扫描该数组的各元素，并根据性别来决定是进入男队还是女队。当这两个队列构造完成之后，依次将两队当前的队头元素出队来配成舞伴，直至某队列变空为止。此时，若某队仍有等待配对者，则输出此队列中排在队头的等待者的姓名，此人将是下一轮舞曲开始时第一个可获得舞伴的人。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{案例实现}
+算法中有关数据结构的定义如下：
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+//-----跳舞者个人信息-----
+typedef struct
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dscaserevisit}
+\end{dssourcepage}

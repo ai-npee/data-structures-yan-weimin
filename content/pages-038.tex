@@ -1,0 +1,24 @@
+% Physical 038; printed 30.
+\begin{dssourcepage}{30}{even}
+\noindent （node）。它包括两个域：其中存储数据元素信息的域称为\textbf{数据域}；存储直接后继存储位置的域称为\textbf{指针域}。指针域中存储的信息称作\textbf{指针}或\textbf{链}。$n$ 个结点（$a_i$（$1\leqslant i\leqslant n$）的存储映像）链结成一个\textbf{链表}，即为线性表
+\begin{dscompactdisplays}
+\dsmathdisplay{(a_1,a_2,\cdots,a_n)}
+\end{dscompactdisplays}
+\noindent 的链式存储结构。又由于此链表的每个结点中只包含一个指针域，故又称\textbf{线性链表}或\textbf{单链表}。
+
+根据链表结点所含指针个数、指针指向和指针连接方式，可将链表分为单链表、循环链表、双向链表、二叉链表、十字链表、邻接表、邻接多重表等。其中单链表、循环链表和双向链表用于实现线性表的链式存储结构，其他形式多用于实现树和图等非线性结构。
+
+本节先讨论单链表，例如，图\,\ref{fig:ds-linked-list-example} 所示为线性表的单链表存储结构，整个链表的存取必须从\textbf{头指针}开始进行，头指针指示链表中第一个结点（即第一个数据元素的存储映像，也称\textbf{首元结点}）的存储位置。同时，由于最后一个数据元素没有直接后继，则单链表中最后一个结点的指针为空（NULL）。
+\begin{dsfigure}{单链表示例}{fig:ds-linked-list-example}\input{assets/fig-2-7}\end{dsfigure}
+用单链表表示线性表时，数据元素之间的逻辑关系是由结点中的指针指示的。换句话说，指针为数据元素之间的逻辑关系的映像，则逻辑上相邻的两个数据元素其存储的物理位置不要求紧邻，由此，这种存储结构为非顺序映像或链式映像。
+
+通常将链表画成用箭头相链结的结点的序列，结点之间的箭头表示链域中的指针。图\,\ref{fig:ds-linked-list-example} 所示的单链表可画成如图\,\ref{fig:ds-linked-list-shape} 所示的形式，这是因为在使用链表时，关心的只是它所表示的线性表中数据元素之间的逻辑顺序，而不是每个数据元素在存储器中的实际位置。
+\begin{dsfigure}{单链表的逻辑状态}{fig:ds-linked-list-shape}\input{assets/fig-2-8}\end{dsfigure}
+由上还可见，单链表可由头指针唯一确定，在 C 语言中可用“结构指针”来描述：
+\begin{dscode}[baselinestretch=.93,vspace=1bp]
+//- - - - - 单链表的存储结构- - - - -
+typedef struct LNode
+{
+   ElemType data;                     //结点的数据域
+\end{dscode}
+\end{dssourcepage}

@@ -1,0 +1,41 @@
+% Physical 098; printed 90.
+\begin{dssourcepage}{90}{even}
+\begin{dsADTSpec}
+\dsadtpre{串 S、T 和 V 存在，T 是非空串。}
+\dsadtpost{用 V 替换主串 S 中出现的所有与 T 相等的不重叠的子串。}
+\dsadtop{StrInsert(\&S,pos,T)}
+\dsadtpre{串 S 和 T 存在，$1\leqslant\mathtt{pos}\leqslant\mathtt{StrLength(S)+1}$。}
+\dsadtpost{在串 S 的第 pos 个字符之前插入串 T。}
+\dsadtop{StrDelete(\&S,pos,len)}
+\dsadtpre{串 S 存在，$1\leqslant\mathtt{pos}\leqslant\mathtt{StrLength(S)-len+1}$。}
+\dsadtpost{从串 S 中删除第 pos 个字符起长度为 len 的子串。}
+\dsadtop{DestroyString(\&S)}
+\dsadtpre{串 S 存在。}
+\dsadtpost{串 S 被销毁。}
+\dsadttitle{\}ADT String}
+\end{dsADTSpec}
+对于串的基本操作集可以有不同的定义方法，读者在使用高级程序设计语言中的串类型时，应以该语言的参考手册为准。
+\subsection{串的存储结构}\label{sec:ds-string-storage}
+与线性表类似，串也有两种基本存储结构：顺序存储和链式存储。但考虑到存储效率和算法的方便性，串多采用顺序存储结构。
+\begin{dsminorhead}{串的顺序存储}
+类似于线性表的顺序存储结构，用一组地址连续的存储单元存储串值的字符序列。按照预定义的大小，为每个定义的串变量分配一个固定长度的存储区，则可用定长数组如下描述：
+\begin{dscode}[fontsize=\dsStringCodeSize,vspace=2bp]
+//-----串的定长顺序存储结构-----
+#define MAXLEN 255              //串的最大长度
+typedef struct{
+  char ch[MAXLEN+1];            //存储串的一维数组
+  int length;                   //串的当前长度
+}SString;
+\end{dscode}
+其中，MAXLEN 表示串的最大长度，ch 是存储字符串的一维数组，每个分量存储一个字符，length 表示字符串的当前长度。为了便于说明问题，本章后面算法描述当中所用到的顺序存储的字符串都是从下标为 1 的数组分量开始存储的，下标为 0 的分量闲置不用。
+
+这种定义方式是静态的，在编译时刻就确定了串空间的大小。而多数情况下，串的操作是以串的整体形式参与的，串变量之间的长度相差较大，在操作中串值长度的变化也较大，这样为串变量设定固定大小的空间不尽合理。因此最好是根据实际需要，在程序执行过程中动态地分配和释放字符数组空间。在 C 语言中，存在一个称之为“堆”（Heap）的自由存储区，可以为每个新产生的串动态分配一块实际串长所需的存储空间，若分配成功，则返回一个指向起始地址的指针，作为串的基址，同时为了以后处理方便，约定串长也作为存储结构的一部分。这种字符串的存储方式也称为串的堆式顺序存储结构，定义如下：
+\begin{dscode}[fontsize=\dsStringCodeSize,vspace=2bp]
+//-----串的堆式顺序存储结构-----
+typedef struct{
+  char *ch;                //若是非空串，则按串长分配存储区，否则ch为NULL
+  int length;              //串的当前长度
+}HString;
+\end{dscode}
+\end{dsminorhead}
+\end{dssourcepage}

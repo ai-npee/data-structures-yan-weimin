@@ -1,0 +1,10 @@
+\begin{dssearchpic}[x=16bp,y=11.9bp]{题给三阶 B 树根为五十。左孩子三十，右孩子八十。三十的孩子含八和二十、三十五和四十；八十的孩子为六十与一百。}
+\dsnode{r}{5.35,0}{50}
+\dsnode{l}{2.85,-1.05}{30}
+\dsnode{q}{7.45,-1.05}{80}
+\node[ds/node,ellipse,minimum width=23bp] (a) at (-.2,-2.8) {8\quad20};
+\node[ds/node,ellipse,minimum width=23bp] (b) at (3.7,-3.4) {35\quad40};
+\dsnode{c}{6.00,-3.15}{60}
+\dsnode{d}{9.0,-3.0}{100}
+\foreach \u/\v in {r/l,r/q,l/a,l/b,q/c,q/d}{\dsedge{\u}{\v}}
+\end{dssearchpic}

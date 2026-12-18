@@ -1,0 +1,14 @@
+% Physical page 270; printed page 262.
+\dsforestturn{262}{0}
+\noindent $k-1$ 次比较。同理，每得到归并后的有序段中的一个记录，都要进行 $k-1$ 次比较。显然，为得到含 $u$ 个记录的归并段需进行 $(u-1)(k-1)$ 次比较。由此，对 $n$ 个记录的文件进行外排时，在内部归并过程中进行的总的比较次数为 $s(k-1)(n-1)$。假设所得初始归并段为 $m$ 个，则由式\eqref{eq:ds-sort-merge-rounds} 可得内部归并过程中进行比较的总的次数为
+\begin{equation}
+\lceil\log_k m\rceil(k-1)(n-1)t_{\mathrm{mg}}=
+\left\lceil\frac{\log_2 m}{\log_2 k}\right\rceil(k-1)(n-1)t_{\mathrm{mg}}
+\tag{8-6}\label{eq:ds-sort-merge-comparisons}
+\end{equation}
+由于 $\dfrac{k-1}{\log_2 k}$ 随 $k$ 的增长而增长，则内部归并时间亦随 $k$ 的增长而增长。这将抵消由于增大 $k$ 而减少外存信息读写时间所得效益，这是我们所不希望的。然而，若在进行 $k$-路归并时利用“\textbf{败者树}”（Tree of Loser），则可使在 $k$ 个记录中选出关键字最小的记录时仅需进行 $\lceil\log_2 k\rceil$ 次比较，从而使总的归并时间由式\eqref{eq:ds-sort-merge-comparisons} 变为 $\lceil\log_2 m\rceil(n-1)t_{\mathrm{mg}}$。显然，这个式子和 $k$ 无关，它不再随 $k$ 的增长而增长。
+
+那么，什么是“败者树”？它是树形选择排序的一种变形。相对地来说，我们可称图\,\ref{fig:ds-sort-tournament} 和图\,\ref{fig:ds-sort-tree-selection} 中的二叉树为“胜者树”，因为每个非终端结点均表示其左、右孩子结点中的“胜者”。反之，若在双亲结点中记下刚进行完的这场比赛中的败者，而让胜者去参加更高一层的比赛，便可得到一棵“败者树”。例如，图\,\ref{fig:ds-sort-loser-tree}（a）所示为一棵实现 5-路归并的败者树 \texttt{ls[0..4]}，图中方形结点表示叶子结点（也可看成是外结点），分别为 5 个归并段中当前参加归并选择的记录的关键字；败者树中根结点 \texttt{ls[1]} 的双亲结点 \texttt{ls[0]} 为“冠军”，在此指各归并段中的最小关键字记录为第 3 段中的当前记录；结点 \texttt{ls[3]} 指示 b1 和 b2 两个叶子结点中的败者即 b2，而胜者 b1 和 b3（b3 是叶子结点 b3、b4 和 b0 经过两场比赛后选出的获胜者）进行比较，结点 \texttt{ls[1]} 指示它们中的败者为 b1。在选得最小关键字的记录之后，只要修改叶子结点 b3 中的值，使其为同一归并段中的下一个记录的关键字，然后从该结点向上和双亲结点所指的关键字进行比较，败者留在该双亲结点，胜者继续向上直至树根的双亲。如图\,\ref{fig:ds-sort-loser-tree}（b）所示，当第 3 个归并段中第 2 个记录参加归并时，选得的最小关键字记录为第 1 个归并段中的记录。为防止在归并过程中某个归并段变空，可以在每个归并段中附加一个关键字为最大值的记录。当选出的“冠军”记录的关键字为最大值时，表明此次归并已完成。由于实现 $k$-路归并的败者树的深度为 $\lceil\log_2 k\rceil+1$，则在 $k$ 个记录中选择最小关键字仅需进行 $\lceil\log_2 k\rceil$ 次比较。败者树的初始化也容易实现，只要先令所有的非终端结点指向一个含最小关键字的叶子结点，然后从各个叶子结点出发调整非终端结点为新的败者即可。
+\begin{dsfigure}{实现5-路归并的败者树}{fig:ds-sort-loser-tree}
+\input{assets/sort/fig-8-18}
+\end{dsfigure}

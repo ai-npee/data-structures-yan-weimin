@@ -1,0 +1,45 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\fontsize{7.4bp}{8bp}\selectfont,baseline=(current bounding box.south),>=stealth]
+\begin{scope}[shift={(2,0)}]
+ \foreach \m/\x/\y in {A/39/75,B/28/55,C/16/35,D/5/16}{\dsTreeNode{l\m}{\x}{\y}{\m}}
+ \foreach \a/\b in {A/B,B/C,C/D}{\dsTreeEdge{l\a}{l\b}}
+ \dsTreeRecord{a}{72}{75}{{/},A,\(\wedge\)}
+ \dsTreeRecord{b}{61}{55}{{/},B,\(\wedge\)}
+ \dsTreeRecord{c}{49}{35}{{/},C,\(\wedge\)}
+ \dsTreeRecord{d}{38}{16}{\(\wedge\),D,\(\wedge\)}
+ \draw[->] (68,97)--(75,89)--(70,90)--(76,83);
+ \draw[->] (a0)--(61,62); \draw[->] (b0)--(49,42); \draw[->] (c0)--(38,23);
+ \node at (44,-3){（a）单支树的二叉链表};
+\end{scope}
+\begin{scope}[shift={(122,0)}]
+ \foreach \m/\x/\y in {A/19/100,B/8/80,C/-3/60,D/23/60,E/10/38,F/35/38,G/19/15}{\dsTreeNode{b\m}{\x}{\y}{\m}}
+ \foreach \a/\b in {A/B,B/C,B/D,D/E,D/F,E/G}{\dsTreeEdge{b\a}{b\b}}
+ \dsTreeRecord{A}{83}{100}{{/},A,\(\wedge\)}
+ \dsTreeRecord{B}{66}{81}{{/},B,{\textbackslash}}
+ \dsTreeRecord{C}{48}{61}{\(\wedge\),C,\(\wedge\)}
+ \dsTreeRecord{D}{84}{61}{{/},D,{\textbackslash}}
+ \dsTreeRecord{E}{66}{39}{\(\wedge\),E,{\textbackslash}}
+ \dsTreeRecord{F}{100}{39}{\(\wedge\),F,\(\wedge\)}
+ \dsTreeRecord{G}{83}{17}{\(\wedge\),G,\(\wedge\)}
+ \draw[->] (77,122)--(85,114)--(79,115)--(84,107);
+ \draw[->] (A0)--(68,88); \draw[->] (B0)--(50,68);
+ \draw[->] (B2)--(82,68); \draw[->] (D0)--(68,46);
+ \draw[->] (D2)--(100,46); \draw[->] (E2)--(84,24);
+ \node at (49,-3){（b）二叉链表};
+\end{scope}
+\begin{scope}[shift={(274,0)}]
+ \dsTreeRecord{TA}{50}{100}{{/},A,\(\wedge\),\(\wedge\)}
+ \dsTreeRecord{TB}{23}{81}{{/},B,{\phantom{/}},{\textbackslash}}
+ \dsTreeRecord{TC}{-4}{61}{\(\wedge\),C,{\phantom{/}},\(\wedge\)}
+ \dsTreeRecord{TD}{50}{61}{{/},D,{\phantom{/}},{\textbackslash}}
+ \dsTreeRecord{TE}{23}{39}{\(\wedge\),E,{\phantom{/}},{\textbackslash}}
+ \dsTreeRecord{TF}{78}{39}{\(\wedge\),F,{\phantom{/}},\(\wedge\)}
+ \dsTreeRecord{TG}{50}{17}{\(\wedge\),G,{\phantom{/}},\(\wedge\)}
+ \draw[->] (51,122)--(59,114)--(53,115)--(59,107);
+ \draw[->] (TA0)--(27,88); \draw[->] (TB0)--(0,68);
+ \draw[->] (TB3)--(55,68); \draw[->] (TD0)--(28,46);
+ \draw[->] (TD3)--(84,46); \draw[->] (TE3)--(56,24);
+ \foreach \child/\x/\y in {TB/49/94,TC/23/75,TD/40/81,TE/50/55,TF/72/61,TG/45/39}
+ {\draw[->] (\child2) to[out=78,in=-150] (\x,\y);}
+ \node at (54,-3){（c）三叉链表};
+\end{scope}
+\end{tikzpicture}

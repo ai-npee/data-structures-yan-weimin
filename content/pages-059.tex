@@ -1,0 +1,44 @@
+% Physical 059; printed 51.
+\begin{dssourcepage}{51}{odd}
+\noindent 双向链表，它们有不同的应用场合。表\,\ref{tab:ds-links-comparison} 对三者的几项有差别的基本操作进行了比较。
+\begin{dstable}{单链表、循环链表和双向链表的比较}{tab:ds-links-comparison}
+\begin{dscomparegrid}
+\fontsize{8.9bp}{12.35bp}\selectfont
+\begin{tabular}{@{}>{\centering\arraybackslash}p{.180\linewidth}|>{\centering\arraybackslash}p{.200\linewidth}|>{\centering\arraybackslash}p{.245\linewidth}|>{\centering\arraybackslash}p{.319\linewidth}@{}}
+\hline
+\multicolumn{1}{@{}l|}{\dsdiagonalcell{.180\linewidth}{操作名称}{链表名称}}& 查找表头结点 & 查找表尾结点 & 查找结点*p 的前驱结点 \\ \hline
+带头结点的单链表 L & L$\to$next\par 时间复杂度 $O(1)$ & 从 L$\to$next 依次向后遍历\par 时间复杂度 $O(n)$ & 通过 p$\to$next 无法找到其前驱 \\ \hline
+带头结点仅设头指针 L 的循环单链表 & L$\to$next\par 时间复杂度 $O(1)$ & 从 L$\to$next 依次向后遍历\par 时间复杂度 $O(n)$ & 通过 p$\to$next 可以找到其前驱\par 时间复杂度 $O(n)$ \\ \hline
+带头结点仅设尾指针 R 的循环单链表 & R$\to$next\par 时间复杂度 $O(1)$ & R\par 时间复杂度 $O(1)$ & 通过 p$\to$next 可以找到其前驱\par 时间复杂度 $O(n)$ \\ \hline
+带头结点的双向循环链表 L & L$\to$next\par 时间复杂度 $O(1)$ & L$\to$prior\par 时间复杂度 $O(1)$ & p$\to$prior\par 时间复杂度 $O(1)$\\ \hline
+\end{tabular}
+\end{dscomparegrid}
+\end{dstable}
+学习完本章后，应熟练掌握顺序表和链表的查找、插入和删除算法、链表的创建算法，并能够设计出线性表应用的常用算法，比如线性表的合并等。要求能够从时间和空间复杂度的角度比较两种存储结构的不同特点及其适用场合，明确它们各自的优缺点。
+\begin{dsexercises}
+\begin{dsexercise}{q:ds-linear-mcq}选择题
+\begin{dsmcq}{顺序表中第一个元素的存储地址是 100，每个元素的长度为 2，则第 5 个元素的地址是\dsemptychoice。}
+\dschoicepair{110}{108}
+\dschoicepair{100}{120}
+\end{dsmcq}
+\begin{dsmcq}{在含 $n$ 个结点的顺序表中，算法的时间复杂度是 $O(1)$ 的操作是\dsemptychoice。}
+\dschoice{访问第 $i$ 个结点（$1\leqslant i\leqslant n$）和求第 $i$ 个结点的直接前驱（$2\leqslant i\leqslant n$）}
+\dschoice{在第 $i$ 个结点后插入一个新结点（$1\leqslant i\leqslant n$）}
+\dschoice{删除第 $i$ 个结点（$1\leqslant i\leqslant n$）}
+\dschoice{将 $n$ 个结点从小到大排序}
+\end{dsmcq}
+\begin{dsmcq}{在一个有 127 个元素的顺序表中插入一个新元素并保持原来顺序不变，平均要移动的元素个数为\dsemptychoice。}
+\dschoicepair{8}{63.5}
+\dschoicepair{63}{7}
+\end{dsmcq}
+\begin{dsmcq}{链接存储的存储结构所占存储空间\dsemptychoice。}
+\dschoice{分为两部分，一部分存放结点值，另一部分存放表示结点间关系的指针}
+\dschoice{只有一部分，存放结点值}
+\dschoice{只有一部分，存储表示结点间关系的指针}
+\dschoice{分两部分，一部分存放结点值，另一部分存放结点所占单元数}
+\end{dsmcq}
+\begin{dsmcq}{线性表若采用链式存储结构，要求内存中可用存储单元的地址\dsemptychoice。}
+\end{dsmcq}
+\end{dsexercise}
+\end{dsexercises}
+\end{dssourcepage}

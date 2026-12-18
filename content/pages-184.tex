@@ -1,0 +1,20 @@
+% Physical page 184; printed page 176.
+\dsforestturn{176}{0}
+如何从表\,\ref{tab:ds-floyd-traces} 中读取两个顶点之间的最短路径？以 $\mathrm{Path}^{(3)}$ 为例，对最短路径的读法加以说明。从 $D^{(3)}$ 知，顶点 1 到顶点 2 的最短路径长度为 D[1][2]$=8$，其最短路径看 Path[1][2]$=3$，表明顶点 2 的前驱是顶点 3；再看 Path[1][3]$=1$，表明顶点 3 的前驱是顶点 1。所以从顶点 1 到顶点 2 的最短路径为 $\langle 1,3\rangle$、$\langle 3,2\rangle$。
+\end{dsexample}
+\subsection{拓扑排序}\label{sec:ds-graph-toposort}
+\begin{dsminorhead}{AOV-网}\end{dsminorhead}
+一个无环的有向图称作\textbf{有向无环图}（Directed Acycline Graph），简称 \textbf{DAG 图}。有向无环图是描述一项工程或系统的进行过程的有效工具。通常把计划、施工过程、生产流程、程序流程等都当成一个工程。除了很小的工程外，一般的工程都可分为若干个称做活动（Activity）的子工程，而这些子工程之间，通常受着一定条件的约束，如其中某些子工程的开始必须在另一些子工程完成之后。
+
+例如，一个软件专业的学生必须学习一系列基本课程（见表\,\ref{tab:ds-aov-courses}），其中有些课程是基础课，独立于其他课程，如《高等数学》；而另一些课程必须在学完作为其基础的先修课程才能开始。比如，在《程序设计基础》和《离散数学》学完之前就不能开始学习《数据结构》。这些先决条件定义了课程之间的领先（优先）关系。这个关系可以用有向图更清楚地表示，如图\,\ref{fig:ds-aov-course-graph} 所示。图中顶点表示课程，有向弧表示先决条件。若课程 $i$ 是课程 $j$ 的先决条件，则图中有弧 $\langle i,j\rangle$。
+\begin{dstable}{软件专业的必修课及其关系}{tab:ds-aov-courses}
+\input{assets/graph/table-6-6}
+\end{dstable}
+\begin{dsforestside}
+这种用顶点表示活动，用弧表示活动间的优先关系的有向图称为\textbf{顶点表示活动的网}（Activity On Vertex Network），简称 \textbf{AOV-网}。在网中，若从顶点 $v_i$ 到顶点 $v_j$ 有一条有向路径，则 $v_i$ 是 $v_j$ 的\textbf{前驱}；$v_j$ 是 $v_i$ 的\textbf{后继}。若 $\langle v_i,v_j\rangle$ 是网中一条弧，则 $v_i$ 是 $v_j$ 的\textbf{直接前驱}，$v_j$ 是 $v_i$ 的\textbf{直接后继}。
+
+在 AOV-网中，不应该出现有向环，因为存在环意味着某项活动应以自己为先决条件。显然，这是荒%
+\dsforestaside{\begin{dsfigure}{表示课程之间优先关系的有向图}{fig:ds-aov-course-graph}
+\input{assets/graph/fig-6-26}
+\end{dsfigure}}
+\end{dsforestside}

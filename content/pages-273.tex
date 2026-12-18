@@ -1,0 +1,10 @@
+% Physical page 273; printed page 265.
+\dsforestturn{265}{1}
+\begin{dsfigure}{置换-选择过程中的败者树}{fig:ds-sort-replacement-loser}
+\input{assets/sort/fig-8-19}
+\end{dsfigure}
+\noindent\makebox[\linewidth]{\small （a）$\sim$（g）建立败者树，选出最小关键字记录 \texttt{wa[0]}\quad （h）$\sim$（l）选好新的 MINIMAX 记录}
+
+图\,\ref{fig:ds-sort-replacement-loser}（a）$\sim$（g）显示了败者树建立过程中的状态变化状况。最后得到最小关键字的记录为 \texttt{wa[0]}，之后，输出 \texttt{wa[0].rec}，并从 FI 中输入下一个记录至 \texttt{wa[0]}。由于它的关键字小于刚刚输出的记录的关键字，则设此新输入的记录的段号为 2（如图\,\ref{fig:ds-sort-replacement-loser}（h）所示），而由于在输出 \texttt{wa[1]} 之后新输入的关键字较 \texttt{wa[1].key} 大，则该新输入的记录的段号仍为 1（如图\,\ref{fig:ds-sort-replacement-loser}（i）所示）。图\,\ref{fig:ds-sort-replacement-loser}（j）所示为在输出 6 个记录之后选得的 MINIMAX 记录为 \texttt{wa[1]} 时的败者树。图\,\ref{fig:ds-sort-replacement-loser}（k）表明在该记录 \texttt{wa[1]} 之后，由于输入的下一条记录的关键字较小，其段号亦为 2，致使工作区中的所有记录的段号均为 2。由此败者树选出的新的 MINIMAX 记录的段号大于当前生成的归并段的序号。这说明该段已结束，而此新的 MINIMAX 记录应是下一归并段中的第一个记录。
+
+从上述可见，由置换-选择排序所得初始归并段的长度不等。且可证明，当输入文件中记录的关键字为随机数时，所得初始归并段的平均长度为内存工作区大小 $w$ 的两倍。这个证明是

@@ -1,0 +1,32 @@
+% Physical 070; printed 62.
+\begin{dssourcepage}{62}{even}
+\begin{dsrecurrence}{eq:ds-fact}{\operatorname{Fact}(n)}
+1 &\text{若 }n=0\\[5bp]
+n*\operatorname{Fact}(n-1)&\text{若 }n>0
+\end{dsrecurrence}
+二阶 Fibonacci 数列
+\begin{dsrecurrence}{eq:ds-fib}{\operatorname{Fib}(n)}
+1&\text{若 }n=1\text{ 或 }n=2\\[5bp]
+\operatorname{Fib}(n-1)+\operatorname{Fib}(n-2)&\text{其他情形}
+\end{dsrecurrence}
+对于\eqref{eq:ds-fact}中的阶乘函数，可以使用递归过程来求解。
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=3bp]
+long Fact(long n)
+{
+  if (n==0) return 1;                  //递归终止的条件
+  else return n*Fact(n-1);             //递归步骤
+}
+\end{dscode}
+图\,\ref{fig:ds-factorial-4} 所示为主程序调用函数 Fact (4)的执行过程。在函数过程体中，else 语句以参数 3、2、1、0 执行递归调用。最后一次递归调用的函数因参数 n 为 0 执行 if 语句，递归终止，逐步返回，返回时依次计算 1*1、2*1、3*2、4*6，最后将计算结果 24 返回给主程序。
+
+类似地，可写出 Fibonacci 数列的递归程序：
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=3bp]
+long Fib(long n)
+{
+  if(n==1||n==2) return 1;             //递归终止的条件
+  else return Fib(n-1)+ Fib(n-2);      //递归步骤
+}
+\end{dscode}
+对于类似这种的复杂问题，若能够分解成几个相对简单且解法相同或类似的子问题来求解，便称作递归求解。例如，在图\,\ref{fig:ds-factorial-4} 中，计算 4!时先计算 3!，然后再进一步分解进行求解，这种分解-求解的策略叫做“分治法”。
+\begin{dsfigure}{求解 4!的过程}{fig:ds-factorial-4}\input{assets/fig-3-7}\end{dsfigure}
+\end{dssourcepage}

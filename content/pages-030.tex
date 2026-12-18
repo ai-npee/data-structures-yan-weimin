@@ -1,0 +1,49 @@
+% Physical 030; printed 22.
+\begin{dssourcepage}{22}{even}
+\begin{dsADTSpec}
+\dsadtrow{数据关系}{$R=\{\langle a_{i-1},a_i\rangle\mid a_{i-1},a_i\in D,i=2,\cdots,n\}$}
+\dsadtrow{基本操作}{}
+\dsadtop{InitList(\&L)}
+\dsadtpost{构造一个空的线性表 L。}
+\dsadtop{DestroyList(\&L)}
+\dsadtpre{线性表 L 已存在。}
+\dsadtpost{销毁线性表 L。}
+\dsadtop{ClearList(\&L)}
+\dsadtpre{线性表 L 已存在。}
+\dsadtpost{将 L 重置为空表。}
+\dsadtop{ListEmpty(L)}
+\dsadtpre{线性表 L 已存在。}
+\dsadtpost{若 L 为空表，则返回 true，否则返回 false。}
+\dsadtop{ListLength(L)}
+\dsadtpre{线性表 L 已存在。}
+\dsadtpost{返回 L 中数据元素个数。}
+\dsadtop{GetElem(L,i,\&e)}
+\dsadtpre{线性表 L 已存在，且 $1\leqslant i\leqslant\mathtt{ListLength}(\mathtt{L})$。}
+\dsadtpost{用 e 返回 L 中第 i 个数据元素的值。}
+\dsadtop{LocateElem(L,e)}
+\dsadtpre{线性表 L 已存在。}
+\dsadtpost{返回 L 中第 1 个值与 e 相同的元素在 L 中的位置。若这样的数据元素不存在，则返回值为 0。}
+\dsadtop{PriorElem(L,cur\_e,\&pre\_e)}
+\dsadtpre{线性表 L 已存在。}
+\dsadtpost{若 cur\_e 是 L 的数据元素，且不是第一个，则用 pre\_e 返回其前驱，否则操作失败，pre\_e 无定义。}
+\dsadtop{NextElem(L,cur\_e,\&next\_e)}
+\dsadtpre{线性表 L 已存在。}
+\dsadtpost{若 cur\_e 是 L 的数据元素，且不是最后一个，则用 next\_e 返回其后继，否则操作失败，next\_e 无定义。}
+\dsadtop{ListInsert(\&L,i,e)}
+\dsadtpre{线性表 L 已存在，且 $1\leqslant i\leqslant\mathtt{ListLength}(\mathtt{L})+1$。}
+\dsadtpost{在 L 中第 i 个位置之前插入新的数据元素 e，L 的长度加 1。}
+\dsadtop{ListDelete(\&L,i)}
+\dsadtpre{线性表 L 已存在且非空，且 $1\leqslant i\leqslant\mathtt{ListLength}(\mathtt{L})$。}
+\dsadtpost{删除 L 的第 i 个数据元素，L 的长度减 1。}
+\dsadtop{TraverseList(L)}
+\dsadtpre{线性表 L 已存在。}
+\dsadtpost{对线性表 L 进行遍历，在遍历过程中对 L 的每个结点访问一次。}
+\dsadttitle{\}ADT List}
+\end{dsADTSpec}
+\begin{dsnote}
+\begin{dsparagraphlist}
+\dssummaryitem 抽象数据类型仅是一个模型的定义，并不涉及模型的具体实现，因此这里描述中所涉及的参数不必考虑具体数据类型。在实际应用中，数据元素可能有多种类型，到时可根据具体需要确定相应的数据类型。
+\dssummaryitem 上述抽象数据类型中给出的操作只是基本操作，由这些基本操作可以构成其他较复杂的操作。例如，\ref{sec:linear-list-cases} 节中的两个应用实例，不论是一元多项式的运算还是图书的管理，首先都需要将数据元素读入，生成一个包括所需数据的线性表，这属于线性表的创建。这项操作可首先调用基本操作定义中的 InitList(\&L)构造一个空的线性表 L，然后反复调用 ListInsert(\&L,i,e)在表中插入元素 e，就可以创建一个需要的线性表。同样，对%
+\end{dsparagraphlist}
+\end{dsnote}
+\end{dssourcepage}

@@ -1,0 +1,45 @@
+% Physical page 251; printed page 243.
+\dsforestturn{243}{1}
+\begin{dsforestcode}
+            flag=1;                      //flag 置为 1，表示本趟排序发生了交换
+            t=L.r[j]; L.r[j]=L.r[j+1]; L.r[j+1]=t;//交换前后两个记录
+         }                               //if
+      --m;
+   }                                    //while
+}                                       //BubbleSort
+\end{dsforestcode}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法分析}
+\begin{dsforeststeps}
+\dsforeststep 时间复杂度
+
+最好情况（初始序列为正序）：只需进行一趟排序，在排序过程中进行 $n-1$ 次关键字间的比较，且不移动记录。
+
+最坏情况（初始序列为逆序）：需进行 $n-1$ 趟排序，总的关键字比较次数 KCN 和记录移动次数 RMN（每次交换都要移动 3 次记录）分别为
+\[
+\mathrm{KCN}=\sum_{i=n}^{2}(i-1)=n(n-1)/2\approx n^2/2
+\]
+\[
+\mathrm{RMN}=3\sum_{i=n}^{2}(i-1)=3n(n-1)/2\approx 3n^2/2
+\]
+所以，在平均情况下，冒泡排序关键字的比较次数和记录移动次数分别约为 $n^2/4$ 和 $3n^2/4$，时间复杂度为 $O(n^2)$。
+\dsforeststep 空间复杂度
+
+冒泡排序只有在两个记录交换位置时需要一个辅助空间用做暂存记录，所以空间复杂度为 $O(1)$。
+\end{dsforeststeps}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法特点}
+\begin{dsforeststeps}
+\dsforeststep 稳定排序。
+\dsforeststep 可用于链式存储结构。
+\dsforeststep 移动记录次数较多，算法平均时间性能比直接插入排序差。当初始记录无序，$n$ 较大时，此算法不宜采用。
+\end{dsforeststeps}
+\end{dsalgdetail}
+\end{dsalgorithm}
+\subsection{快速排序}\label{sec:ds-sort-quick}
+\textbf{快速排序}（Quick Sort）是由冒泡排序改进而得的。在冒泡排序过程中，只对相邻的两个记录进行比较，因此每次交换两个相邻记录时只能消除一个逆序。如果能通过两个（不相邻）记录的一次交换，消除多个逆序，则会大大加快排序的速度。快速排序方法中的一次交换可能消除多个逆序。
+\begin{dsalgorithm}{快速排序}{alg:ds-sort-quick}
+\begin{dsalgdetail}{算法步骤}
+在待排序的 $n$ 个记录中任取一个记录（通常取第一个记录）作为枢轴（或支点），设其关键字为 pivotkey。经过一趟排序后，把所有关键字小于 pivotkey 的记录交换到前面，把所有关键字大于 pivotkey 的记录交换到后面，结果将待排序记录分成两个子表，最后将枢轴放置在分界处的位置。然后，分别对左、右子表重复上述过程，直至每一子表只有一个记录时，排序完成。
+
+其中，一趟快速排序的具体步骤如下。

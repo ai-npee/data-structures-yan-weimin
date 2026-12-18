@@ -1,0 +1,70 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dsstrings}[2026/12/18 strings and pattern-trace semantic environments]
+\RequirePackage{dscaseops}
+\newcommand\dsStringCodeSize{\fontsize{8.35bp}{11.25bp}\selectfont}
+\newcommand\dsStringQuote[1]{\text{“}\ensuremath{#1}\text{”}}
+\newcommand\dsLiteralString[1]{\text{“}\textnormal{\texttt{#1}}\text{”}}
+\newcommand\dsStringOpeningPostTitle{\vspace{13bp}}
+\newenvironment{dsStringDisplay}{\par\begingroup\setlength{\abovedisplayskip}{2bp}\setlength{\belowdisplayskip}{2bp}\setlength{\abovedisplayshortskip}{1bp}\setlength{\belowdisplayshortskip}{1bp}}{\par\endgroup}
+\newenvironment{dsStringExamples}{\par\begingroup\centering\begin{tabular}{r@{}l r@{}l}}{\end{tabular}\par\endgroup}
+\newenvironment{dsComputerTextWindows}{\par\noindent\begin{minipage}[b]{.48\linewidth}\centering}{\end{minipage}\par}
+\newcommand\dsComputerNextWindow{\end{minipage}\hfill\begin{minipage}[b]{.48\linewidth}\centering}
+\newcommand\dsComputerRecord[4]{\node[anchor=west,inner sep=0pt] at (5,#1){#2};\node[anchor=west,inner sep=0pt] at (42,#1){#3};\ifdsWindowResults\node[anchor=west,inner sep=0pt] at (116,#1-9.3){#4};\fi}
+\newif\ifdsWindowResults
+\newcommand\dsStringSampleWindow[1]{%
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.42bp,font=\ttfamily\fontsize{8.5bp}{9bp}\selectfont]
+\ifstrequal{#1}{results}{\dsWindowResultstrue\def\dsWindowRight{142}}{\dsWindowResultsfalse\def\dsWindowRight{132}}
+\fill[black!76] (0,0) rectangle (\dsWindowRight,17);
+\fill[black!17] (0,17) rectangle (\dsWindowRight,29);
+\draw (0,0) rectangle (\dsWindowRight,138);
+\fill[black!21] (4,4) rectangle (11,12);
+\draw[white,thin] (5.4,5)--(9,5)--(9,10)--(5.4,10)--cycle;
+\begin{scope}
+\clip (0,17) rectangle (\dsWindowRight,29);
+\foreach \x/\t in {5/{文件(F)},37/{编辑(E)},68/{格式(O)},101/{查看(V)},134/{帮助(H)}}{
+ \node[anchor=west,inner sep=0pt,font=\heiti\fontsize{7bp}{8bp}\selectfont] at (\x,23){\t};}
+\end{scope}
+\ifdsWindowResults
+ \begin{scope}[yshift=9.3bp]
+  \foreach \y/\pat/\sub/\res in {47/baa/bbaabbba/YES,56.3/baa/aaabbbba/YES,65.6/aabb/abceaabb/YES,74.9/aabb/abaabcea/YES,84.2/abcd/cdabbbab/YES,93.5/abcd/cabbbbab/NO,102.8/abcde/bcdedbda/NO,112.1/acc/bdedbcda/NO,121.4/cde/cdcdcdec/YES,130.7/cced/cdccdcce/YES}{
+   \node[anchor=west,inner sep=0pt] at (5,\y){\pat};\node[anchor=west,inner sep=0pt] at (42,\y){\sub};\node[anchor=west,inner sep=0pt] at (116,\y){\res};}
+ \end{scope}
+\else
+ \node[anchor=west,inner sep=0pt] at (5,37.7){10};
+ \foreach \y/\pat/\sub in {47/baa/bbaabbba,56.3/baa/aaabbbba,65.6/aabb/abceaabb,74.9/aabb/abaabcea,84.2/abcd/cdabbbab,93.5/abcd/cabbbbab,102.8/abcde/bcdedbda,112.1/acc/bdedbcda,121.4/cde/cdcdcdec,130.7/cced/cdccdcce}{\dsComputerRecord{\y}{\pat}{\sub}{}}
+\fi
+\end{tikzpicture}}
+\newcommand\dsChunk[3]{%
+ \foreach[count=\i from 0] \char in {#3}{%
+  \draw (#1+\i*14,#2) rectangle ++(14,14);
+  \node at (#1+\i*14+7,#2+7){\char};}}
+\newcommand\dsTraceMain[2]{\foreach[count=\i from 1] \c in {a,b,a,b,c,a,b,c,a,c,b,a,b}{\node at ({#1+7.3*\i},#2){\c};}}
+\newcommand\dsTracePattern[3]{\edef\dsTraceLetters{#3}\foreach[count=\i from 0] \c in \dsTraceLetters{\node at ({7.3*(#1+\i)},#2){\c};}}
+\newcommand\dsTraceIndex[4]{\draw[->,thin] ({7.3*(#1)},#2)--({7.3*(#1)},#3);\node[anchor=west,inner sep=.75bp] at ({7.3*(#1)+2},#2){#4};}
+
+\newenvironment{dsNextGrid}{\par\centering\fontsize{7.6bp}{9.5bp}\selectfont\setlength\tabcolsep{2.9bp}\renewcommand\arraystretch{1.4}}{\par}
+\newcommand\dsTraceKMPMain[3]{\foreach[count=\i from 1] \c in {#3}{\node at ({#1+#2*\i},0){\c};}}
+
+\newenvironment{dsStringMatrixFigure}{\par\centering\begingroup\fontsize{7.2bp}{9.25bp}\selectfont\setlength{\arraycolsep}{2.75bp}}{\par\endgroup}
+\newenvironment{dsStringMatrixPair}{\noindent\begin{minipage}[b]{.51\linewidth}\centering}{\end{minipage}\par}
+\newcommand\dsStringMatrixNext{\end{minipage}\hfill\begin{minipage}[b]{.475\linewidth}\centering}
+\newenvironment{dsTypeAliases}{\par\centering\begin{tabular}{lll}}{\end{tabular}\par}
+
+\newcommand\dsGListCell[5]{%
+ \draw (#1,#2) rectangle ++(39,14);
+ \draw ({#1+13},#2)--++(0,14) ({#1+26},#2)--++(0,14);
+ \node at ({#1+6.5},{#2+7}){#3};
+ \node at ({#1+19.5},{#2+7}){#4};
+ \node at ({#1+32.5},{#2+7}){#5};}
+\newcommand\dsGListAtom[3]{%
+ \draw (#1,#2) rectangle ++(26,12);
+ \draw ({#1+13},#2)--++(0,12);
+ \node at ({#1+6.5},{#2+6}){0};
+ \node at ({#1+19.5},{#2+6}){#3};}
+\newcommand\dsGListHeadTailArrow[4]{\draw[->] ({#1+31},{#2+7})--(#3,{#4+7});}
+\newenvironment{dsGeneralListOps}{\par\noindent\hspace{2em}\begin{tabular}{ll}}{\end{tabular}\par}
+
+\newcommand\dsGListCodeSize{\fontsize{8.35bp}{11.95bp}\selectfont}
+\newcommand\dsGListIllustrationGap[1]{\par\vspace{#1}}
+\newenvironment{dsStringDenseExercises}{\par\begingroup\fontsize{10.07bp}{14.05bp}\selectfont\setlength{\abovedisplayskip}{2bp}\setlength{\belowdisplayskip}{2bp}\setlength{\abovedisplayshortskip}{1bp}\setlength{\belowdisplayshortskip}{1bp}}{\par\endgroup}
+\endinput

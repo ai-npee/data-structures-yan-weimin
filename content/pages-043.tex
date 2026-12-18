@@ -1,0 +1,47 @@
+% Physical 043; printed 35.
+\begin{dssourcepage}{35}{odd}
+\begin{dsalgorithmcontinuation}{alg:ds-linked-insert}
+\begin{dscode}[fontsize=\dsLinkedCodeSize,vspace=2bp]
+   p->next=s;                        //将结点*p的指针域指向结点*s
+   return OK;
+}
+\end{dscode}
+\begin{dsnote}
+和顺序表一样，如果表中有 $n$ 个结点，则插入操作中合法的插入位置有 $n+1$ 个，即 $1\leqslant i\leqslant n+1$。当 $i=n+1$ 时，新结点则插在链表尾部。
+\end{dsnote}
+\begin{dsalgorithmphase}{算法分析}
+单链表的插入操作虽然不需要像顺序表的插入操作那样需要移动元素，但平均时间复杂度仍为 $O(n)$。这是因为，为了在第 $i$ 个结点之前插入一个新结点，必须首先找到第 $i-1$ 个结点，其时间复杂度与算法\,\ref{alg:ds-linked-get} 相同，为 $O(n)$。
+\end{dsalgorithmphase}
+\begin{dsfigure}{在单链表第 $i$ 个位置上插入新结点的过程}{fig:ds-link-insertion-walkthrough}\input{assets/fig-2-12}\end{dsfigure}
+\end{dsalgorithmcontinuation}
+\begin{dsminorhead}{删除}
+要删除单链表中指定位置的元素，同插入元素一样，首先应该找到该位置的前驱结点。
+\begin{dspreviewcolumns}
+\noindent 如图\,\ref{fig:ds-link-delete-pointer} 所示，在单链表中删除元素 b 时，应该首先找到其前驱结点 a。为了在单链表中实现元素 a、b 和 c 之间逻辑关系的变化，仅需修改结点 a 中的指针域即可。假设 p 为指向结点 a 的指针，则修改指针的语句为
+\dsnextpreview
+\begin{dsfigure}{在单链表中删除结点时指针的变化}{fig:ds-link-delete-pointer}\resizebox{.98\linewidth}{!}{\input{assets/fig-2-13}}\end{dsfigure}
+\end{dspreviewcolumns}
+\begin{dscompactdisplays}
+\dsmathdisplay{\texttt{p->next = p->next->next;}}
+\end{dscompactdisplays}
+但在删除结点 b 时，除了修改结点 a 的指针域外，还要释放结点 b 所占的空间，所以在修改指针前，应该引入另一指针 q，临时保存结点 b 的地址以备释放。
+\begin{dslinearalgorithm}{单链表的删除}{alg:ds-linked-delete}
+\begin{dsalgorithmphase}{算法步骤}
+删除单链表的第 $i$ 个结点 $a_i$ 的具体过程如图\,\ref{fig:ds-link-delete-walkthrough} 所示，图中的对应的 4 个步骤说明如下。
+\dsalgorithmstep 查找结点 $a_{i-1}$ 并由指针 p 指向该结点。
+\dsalgorithmstep 临时保存待删除结点 $a_i$ 的地址在 q 中，以备释放。
+\dsalgorithmstep 将结点*p 的指针域指向 $a_i$ 的直接后继结点。
+\dsalgorithmstep 释放结点 $a_i$ 的空间。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsLinkedCodeSize,vspace=2bp]
+Status ListDelete(LinkList &L,int i)
+{//在带头结点的单链表L中，删除第i个元素
+   p=L;j=0;
+   while((p->next) && (j<i-1))         //查找第i-1个结点，p指向该结点
+      {p=p->next; ++j;}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\end{dssourcepage}

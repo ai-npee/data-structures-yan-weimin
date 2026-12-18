@@ -1,0 +1,46 @@
+% Physical page 207; printed page 199.
+\dsforestturn{199}{1}
+若中序遍历图\,\ref{fig:ds-search-bst-samples}（a），则可得到一个按数值大小排序的递增序列：
+\dssequence{3，12，24，37，45，53，61，78，90，100}
+若中序遍历图\,\ref{fig:ds-search-bst-samples}（b），则可得到一个按字符大小排序的递增序列：
+\dssequence{CAO, CHEN, DING, DU, LI, MA, WANG, XIA, ZHAO}
+在下面讨论二叉排序树的操作中，使用二叉链表作为存储结构。因为二叉排序树的操作要根据结点的关键字域来进行，所以下面给出了每个结点的数据域的类型定义（包括关键字项和其他数据项）。
+\begin{dsforestcode}
+//-----二叉排序树的二叉链表存储表示-----
+typedef struct
+{
+   KeyType key;                          //关键字项
+   InfoType otherinfo;                   //其他数据项
+}ElemType;                               //每个结点的数据域的类型
+typedef struct BSTNode
+{
+   ElemType data;                        //每个结点的数据域包括关键字项和其他数据项
+   struct BSTNode *lchild,*rchild;        //左右孩子指针
+}BSTNode,*BSTree;
+\end{dsforestcode}
+\begin{dsminorhead}{二叉排序树的查找}\end{dsminorhead}
+因为二叉排序树可以看成是一个有序表，所以在二叉排序树上进行查找和折半查找类似，也是一个逐步缩小查找范围的过程。
+\begin{dsalgorithm}{二叉排序树的递归查找}{alg:ds-search-bst}
+\begin{dsalgdetail}{算法步骤}
+\begin{dsforestcirc}
+\item 若二叉排序树为空，则查找失败，返回空指针。
+\item 若二叉排序树非空，将给定值 key 与根结点的关键字 \texttt{T->data.key} 进行比较：
+\begin{dsforestbullet}
+\item 若 key 等于 \texttt{T->data.key}，则查找成功，返回根结点地址；
+\item 若 key 小于 \texttt{T->data.key}，则递归查找左子树；
+\item 若 key 大于 \texttt{T->data.key}，则递归查找右子树。
+\end{dsforestbullet}
+\end{dsforestcirc}
+模仿折半查找算法\,\dscheckedref{alg:ds-search-binary}{7.3}，读者很容易写出二叉排序树查找的非递归算法。下面以递归形式给出此查找算法。
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+BSTree SearchBST(BSTree T,KeyType key)
+{//在根指针 T 所指二叉排序树中递归地查找某关键字等于 key 的数据元素
+ //若查找成功，则返回指向该数据元素结点的指针，否则返回空指针
+   if((!T)||key==T->data.key) return T;                  //查找结束
+   else if(key<T->data.key) return SearchBST(T->lchild,key); //在左子树中继续查找
+   else return SearchBST(T->rchild,key);                 //在右子树中继续查找
+}
+\end{dsforestcode}
+例如，在图\,\ref{fig:ds-search-bst-samples}（a）所示的二叉排序树中查找关键字等于 100 的记录（树中结点内的数均为记录的关键字）。首先以 $\mathrm{key}=100$ 和根结点的关键字做比较，因为 $\mathrm{key}>45$，则查找以\dssearchstonenumber{45}为根的右子树，此时右子树不空，且 $\mathrm{key}>53$，则继续查找以结点\dssearchstonenumber{53}为根的右子树，由于 key 和\dssearchstonenumber{53}的右子树根的关键字 100 相等，则查找成功，返回指向结点\dssearchstonenumber{100}的指针值。又如在图\,\ref{fig:ds-search-bst-samples}（a）中

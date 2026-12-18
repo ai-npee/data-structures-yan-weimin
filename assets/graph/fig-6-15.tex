@@ -1,0 +1,12 @@
+\begin{dsgraphpic}{边结点的六个域为 mark、ivex、ilink、jvex、jlink、info。顶点结点的两个域为 data、firstedge。}
+\node[ds/cell,text width=2.8em,align=center] (a) at (0,0) {mark};
+\node[ds/cell,text width=2.8em,align=center,anchor=west] (b) at (a.east) {ivex};
+\node[ds/cell,text width=2.8em,align=center,anchor=west] (c) at (b.east) {ilink};
+\node[ds/cell,text width=2.8em,align=center,anchor=west] (d) at (c.east) {jvex};
+\node[ds/cell,text width=2.8em,align=center,anchor=west] (e) at (d.east) {jlink};
+\node[ds/cell,text width=2.8em,align=center,anchor=west] at (e.east) {info};
+\node[ds/cell,text width=2.8em,align=center] (f) at (21.4,0) {data};
+\node[ds/cell,text width=4.5em,align=center,anchor=west] at (f.east) {firstedge};
+\node at (6.6,-1.65) {（a）边结点};
+\node at (23.1,-1.65) {（b）顶点结点};
+\end{dsgraphpic}

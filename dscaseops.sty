@@ -1,0 +1,16 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dscaseops}[2026/12/18 expression and exercise semantics]
+\RequirePackage{dsstackqueue,dstablematrix}
+\newcolumntype{K}{>{\centering\arraybackslash}p{.125\linewidth}}
+\newcolumntype{T}{>{\raggedright\arraybackslash}X}
+\newcommand\dsCurrentChar[1]{\underline{#1}}
+\newcommand\dsCurrentScan[2]{\dsCurrentChar{#1}#2}
+\newenvironment{dsPrecedenceRelation}{\par\centering\setlength{\tabcolsep}{6bp}\begin{tabular}{rl}}{\end{tabular}\par}
+\newenvironment{dsPrecedenceCases}{\begin{itemize}[label=$\blacktriangleright$,noitemsep,topsep=0pt,leftmargin=3em]}{\end{itemize}}
+\newenvironment{dsTraceGrid}{\begingroup\fontsize{8.2bp}{10.22bp}\selectfont\renewcommand\arraystretch{1.2}\setlength\tabcolsep{3bp}\addtolength{\linewidth}{-2bp}\ignorespaces}{\unskip\endgroup}
+\newenvironment{dsSummaryTableContinuation}{\par\noindent\hfill 续表\par\smallskip\begingroup\fontsize{8.3bp}{11bp}\selectfont\addtolength{\linewidth}{-2bp}\noindent\ignorespaces}{\unskip\par\endgroup}
+\newcommand\dsStackCompareHeader{\dsdiagonalcell{80}{栈和队列}{比较项目}&\centering 栈&\centering\arraybackslash 队列}
+\newenvironment{dsSubExerciseSteps}{\par\begin{enumerate}[label=\protect\dscircled{\arabic*},labelsep=.4em,leftmargin=4em,topsep=0pt,itemsep=0pt,parsep=0pt]}{\end{enumerate}}
+\newcommand\dsExerciseChoicesFour[4]{\par\noindent\hspace{4em}\makebox[.215\linewidth][l]{\stepcounter{dsoption}\Alph{dsoption}.\enspace #1}\makebox[.215\linewidth][l]{\stepcounter{dsoption}\Alph{dsoption}.\enspace #2}\makebox[.215\linewidth][l]{\stepcounter{dsoption}\Alph{dsoption}.\enspace #3}\stepcounter{dsoption}\Alph{dsoption}.\enspace #4\par}
+\newenvironment{dsDesignedExercise}[2]{\par\refstepcounter{dsquestionpart}\label{#1}\indent（\thedsquestionpart）#2\par}{\par}
+\endinput

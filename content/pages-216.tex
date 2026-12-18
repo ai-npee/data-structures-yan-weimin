@@ -1,0 +1,13 @@
+% Physical page 216; printed page 208.
+\dsforestturn{208}{0}
+\begin{dsfigure}{RR 型调整示例}{fig:ds-search-avl-rr-samples}
+\input{assets/search/fig-7-16}
+\end{dsfigure}
+\par\indent （3）\textbf{LR 型}：由于在 A 的左子树根结点的右子树上插入结点，A 的平衡因子由 1 增至 2，致使以 A 为根结点的子树失去平衡，则需进行两次旋转操作。第一次对 B 及其右子树进行逆时针旋转，C 转上去成为 B 的根，这时变成了 LL 型，所以第二次进行 LL 型的顺时针旋转即可恢复平衡。如果 C 原来有左子树，则调整 C 的左子树为 B 的右子树，如图\,\ref{fig:ds-search-avl-lr} 所示。
+\begin{dsfigure}{LR 型调整操作示意图}{fig:ds-search-avl-lr}
+\input{assets/search/fig-7-17}
+\end{dsfigure}
+LR 型旋转前后 A、B、C 三个结点平衡因子的变化分为 3 种情况，图\,\ref{fig:ds-search-avl-lr-samples} 所示为 3 种 LR 型调整的实例。
+\begin{dsfigure}{LR 型调整示例}{fig:ds-search-avl-lr-samples}
+\input{assets/search/fig-7-18}
+\end{dsfigure}

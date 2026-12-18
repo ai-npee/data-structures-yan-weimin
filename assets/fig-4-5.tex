@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,>=latex,line width=.48bp,font=\fontsize{7.9bp}{9.2bp}\selectfont]
+\foreach \y/\r in {0/一,43/二,87/三}{\begin{scope}[shift={(0,\y)}]
+ \node[anchor=east] at (-4,0){第\r 趟匹配};
+ \dsTraceKMPMain{0}{13.1}{a,b,a,b,c,a,b,c,a,c,b,a,b}
+\end{scope}}
+\foreach \x/\c in {1/a,2/b,3/c}{\node at (13.1*\x,11){\c};}
+\draw[->] (39.3,-13)--(39.3,-3);\node[anchor=west] at (42,-12){$i=3$};
+\draw[->] (39.3,24)--(39.3,15);\node[anchor=west] at (42,24){$j=3$};
+\foreach \x/\c in {3/a,4/b,5/c,6/a,7/c}{\node at (13.1*\x,55){\c};}
+\draw[->] (39.3,30)--(39.3,39);\draw[->] (88,30)--(90,39);
+\draw[->] (48,34)--(86,34);\node[anchor=west] at (91,33){$i=7$};
+\draw[->] (39.3,69)--(39.3,59);\draw[->] (65,67)--(83,67);
+\draw[->] (91.7,69)--(91.7,59);\node[anchor=west] at (93,66){$j=5$};
+\node at (52,78){$j=1$};
+\foreach \x/\c in {7/b,8/c,9/a,10/c}{\node[font=\bfseries\fontsize{7.9bp}{9bp}\selectfont] at (13.1*\x,100){\c};}
+\node at (74,102){(a)};
+\draw[->] (91.7,74)--(91.7,83);\draw[->] (141,75)--(141,83);\draw[->] (103,76)--(135,76);\node[anchor=west] at (142,75){$i=11$};
+\draw[->] (91.7,113)--(91.7,104);\draw[->] (113,110)--(138,110);\draw[->] (142,113)--(142,104);\node[anchor=west] at (144,112){$j=6$};
+\node at (105,124){$j=2$};
+\end{tikzpicture}

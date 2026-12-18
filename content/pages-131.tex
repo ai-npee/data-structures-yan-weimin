@@ -1,0 +1,28 @@
+% Physical 131; printed 123.
+\begin{dssourcepage}{123}{odd}
+算法\,\ref{alg:ds-tree-inorder-rec} 给出了中序遍历二叉树基本操作的递归算法在二叉链表上的实现，算法将结点的访问简化成数据的输出。
+\begin{dslinearalgorithm}{中序遍历的递归算法}{alg:ds-tree-inorder-rec}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsTreeCodeSize,vspace=2bp]
+void InOrderTraverse(BiTree T)
+{//中序遍历二叉树T的递归算法
+  if(T)                            //若二叉树非空
+  {
+    InOrderTraverse(T->lchild);    //中序遍历左子树
+    cout<<T->data;                 //访问根结点
+    InOrderTraverse(T->rchild);    //中序遍历右子树
+  }
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+只要改变输出语句的顺序，读者便可类似地实现先序遍历和后序遍历的递归算法，此处不再一一列举。
+
+从上述二叉树遍历的定义可知，3 种遍历算法不同处仅在于访问根结点和遍历左、右子树的先后关系。如果在算法中暂且抹去和递归无关的 cout 语句，则 3 个遍历算法完全相同。由此，从递归执行过程的角度来看先序、中序和后序遍历也是完全相同的。图\,\ref{fig:ds-tree-traversal-process}（b）中用带箭头的虚线表示了这 3 种遍历算法的递归执行过程。其中，向下的箭头表示更深一层的递归调用，向上的箭头表示从递归调用退出返回；虚线旁三角形、圆形和方形内的字符分别表示在先序、中序和后序遍历二叉树过程中访问结点时输出的信息。例如，由于中序遍历中访问结点是在遍历左子树之后、遍历右子树之前进行，则带圆形的字符标在向左递归返回和向右递归调用之间。由此，只要沿虚线从 1 出发到 2 结束，将沿途所见的三角形（或圆形、或方形）内的字符记下，便得到遍历二叉树的先序（或中序、或后序）序列。例如，从图\,\ref{fig:ds-tree-traversal-process}（b）分别可得图\,\ref{fig:ds-tree-traversal-process}（a）所示表达式的前缀表示（-*abc）、中缀表示（a*b-c）和后缀表示（ab*c-）。
+\begin{dsfigure}{3 种遍历过程示意图}{fig:ds-tree-traversal-process}\input{assets/treefirst/fig-5-11}\end{dsfigure}
+根据前面\,\dsref{sec:ds-recur-to-iterative}{3.4.4}\,小节的内容，可利用栈将递归算法改写成非递归算法，如算法\,\ref{alg:ds-tree-inorder-iter} 所示。例如，从中序遍历递归算法执行过程中递归工作栈的状态可见：
+\begin{dsparagraphlist}
+\dssummaryitem 工作记录中包含两项，其一是递归调用的语句编号，其二是指向根结点的指针，则当栈顶记录中的指针非空时，应遍历左子树，即指向左子树根的指针进栈；
+\dssummaryitem 若栈顶记录中的指针值为空，则应退至上一层，若是从左子树返回，则应访问当前层（即
+\end{dsparagraphlist}
+\end{dssourcepage}

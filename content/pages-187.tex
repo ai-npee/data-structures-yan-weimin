@@ -1,0 +1,47 @@
+% Physical page 187; printed page 179.
+\dsforestturn{179}{1}
+\fontsize{9.9bp}{12.9bp}\selectfont
+\noindent 网可用来估算工程的完成时间。
+\begin{dsforestside}
+例如，图\,\ref{fig:ds-aoe-network} 所示为一个有 11 项活动的 AOE-网。其中有 9 个事件 $v_0,v_1,\cdots,v_8$，每个事件表示在它之前的活动已经完成，在它之后的活动可以开始。例如，$v_0$ 表示整个工程开始，$v_8$ 表示整个工程结束，$v_4$ 表示 $a_4$ 和 $a_5$ 已经完成，$a_7$ 和 $a_8$ 可以开始了。与每个活动相联系的数是执行该活动所需的时间，比如，活动 $a_1$ 需要 6 天，$a_2$ 需要 4 天等。
+
+AOE-网在工程计划和经营管理中有广泛的应用，针对实际的应用问题，通常需要解决以下两个问题：
+\begin{dsforeststeps}
+\dsforeststep 估算完成整项工程至少需要多少时间；
+\dsforeststep 判断哪些活动是影响工程进度的关键。
+\end{dsforeststeps}
+\dsforestaside{\begin{dsfigure}{一个 AOE-网}{fig:ds-aoe-network}
+\input{assets/graph/fig-6-28}
+\end{dsfigure}}
+\end{dsforestside}
+工程进度控制的关键在于抓住关键活动。在一定范围内，非关键活动的提前完成对于整个工程的进度没有直接的好处，它的稍许拖延也不会影响整个工程的进度。工程的指挥者可以把非关键活动的人力和物力资源暂时调给关键活动，加速其进展速度，以使整个工程提前完工。
+
+由于整个工程只有一个开始点和一个完成点，故在正常的情况（无环）下，网中只有一个入度为零的点，称作\textbf{源点}，也只有一个出度为零的点，称作\textbf{汇点}。在 AOE-网中，一条路径各弧上的权值之和称为该路径的带权路径长度（后面简称\textbf{路径长度}）。要估算整项工程完成的最短时间，就是要找一条从源点到汇点的带权路径长度最长的路径，称为\textbf{关键路径}（Critical Path）。关键路径上的活动叫做\textbf{关键活动}，这些活动是影响工程进度的关键，它们的提前或拖延将使整个工程提前或拖延。
+
+例如，在图\,\ref{fig:ds-aoe-network} 中，$v_0$ 是源点，$v_8$ 是汇点，关键路径有两条：$(v_0,v_1,v_4,v_6,v_8)$\linebreak 或 $(v_0,v_1,v_4,v_7,v_8)$，长度均为 18。关键活动为 $(a_1,a_4,a_7,a_{10})$ 或 $(a_1,a_4,a_8,a_{11})$。比如，关键活动 $a_1$ 需要 6 天完成，如果 $a_1$ 提前 1 天，整个工程也可以提前 1 天完成。所以不论是估算工期，还是研究如何加快工程进度，主要问题就在于要找到 AOE-网的关键路径。
+
+如何确定关键路径，首先定义 4 个描述量。
+\begin{dsforeststeps}
+\dsforeststep 事件 $v_i$ 的最早发生时间 $\mathrm{ve}(i)$
+
+进入事件 $v_i$ 的每一活动都结束，$v_i$ 才可发生，所以 $\mathrm{ve}(i)$ 是从源点到 $v_i$ 的最长路径长度。
+
+求 $\mathrm{ve}(i)$ 的值，可根据拓扑顺序从源点开始向汇点递推。通常将工程的开始顶点事件 $v_0$ 的最早发生时间定义为 0，即
+\begin{gather*}
+\mathrm{ve}(0)=0\\
+\mathrm{ve}(i)=\operatorname{Max}\{\mathrm{ve}(k)+w_{k,i}\}\qquad \langle v_k,v_i\rangle\in T,\quad 1\le i\le n-1
+\end{gather*}
+\noindent 其中，$T$ 是所有以 $v_i$ 为头的弧的集合，$w_{k,i}$ 是弧 $\langle v_k,v_i\rangle$ 的权值，即对应活动 $\langle v_k,v_i\rangle$ 的持续时间。
+\dsforeststep 事件 $v_i$ 的最迟发生时间 $\mathrm{vl}(i)$
+
+事件 $v_i$ 的发生不得延误 $v_i$ 的每一后继事件的最迟发生时间。为了不拖延工期，$v_i$ 的最迟发生时间不得迟于其后继事件 $v_k$ 的最迟发生时间减去活动 $\langle v_i,v_k\rangle$ 的持续时间。
+
+求出 $\mathrm{ve}(i)$ 后，可根据逆拓扑顺序从汇点开始向源点递推，求出 $\mathrm{vl}(i)$。
+\begin{gather*}
+\mathrm{vl}(n-1)=\mathrm{ve}(n-1)\\
+\mathrm{vl}(i)=\operatorname{Min}\{\mathrm{vl}(k)-w_{i,k}\}\qquad \langle v_i,v_k\rangle\in S,\quad 0\le i\le n-2
+\end{gather*}
+\noindent 其中，$S$ 是所有以 $v_i$ 为尾的弧的集合，$w_{i,k}$ 是弧 $\langle v_i,v_k\rangle$ 的权值。
+\dsforeststep 活动 $a_i=\langle v_j,v_k\rangle$ 的最早开始时间 $e(i)$
+
+只有事件 $v_j$ 发生了，活动 $a_i$ 才能开始。所以，活动 $a_i$ 的最早开始时间等于事件 $v_j$ 的最早发生时间 $\mathrm{ve}(j)$，即

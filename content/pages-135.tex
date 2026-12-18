@@ -1,0 +1,63 @@
+% Physical 135; printed 127.
+\begin{dssourcepage}{127}{odd}
+\begin{dsparagraphlist}
+\setcounter{dsparagraphitem}{1}
+\dssummaryitem 复制二叉树
+
+复制二叉树就是利用已有的一棵二叉树复制得到另外一棵与其完全相同的二叉树。根据二叉树的特点，复制步骤如下：若二叉树不空，则首先复制根结点，这相当于二叉树先序遍历算法中访问根结点的语句；然后分别复制二叉树根结点的左子树和右子树，这相当于先序遍历中递归遍历左子树和右子树的语句。因此，复制函数的实现与二叉树先序遍历的实现非常类似。
+\begin{dslinearalgorithm}{复制二叉树}{alg:ds-tree-copy}
+\begin{dsalgorithmphase}{算法步骤}
+如果是空树，递归结束，否则执行以下操作：
+\begin{dsTreeBullets}
+\item 申请一个新结点空间，复制根结点；
+\item 递归复制左子树；
+\item 递归复制右子树。
+\end{dsTreeBullets}
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsTreeCodeSize,vspace=2bp]
+void Copy(BiTree T,BiTree &NewT)
+{//复制一棵和T完全相同的二叉树
+  if(T==NULL)                      //如果是空树，递归结束
+  {
+    NewT=NULL;
+    return;
+  }
+  else
+  {
+    NewT=new BiTNode;
+    NewT->data=T->data;            //复制根结点
+    Copy(T->lchild,NewT->lchild);  //递归复制左子树
+    Copy(T->rchild,NewT->rchild);  //递归复制右子树
+  }                                //else
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\dssummaryitem 计算二叉树的深度
+
+二叉树的深度为树中结点的最大层次，二叉树的深度为左右子树深度的较大者加 1。
+\end{dsparagraphlist}
+\begin{dslinearalgorithm}{计算二叉树的深度}{alg:ds-tree-depth}
+\begin{dsalgorithmphase}{算法步骤}
+如果是空树，递归结束，深度为 0，否则执行以下操作：
+\begin{dsTreeBullets}
+\item 递归计算左子树的深度记为 $m$；
+\item 递归计算右子树的深度记为 $n$；
+\item 如果 $m$ 大于 $n$，二叉树的深度为 $m+1$，否则为 $n+1$。
+\end{dsTreeBullets}
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsTreeCodeSize,vspace=2bp]
+int Depth(BiTree T)
+{//计算二叉树T的深度
+  if(T==NULL) return 0;             //如果是空树，深度为0，递归结束
+  else
+  {
+    m=Depth(T->lchild);             //递归计算左子树的深度记为m
+    n=Depth(T->rchild);             //递归计算右子树的深度记为n
+    if(m>n) return(m+1);            //二叉树的深度为m与n的较大者加1
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dssourcepage}

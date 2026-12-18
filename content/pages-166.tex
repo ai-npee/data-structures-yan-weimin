@@ -1,0 +1,26 @@
+% Physical page 166; printed page 158.
+\dsforestturn{158}{0}
+\noindent 将边的权值存储在 info 域中。
+\begin{dsgraphnotice}
+值得注意的是，一个图的邻接矩阵表示是唯一的，但其邻接表表示不唯一，这是因为邻接表表示中，各边表结点的链接次序取决于建立邻接表的算法，以及边的输入次序。
+\end{dsgraphnotice}
+邻接矩阵和邻接表是图的两种最常用的存储结构，它们各有所长。与邻接矩阵相比，邻接表有其自己的优缺点。
+\begin{dsminorhead}{邻接表表示法的优缺点}\end{dsminorhead}
+\begin{dsnameditem}{（1）优点}\end{dsnameditem}
+\begin{dsforestcirc}
+\item 便于增加和删除顶点。
+\item 便于统计边的数目，按顶点表顺序扫描所有边表可得到边的数目，时间复杂度为 $O(n+e)$。
+\item 空间效率高。对于一个具有 $n$ 个顶点 $e$ 条边的图 $G$，若 $G$ 是无向图，则在其邻接表表示中有 $n$ 个顶点表结点和 $2e$ 个边表结点；若 $G$ 是有向图，则在它的邻接表表示或逆邻接表表示中均有 $n$ 个顶点表结点和 $e$ 个边表结点。因此，邻接表或逆邻接表表示的空间复杂度为 $O(n+e)$，适合表示稀疏图。对于稠密图，考虑到邻接表中要附加链域，因此常采取邻接矩阵表示法。
+\end{dsforestcirc}
+\begin{dsnameditem}{（2）缺点}\end{dsnameditem}
+\begin{dsforestcirc}
+\item 不便于判断顶点之间是否有边，要判定 $v_i$ 和 $v_j$ 之间是否有边，就需扫描第 $i$ 个边表，最坏情况下要耗费 $O(n)$ 时间。
+\item 不便于计算有向图各个顶点的度。对于无向图，在邻接表表示中顶点 $v_i$ 的度是第 $i$ 个边表中的结点个数。在有向图的邻接表中，第 $i$ 个边表上的结点个数是顶点 $v_i$ 的出度，但求 $v_i$ 的入度较困难，需遍历各顶点的边表。若有向图采用逆邻接表表示，则与邻接表表示相反，求顶点的入度容易，而求顶点的出度较难。
+\end{dsforestcirc}
+下面介绍的十字链表便于求得顶点的入度和出度。
+\subsection{十字链表}\label{sec:ds-graph-orthogonal-list}
+\textbf{十字链表}（Orthogonal List）是有向图的另一种链式存储结构。可以看成是将有向图的邻接表和逆邻接表结合起来得到的一种链表。在十字链表中，对应于有向图中每一条弧有一个结点，对应于每个顶点也有一个结点。这些结点的结构如图\,\ref{fig:ds-orthogonal-fields} 所示。
+\begin{dsfigure}{弧结点和顶点结点}{fig:ds-orthogonal-fields}
+\input{assets/graph/fig-6-13}
+\end{dsfigure}
+在弧结点中有 5 个域：其中尾域（tailvex）和头域（headvex）分别指示弧尾和弧头这两个顶点在图中的位置，链域 hlink 指向弧头相同的下一条弧，而链域 tlink 指向弧尾相同的下一条弧，info 域指向该弧的相关信息。弧头相同的弧在同一链表上，弧尾相同的弧也在同一链表上。它们的头结点即为顶点结点，它由 3 个域组成：其中 data 域存储和顶点相关的信息，如顶点的名称等；firstin 和 firstout 为两个链域，分别指向以该顶点为弧头或弧尾的第一个弧结点。例如，图\,\dsgraphchecked{fig:ds-orthogonal-example}{6.14}（a）中所示图的十字链表如图\,\dsgraphchecked{fig:ds-orthogonal-example}{6.14}（b）所示。若将有向图的邻接矩阵看成是稀疏矩阵的话，则十字链表也可以看成是邻接矩阵的链表存储结构，在图的十字链表中，弧结点所在的链表非循环链表，结点之间相对位置自然形成，不一定按顶点序号有序，表头结点即顶点结点，它们之间不是链接，而是顺序存储。

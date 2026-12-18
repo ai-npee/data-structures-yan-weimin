@@ -1,0 +1,23 @@
+% Physical page 224; printed page 216.
+\dsforestturn{216}{0}
+\dsfigurecontinued{在 B-树中进行插入（省略叶子结点）}{fig:ds-search-btree-insertion}{\input{assets/search/fig-7-25c}}
+\begin{dsalgorithm}{B-树的插入}{alg:ds-search-btree-insertion}
+\begin{dsalgdetail}{算法步骤}
+\begin{dsforestcirc}
+\item 在 B-树中查找给定关键字的记录，若查找成功，则插入操作失败；否则将新记录作为空指针 p 插入到查找失败的叶子结点的上一层结点（由 q 指向）中。
+\item 若插入新记录和空指针后，q 指向的结点的关键字个数未超过 $m-1$，则插入操作成功，否则转入步骤\dsforestcircleof{3}。
+\item 以该结点的第 $\lceil m/2\rceil$ 个关键字 $K_{\lceil m/2\rceil}$ 为拆分点，将该结点分成 3 个部分：$K_{\lceil m/2\rceil}$ 左边部分、$K_{\lceil m/2\rceil}$、$K_{\lceil m/2\rceil}$ 右边部分。$K_{\lceil m/2\rceil}$ 左边部分仍然保留在原结点中；$K_{\lceil m/2\rceil}$ 右边部分存放在一个新创建的结点（由 p 指向）中；关键字值为 $K_{\lceil m/2\rceil}$ 的记录和指针 p 插入到 q 的双亲结点中。因 q 的双亲结点增加一个新的记录，所以必须对 q 的双亲结点重复\dsforestcircleof{2}和\dsforestcircleof{3}的操作，依次类推，直至由 q 指向的结点是根结点，转入步骤\dsforestcircleof{4}。
+\item 由于根结点无双亲，则由其分裂产生的两个结点的指针 p 和 q，以及关键字为 $K_{\lceil m/2\rceil}$ 的记录构成一个新的根结点。此时，B-的高度增加 1。
+\end{dsforestcirc}
+下面算法描述中的 q 和 i 是由查找函数 SearchBTree 返回的信息而得。
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+Status InsertBTree(BTree &T,KeyType K,BTree q,int i)
+{//在 m 阶 B-树 T 上结点*q 的 key[i] 与 key[i+1] 之间插入关键字 K
+ //若引起结点过大，则沿双亲链进行必要的结点分裂调整，使 T 仍是 m 阶 B-树
+   x=K;ap=NULL;finished=FALSE;          //x 表示新插入的关键字，ap 为一个空指针
+   while(q&&!finished)
+   {
+      Insert(q,i,x,ap);                 //将 x 和 ap 分别插入到 q->key[i+1] 和 q->ptr[i+1]
+\end{dsforestcode}

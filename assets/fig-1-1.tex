@@ -1,0 +1,36 @@
+% The coordinate data follow the source: show only printed positions and arrow stubs.
+\begin{tikzpicture}[x=.326bp,y=-.326bp,arr/.style={-{Stealth[length=4bp,width=3bp]},line width=.50bp}]
+\newcommand\dsboard[4]{%
+ \coordinate (#1-north) at (#2,#3);
+ \coordinate (#1-south) at (#2,\the\numexpr#3+75\relax);
+ \begin{scope}[shift={(#2,#3)}]
+ \draw[line width=.48bp] (-37.5,0) rectangle (37.5,75);
+ \draw[line width=.48bp] (-12.5,0)--(-12.5,75) (12.5,0)--(12.5,75) (-37.5,25)--(37.5,25) (-37.5,50)--(37.5,50);
+ \foreach \c/\r/\mark in {#4} {
+    \ifx\mark\empty\else
+    \pgfmathsetmacro\ix{25*(\c-2)}\pgfmathsetmacro\iy{25*\r-12.5}
+    \if\mark o\draw[line width=.5bp] (\ix,\iy) circle[radius=7.7];
+    \else\draw[line width=.5bp] (\ix-6.7,\iy-6.7)--(\ix+6.7,\iy+6.7) (\ix+6.7,\iy-6.7)--(\ix-6.7,\iy+6.7);\fi\fi
+ }
+ \end{scope}}
+\dsboard{aa}{317}{17}{0/0/}
+\dsboard{ba}{120}{157}{1/2/o}
+\dsboard{bb}{317}{157}{2/2/o}
+\dsboard{bc}{518}{159}{3/1/o}
+\dsboard{ca}{146}{314}{2/2/o,1/3/x}
+\dsboard{cb}{373}{315}{2/2/o,3/2/x}
+\dsboard{cc}{474}{317}{3/1/x,2/2/o}
+\dsboard{da}{215}{460}{2/2/o,3/2/x,1/3/o}
+\dsboard{db}{373}{461}{2/2/o,3/2/x,3/3/o}
+\dsboard{dc}{473}{462}{3/1/o,2/2/o,3/2/x}
+\dsboard{ea}{215}{598}{3/1/x,2/2/o,3/2/x,1/3/o}
+\dsboard{eb}{373}{599}{1/1/x,2/2/o,3/2/x,3/3/o}
+\dsboard{ec}{473}{601}{3/1/o,2/2/o,3/2/x,1/3/x}
+\dsboard{fa}{373}{755}{3/1/o,1/2/o,2/2/o,3/2/x,1/3/x}
+\dsboard{fb}{541}{738}{3/1/o,2/2/o,3/2/x,1/3/x,3/3/o}
+\dsboard{ga}{541}{858}{1/1/x,3/1/o,2/2/o,3/2/x,1/3/x,3/3/o}
+\foreach \a/\b in {aa/ba,aa/bb,aa/bc,bb/ca,bb/cb,bb/cc,cb/da,cb/db,cb/dc,da/ea,db/eb,dc/ec,ec/fa,ec/fb,fb/ga}
+  \draw[arr] (\a-south)--(\b-north);
+\foreach \a/\x/\y in {aa/251/141,aa/419/160,ba/36/290,ba/82/290,bb/281/292,bc/510/298,bc/543/298,bc/568/298,ca/59/447,ca/105/447,ca/145/447,cb/310/451,cc/512/450,cc/537/443,cc/560/443,ec/457/736}
+  \draw[arr] (\a-south)--(\x,\y);
+\end{tikzpicture}

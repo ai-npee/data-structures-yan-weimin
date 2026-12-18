@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\scriptsize,
+big/.style={circle,draw,minimum size=22bp,inner sep=0pt,line width=.48bp}]
+\foreach \n/\x/\y/\t in {p/63/95/{\lfloor i/2\rfloor},a/36/69/i,b/90/69/{i+1},c/18/35/{2i},d/48/35/{2i+1},e/78/35/{2i+2},f/108/35/{2i+3},g/218/79/{},h/202/49/{i+1},j/278/79/i,k/184/16/{2i+2},l/220/16/{2i+3},m/262/49/{2i},n/294/49/{2i+1}}
+  {\node[big] (\n) at (\x,\y){$\t$};}
+\foreach \a/\b in {p/a,p/b,a/c,a/d,b/e,b/f,g/h,h/k,h/l,j/m,j/n}{\draw (\a)--(\b);}
+\foreach \x/\y/\t in {19/15/{LCHILD$(i)$},48/6/{RCHILD$(i)$},88/15/{LCHILD$(i+1)$},107/6/{RCHILD$(i+1)$},249/79/{\dots},228/45/{\dots}}{\node at (\x,\y){\t};}
+\node at (61,-11){（a）结点 $i$ 和 $i+1$ 在同一层上};
+\node at (239,-11){（b）结点 $i$ 和 $i+1$ 不在同一层上};
+\end{tikzpicture}

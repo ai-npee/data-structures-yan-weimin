@@ -1,0 +1,34 @@
+% Physical 128; printed 120.
+\begin{dssourcepage}{120}{even}
+\begin{dsparagraphlist}
+\dssummaryitem 如果 $i=1$，则结点 $i$ 是二叉树的根，无双亲；如果 $i>1$，则其双亲 PARENT($i$) 是结点 $\lfloor i/2\rfloor$。
+\dssummaryitem 如果 $2i>n$，则结点 $i$ 无左孩子（结点 $i$ 为叶子结点）；否则其左孩子 LCHILD($i$) 是结点 $2i$。
+\dssummaryitem 如果 $2i+1>n$，则结点 $i$ 无右孩子；否则其右孩子 RCHILD($i$) 是结点 $2i+1$。
+\end{dsparagraphlist}
+在此省略证明过程，读者可由图\,\ref{fig:ds-tree-complete-child} 直观地看出性质 5 所描述的结点与编号的对应关系。
+\begin{dsfigure}{完全二叉树中结点 $i$ 和 $i+1$ 的左、右孩子}{fig:ds-tree-complete-child}
+\input{assets/treefirst/fig-5-7}
+\end{dsfigure}
+\subsection{二叉树的存储结构}\label{sec:ds-bin-tree-storage}
+类似线性表，二叉树的存储结构也可采用顺序存储和链式存储两种方式。
+\begin{dsminorhead}{顺序存储结构}
+\begin{dscode}[fontsize=\dsTreeCodeSize,vspace=1bp]
+//-----二叉树的顺序存储表示-----
+#define MAXTSIZE 100                  //二叉树的最大结点数
+typedef TElemType SqBiTree[MAXTSIZE];  //0号单元存储根结点
+SqBiTree bt;
+\end{dscode}
+顺序存储结构使用一组地址连续的存储单元来存储数据元素，为了能够在存储结构中反映出结点之间的逻辑关系，必须将二叉树中的结点依照一定的规律安排在这组单元中。
+
+对于完全二叉树，只要从根起按层序存储即可，依次自上而下、自左至右存储结点元素，即将完全二叉树上编号为 $i$ 的结点元素存储在如上定义的一维数组中下标为 $i-1$ 的分量中。例如，图\,\ref{fig:ds-tree-sequential-storage}（a）所示为图\,\ref{fig:ds-tree-special-shaped}（b）所示完全二叉树的顺序存储结构。
+
+对于一般二叉树，则应将其每个结点与完全二叉树上的结点相对照，存储在一维数组的相应分量中，图\,\ref{fig:ds-tree-special-shaped}（c）所示二叉树的顺序存储结构如图\,\ref{fig:ds-tree-sequential-storage}（b）所示，图中以“0”表示不存在此结点。
+\begin{dsfigure}{二叉树的顺序存储结构}{fig:ds-tree-sequential-storage}
+\input{assets/treefirst/fig-5-8}
+\end{dsfigure}
+由此可见，这种顺序存储结构仅适用于完全二叉树。因为，在最坏的情况下，一个深度为 $k$ 且只有 $k$ 个结点的单支树（树中不存在度为 2 的结点）却需要长度为 $2^k-1$ 的一维数组。这造成了存储空间的极大浪费，所以对于一般二叉树，更适合采取下面的链式存储结构。
+\end{dsminorhead}
+\begin{dsminorhead}{链式存储结构}
+设计不同的结点结构可构成不同形式的链式存储结构。由二叉树的定义得知，二叉树的结点
+\end{dsminorhead}
+\end{dssourcepage}

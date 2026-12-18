@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,font=\fontsize{8bp}{9.2bp}\selectfont,line width=.55bp]
+\dsTreeNode{sa}{1}{66}{A}
+\foreach \nm/\x/\y in {A/76/0,B/50/22,C/76/22,D/111/22,E/41/44,F/58/44,G/76/44,H/94/44,I/111/44,J/129/44,K/32/66,L/50/66,M/94/66}{
+ \dsTreeNode{n\nm}{\x}{\y}{\nm}}
+\foreach \p/\q in {A/B,A/C,A/D,B/E,B/F,C/G,D/H,D/I,D/J,E/K,E/L,H/M}{\dsTreeEdge{n\p}{n\q}}
+\node at (159,-14){层次};
+\foreach \i in {1,2,3,4}{\node at (159,{(\i-1)*22+4}){\i};}
+\node at (-5,84){（a）只有根结点的树};
+\node at (103,84){（b）一般的树};
+\end{tikzpicture}

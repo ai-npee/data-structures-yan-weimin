@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\scriptsize]
+\foreach \x/\items/\cap in {0/{1,2,3,4,5,6,7,8,9,10,11,12}/{（a）完全二叉树},218/{1,2,3,4,5,0,0,0,0,6,7}/{（b）一般二叉树}} {
+ \begin{scope}[xshift=\x bp]
+ \foreach \symbol [count=\k from 0] in \items {
+   \draw ({16.3*\k},0) rectangle ++(16.3,16);
+   \node at ({16.3*(\k+.5)},8){\symbol};
+ }
+ \node at (91,-13){\cap};
+ \end{scope}
+}
+\end{tikzpicture}

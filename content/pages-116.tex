@@ -1,0 +1,44 @@
+% Physical 116; printed 108.
+\begin{dssourcepage}{108}{even}
+\dschoicepair{可以顺序存储}{数据元素是单个字符}
+\dschoicepair{可以链式存储}{数据元素可以是多个字符}
+\begin{dsmcq}{下列关于串的叙述中，不正确的是\dsemptychoice。}
+\dschoice{串是字符的有限序列}
+\dschoice{空串是由空格构成的串}
+\dschoice{模式匹配是串的一种重要运算}
+\dschoice{串既可以采用顺序存储，也可以采用链式存储}
+\end{dsmcq}
+\begin{dsmcq}{串“ababaaababaa”的 next 数组为\dsemptychoice。}
+\dschoicepair{012345678999}{012121111212}
+\dschoicepair{011234223456}{0123012322345}
+\end{dsmcq}
+\begin{dsmcq}{串“ababaabab”的 nextval 为\dsemptychoice。}
+\dschoicepair{010104101}{010102101}
+\dschoicepair{010100011}{010101011}
+\end{dsmcq}
+\begin{dsmcq}{串的长度是指\dsemptychoice。}
+\dschoice{串中所含不同字母的个数}
+\dschoice{串中所含字符的个数}
+\dschoice{串中所含不同字符的个数}
+\dschoice{串中所含非空格字符的个数}
+\end{dsmcq}
+\begin{dsmcq}{假设以行序为主序存储二维数组 $A=\mathtt{array[1..100,1..100]}$，设每个数据元素占 2 个存储单元，基地址为 10，则 $\operatorname{LOC}[5,5]=$\dsemptychoice。}
+\dschoicepair{808}{818}
+\dschoicepair{1010}{1020}
+\end{dsmcq}
+\begin{dsmcq}{设有数组 $A[i,j]$，数组的每个元素长度为 3 字节，$i$ 的值为 1～8，$j$ 的值为 1～10，数组从内存首地址 BA 开始顺序存放，当用以列为主存放时，元素 $A[5,8]$的存储首地址为\dsemptychoice。}
+\dschoicepair{BA + 141}{BA + 180}
+\dschoicepair{BA + 222}{BA + 225}
+\end{dsmcq}
+\begin{dsmcq}{设有一个 10 阶的对称矩阵 $A$，采用压缩存储方式，以行序为主存储，$a_{11}$ 为第一元素，其存储地址为 1，每个元素占一个地址空间，则 $a_{85}$ 的地址为\dsemptychoice。}
+\dschoicepair{13}{32}
+\dschoicepair{33}{40}
+\end{dsmcq}
+\begin{dsmcq}{若对 $n$ 阶对称矩阵 $A$ 以行序为主序方式将其下三角形的元素（包括主对角线上所有元素）依次存放于一维数组 $B[1..(n(n+1))/2]$中，则在 $B$ 中确定 $a_{ij}$（$i<j$）的位置 $k$ 的关系为\dsemptychoice。}
+\dschoicepair{$i\times(i-1)/2+j$}{$j\times(j-1)/2+i$}
+\dschoicepair{$i\times(i+1)/2+j$}{$j\times(j+1)/2+i$}
+\end{dsmcq}
+\begin{dsmcq}{二维数组 $A$ 的每个元素是由 10 个字符组成的串，其行下标 $i=0,1,\ldots,8$，列下标 $j=1,2,\ldots,10$。若 $A$ 按行先存储，元素 $A[8,5]$的起始地址与当 $A$ 按列先存储时的元素\dsemptychoice 的起始地址相同。设每个字符占一个字节。}
+\dschoicepair{$A[8,5]$}{$A[3,10]$}
+\end{dsmcq}
+\end{dssourcepage}

@@ -1,0 +1,63 @@
+% Physical 017; original printed page 9.
+\begin{dssourcepage}{9}{odd}
+\begin{dscode}
+              ...
+              case 值n: 语句序列n;break;
+              default: 语句序列n+1;
+           }
+\end{dscode}
+\begin{dsnameditem}{（7）循环语句：}
+\begin{dscode}
+for 语句      for (表达式1; 条件; 表达式2) 语句;
+while 语句    while (条件) 语句;
+do-while 语句 do {
+                 语句序列;
+              } while (条件);
+\end{dscode}
+\end{dsnameditem}
+\begin{dsnameditem}{（8）结束语句：}
+\begin{dscode}
+函数结束语句   return 表达式;
+              return;
+              case 或循环结束语句 break;
+              异常结束语句 exit (异常代码);
+\end{dscode}
+\end{dsnameditem}
+\begin{dsnameditem}{（9）输入输出语句使用 C++流式输入输出的形式：}
+\begin{dscode}
+输入语句   cin>>变量1>>…>>变量n;
+输出语句   cout<<表达式1<<…<<表达式n;
+\end{dscode}
+\end{dsnameditem}
+\begin{dsnameditem}{（10）基本函数：}
+\begin{dscode}
+求最大值   Max (表达式1,...,表达式n)
+求最小值   Min (表达式1,...,表达式n)
+\end{dscode}
+\end{dsnameditem}
+下面以复数为例，给出一个完整的抽象数据类型的定义、表示和实现。
+\begin{dsnameditem}{（1）定义部分：}
+\begin{dsadtcode}
+ADT Complex {
+   数据对象: D={e1,e2|e1,e2!dsElement[]R,R是实数集}
+   数据关系: S={<e1,e2>|e1是复数的实部，e2 是复数的虚部}
+   基本操作:
+      Creat( &C, x, y )
+        操作结果: 构造复数C，其实部和虚部分别被赋以参数x和y的值。
+      GetReal(C)
+        初始条件: 复数C已存在。
+        操作结果: 返回复数C的实部值。
+      GetImag(C)
+        初始条件: 复数C已存在。
+        操作结果: 返回复数C的虚部值。
+      Add( C1,C2)
+        初始条件: C1，C2是复数。
+        操作结果: 返回两个复数C1和C2的和。
+      Sub( C1,C2)
+        初始条件: C1，C2是复数。
+        操作结果: 返回两个复数C1和C2的差。
+} ADT Complex
+\end{dsadtcode}
+\end{dsnameditem}
+在后面的章节中，每定义一个新的数据结构，都先用这种定义方式给出其抽象数据类型的定%
+\end{dssourcepage}

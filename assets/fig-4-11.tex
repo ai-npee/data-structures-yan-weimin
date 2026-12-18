@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,>=latex,line width=.52bp,font=\fontsize{7.45bp}{8.85bp}\selectfont]
+\begin{scope}
+\foreach \y/\sym in {0/{a_{00}},16/{a_{10}},32/{\cdots},48/{a_{m-1,0}},64/{a_{01}},80/{a_{11}},96/{\cdots},112/{a_{m-1,1}},128/{\cdots},144/{a_{0,n-1}},160/{a_{1,n-1}},176/{\cdots},192/{a_{m-1,n-1}}}{
+ \draw (0,\y) rectangle ++(37,16); \node at (18.5,\y+8){$\sym$};}
+ \foreach \start/\stop/\m/\sym in {0/64/32/{\overline{A}^{(1)}_0},64/128/96/{\overline{A}^{(1)}_1},144/208/176/{\overline{A}^{(1)}_{n-1}}}{
+  \draw[decorate,decoration={brace,amplitude=3bp,mirror}] (41,\start)--(41,\stop);
+  \node[anchor=west] at (45,\m){$\sym$};}
+ \node[anchor=east] at (-6,9){$\operatorname{LOC}(\overline{A}^{(1)}_0)=\operatorname{LOC}(a_{00})$};
+ \node[anchor=east] at (-6,73){$\operatorname{LOC}(\overline{A}^{(1)}_1)=\operatorname{LOC}(a_{01})$};
+ \node[anchor=east] at (-6,152){$\operatorname{LOC}(\overline{A}^{(1)}_{n-1})=\operatorname{LOC}(a_{0,n-1})$};
+ \node[anchor=west] at (-53,227){$A^{(2)}=(\overline{A}^{(1)}_0,\overline{A}^{(1)}_1,\ldots,\overline{A}^{(1)}_{n-1})$};
+ \node[anchor=west] at (-53,242){$\overline{A}^{(1)}_j=(a_{0j},a_{1j},\ldots,a_{m-1,j})$};
+ \node at (9,257){（a）以列序为主序};
+\end{scope}
+\begin{scope}[shift={(167,0)}]
+\foreach \y/\sym in {0/{a_{00}},16/{a_{01}},32/{\cdots},48/{a_{0,n-1}},64/{a_{10}},80/{a_{11}},96/{\cdots},112/{a_{1,n-1}},128/{\cdots},144/{a_{m-1,0}},160/{a_{m-1,1}},176/{\cdots},192/{a_{m-1,n-1}}}{
+ \draw (0,\y) rectangle ++(37,16); \node at (18.5,\y+8){$\sym$};}
+ \foreach \start/\stop/\m/\sym in {0/64/32/{A^{(1)}_0},64/128/96/{A^{(1)}_1},144/208/176/{A^{(1)}_{m-1}}}{
+  \draw[decorate,decoration={brace,amplitude=3bp,mirror}] (41,\start)--(41,\stop);
+  \node[anchor=west] at (45,\m){$\sym$};}
+ \node[anchor=east] at (-7,9){$\operatorname{LOC}(A^{(1)}_0)=\operatorname{LOC}(a_{00})$};
+ \node[anchor=east] at (-7,73){$\operatorname{LOC}(A^{(1)}_1)=\operatorname{LOC}(a_{10})$};
+ \node[anchor=east] at (-7,152){$\operatorname{LOC}(A^{(1)}_{m-1})=\operatorname{LOC}(a_{m-1,0})$};
+ \node[anchor=west] at (-45,227){$A^{(2)}=(A^{(1)}_0,A^{(1)}_1,\ldots,A^{(1)}_{m-1})$};
+ \node[anchor=west] at (-45,242){$A^{(1)}_i=(a_{i0},a_{i1},\ldots,a_{i,n-1})$};
+ \node at (9,257){（b）以行序为主序};
+\end{scope}
+\end{tikzpicture}

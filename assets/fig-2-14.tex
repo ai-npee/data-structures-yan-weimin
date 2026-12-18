@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,font=\fontsize{7.5bp}{8bp}\selectfont]
+\dsophead{29}{8}
+\dsopnode{93}{8}{$a_{i-1}$}\dsopnode{132}{8}{$a_i$}\dsopnode{173}{8}{$a_{i+1}$}
+\draw[dsop arrow] (5,8)--(13,8)--(13,14.5)--(29,14.5);
+\node at (0,5){L};
+\draw[dsop arrow] (54,14.5)--(68,14.5);\draw[dsop arrow] (78,14.5)--(93,14.5);\draw[dsop arrow] (116,14.5)--(132,14.5);\draw[dsop arrow] (156,14.5)--(173,14.5);\draw[dsop arrow] (194,14.5)--(213,14.5);
+\node at (73,14.5){\ldots};\node at (219,14.5){\ldots};
+\draw[dsop arrow] (89,-9) node[left]{p} to[out=50,in=-95] (99,8);
+\node[dsop mark] at (98,-12){1};
+\draw[dsop arrow] (121,46) node[left]{q} to[out=-15,in=95] (139,21);
+\node[dsop mark] at (127,38){2};
+\draw[dsop arrow change] (116,14.5) .. controls (124,-2) and (165,-2) .. (173,11);
+\node[dsop mark] at (146,-2){3};
+\draw[dsop arrow change] (158,21) .. controls (162,33) and (170,40) .. (183,40);
+\node[dsop mark] at (169,29){4};
+\draw (189,46).. controls (182,22) and (211,38)..(221,37)..controls (229,53) and (218,63)..(189,46);
+\node at (206,44){存储池};
+\end{tikzpicture}

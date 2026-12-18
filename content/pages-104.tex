@@ -1,0 +1,58 @@
+% Physical 104; printed 96.
+\begin{dssourcepage}{96}{even}
+\begin{dsStringDisplay}
+\begin{dsalgorithmcontinuation}{alg:ds-string-kmp}
+\begin{dslinkedcode}[fontsize=\dsStringCodeSize,vspace=2bp]
+{//利用模式串T的next函数求T在主串S中第pos个字符之后的位置
+ //其中，T非空，1%dsLte@~pos%dsLte@~S.length
+  i=pos;j=1;
+  while(i<=S.length && j<=S.length)     //两个串均未比较到串尾
+  {
+    if(j==0||S[i]==T[j]){++i;++j;}     //继续比较后继字符
+    else j=next[j];                     //模式串向右移动
+  }
+  if(j>T[0]) return i-T[0];             //匹配成功
+  else return 0;                        //匹配失败
+}
+\end{dslinkedcode}
+\end{dsalgorithmcontinuation}
+KMP 算法是在已知模式串的 next 函数值的基础上执行的，那么，如何求得模式串的 next 函数值呢？
+
+从上述讨论可见，此函数值仅取决于模式串本身，而和相匹配的主串无关，可从分析其定义出发用递推的方法求得 next 函数值。
+
+由定义得知：
+\begin{equation}\label{eq:ds-kmp-next1}
+\mathtt{next}[1]=0
+\end{equation}
+设 next[$j$]=$k$，这表明在模式串中存在下列关系：
+\begin{equation}\label{eq:ds-kmp-nextbase}
+\dsStringQuote{t_1t_2\cdots t_{k-1}}=\dsStringQuote{t_{j-k+1}t_{j-k+2}\cdots t_{j-1}}
+\end{equation}
+\noindent 其中 $k$ 为满足 $1<k<j$ 的某个值，并且不可能存在 $k'>k$ 满足等式\eqref{eq:ds-kmp-nextmatch}。此时 next[$j+1$]=? 可能有以下两种情况。
+\begin{dsparagraphlist}
+\dssummaryitem 若 $t_k=t_j$，则表明在模式串中
+\begin{equation}\label{eq:ds-kmp-nextmatch}
+\dsStringQuote{t_1t_2\cdots t_k}=\dsStringQuote{t_{j-k+1}t_{j-k+2}\cdots t_j}
+\end{equation}
+\noindent 并且不可能存在 $k'>k$ 满足等式\eqref{eq:ds-kmp-nextmatch}，这就是说 next[$j+1$]=$k+1$，即
+\begin{equation}\label{eq:ds-kmp-next-inc}
+\mathtt{next}[j+1]=\mathtt{next}[j]+1
+\end{equation}
+\dssummaryitem 若 $t_k\ne t_j$，则表明在模式串中
+\dsmathdisplay{\dsStringQuote{t_1t_2\cdots t_k}\ne\dsStringQuote{t_{j-k+1}t_{j-k+2}\cdots t_j}}
+\noindent 此时可把求 next 函数值的问题看成是一个模式匹配的问题，整个模式串既是主串又是模式串，而当前在匹配的过程中，已有 $t_{j-k+1}=t_1,\ t_{j-k+2}=t_2,\ \cdots,\ t_{j-1}=t_{k-1}$，则当 $t_j\ne t_k$ 时应将模式向右滑动至以模式中的第 next[$k$]个字符和主串中的第 $j$ 个字符相比较。若 next[$k$]=$k'$，且 $t_j=t_{k'}$，则说明在主串中第 $j+1$ 个字符之前存在一个长度为 $k'$（即 next[$k$]）的最长子串，和模式串中从首字符起长度为 $k'$ 的子串相等，即
+\begin{equation}\label{eq:ds-kmp-next-fallbackmatch}
+\dsStringQuote{t_1t_2\cdots t_{k'}}=\dsStringQuote{t_{j-k'+1}t_{j-k'+2}\cdots t_j}\qquad(1<k'<k<j)
+\end{equation}
+这就是说 next[$j+1$]=$k'+1$，即
+\begin{equation}\label{eq:ds-kmp-next-fallback}
+\mathtt{next}[j+1]=\mathtt{next}[k]+1
+\end{equation}
+同理，若 $t_j\ne t_{k'}$，则将模式继续向右滑动直至将模式中第 next[$k'$]个字符和 $t_j$ 对齐，……，依次类推，直至 $t_j$ 和模式中某个字符匹配成功或者不存在任何 $k'$（$1<k'<j$）满足等式\eqref{eq:ds-kmp-next-fallbackmatch}，则
+\begin{equation}\label{eq:ds-kmp-next-default}
+\mathtt{next}[j+1]=1
+\end{equation}
+\end{dsparagraphlist}
+例如，图\,\ref{fig:ds-kmp-next-example} 中的模式串，已求得前 6 个字符的 next 函数值，现求 next[7]，因为 next[6]=3，
+\end{dsStringDisplay}
+\end{dssourcepage}

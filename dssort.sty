@@ -1,0 +1,123 @@
+% Editable sorting traces, semantic helpers, and mirrored source opener.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dssort}[2026/12/18 editable sorting traces]
+\RequirePackage{dsforest,dsvector}
+\usetikzlibrary{decorations.pathreplacing}
+\newif\ifdssortrightopener
+\fancypagestyle{dssortchapteropen}{\fancyhf{}\renewcommand\headrulewidth{0pt}\renewcommand\footrulewidth{0pt}%
+ \fancyfoot[C]{\begin{tikzpicture}[remember picture,overlay]
+ \foreach \dy in {25,29.7,34.4}{\draw[line width=.25bp] ([xshift=45bp,yshift=\dy bp]current page.south west) -- ([xshift=-35bp,yshift=\dy bp]current page.south east);}
+ \node[anchor=east,inner sep=0pt,font=\fontsize{10.8bp}{11bp}\selectfont] at ([xshift=41bp,yshift=29.7bp]current page.south west) {\thepage};
+ \end{tikzpicture}}}
+\makeatletter
+\let\dssortpreviouschapterhead\@makechapterhead
+\renewcommand\@makechapterhead[1]{%
+ \ifdssortrightopener
+ \thispagestyle{dssortchapteropen}\vspace*{22bp}%
+ \noindent\begin{tikzpicture}[remember picture,overlay]
+  \coordinate (rightedge) at (\linewidth,0);
+  \draw[line width=6bp] ([yshift=4bp]rightedge)--([yshift=-62bp]rightedge);
+  \foreach \q in {3,-1.6,-6.2,-10.8,-15.4,-20,-24.6}{\draw[line width=.25bp] ([xshift=-106bp,yshift=\q bp]rightedge) -- ++(-.90\paperwidth,0);}
+  \node[anchor=north east,inner sep=0pt,font=\bfseries\fontsize{23bp}{26bp}\selectfont] at ([xshift=-12bp,yshift=7bp]rightedge) {第\,{\fontsize{43bp}{44bp}\selectfont\thechapter}\,章};
+  \node[anchor=east,inner sep=0pt,font=\bfseries\fontsize{25bp}{29bp}\selectfont] at ([xshift=-12bp,yshift=-49bp]rightedge) {#1};
+ \end{tikzpicture}\par\nobreak\vspace*{101bp}%
+ \else\dssortpreviouschapterhead{#1}\fi}
+\makeatother
+\newcommand\dssortmarked[1]{\ensuremath{\overline{#1}}}
+\newenvironment{dssortpicture}[2][]{\begin{dsdiagram}[x=18bp,y=14bp,font=\fontsize{8.0bp}{9.8bp}\selectfont,#1]{#2}}{\end{dsdiagram}}
+\newcommand\dssortvalues[2]{\foreach \entry [count=\i from 0] in {#2}{\node[inner sep=.55bp] at (\i,#1) {\entry};}}
+\newcommand\dssortrow[3]{\node[anchor=east,inner sep=0pt] at (-.85,#1) {#2};\dssortvalues{#1}{#3}}
+\newcommand\dssortrange[3]{\node[inner sep=0pt] at ({#1-.31},#3) {(};\node[inner sep=0pt] at ({#2+.31},#3) {)};}
+\newcommand\dssorttransfer[3]{\ifnum#1=#2\relax\draw[ds/link] (#1,{#3-.24}) -- (#2,{#3-.76});\else\draw[ds/link] (#1,{#3-.24}) -- (#1,{#3-.45}) -- (#2,{#3-.45}) -- (#2,{#3-.76});\fi}
+\newcommand\dssortshellgroup[4]{\foreach \p/\v in {#4}{\node[inner sep=.6bp] at (\p,#1) {\v};\draw (\p,{#1-.24}) -- (\p,{#1-.54});}\draw (#2,{#1-.54}) -- (#3,{#1-.54});}
+\newcommand\dssortshellbrackets[2]{\draw[rounded corners=.3em] (-.13,#1) -- (-.38,#1) -- (-.38,#2) -- (-.13,#2);\draw[rounded corners=.3em] (9.13,#1) -- (9.38,#1) -- (9.38,#2) -- (9.13,#2);}
+
+\newcommand\dssortcolumn[3]{\foreach \entry [count=\i from 0] in {#3}{\node[inner sep=0pt] at (#1,-\i) {\entry};}\node[align=center,inner sep=.4bp,anchor=north] at (#1,-7.6) {#2};}
+\newcommand\dssortbraces[3]{\node[inner sep=0pt] at ({#1-.30},#3) {\{};\node[inner sep=0pt] at ({#2+.30},#3) {\}};}
+\newcommand\dssortqmarkers[5][0]{%
+ \draw[ds/link] ({#3+#4},{#2-.78}) -- ({#3+#4},{#2-.23});
+ \node[font=\fontsize{6.65bp}{8bp}\selectfont,anchor=north,inner sep=.12bp] at ({#3+#4+#1},{#2-.78}) {#5};}
+\newcommand\dssortqspan[3]{\draw[line width=.33pt] (#1,{#3-.66}) -- (#2,{#3-.66});}
+
+\newcommand\dssorttreepos[1]{%
+ \ifnum#1<2\relax\def\dssortlevel{0}\def\dssortfirst{1}\def\dssortcount{1}%
+ \else\ifnum#1<4\relax\def\dssortlevel{1}\def\dssortfirst{2}\def\dssortcount{2}%
+ \else\ifnum#1<8\relax\def\dssortlevel{2}\def\dssortfirst{4}\def\dssortcount{4}%
+ \else\def\dssortlevel{3}\def\dssortfirst{8}\def\dssortcount{8}\fi\fi\fi
+ \pgfmathsetmacro\dssortx{(\dssortcount/(-2)+.5+#1-\dssortfirst)*8/\dssortcount}
+ \pgfmathsetmacro\dssorty{-(\dssortlevel)*1.3}}
+\newcommand\dssorttournament[4]{%
+ \begin{scope}[shift={(#2)}]
+ \foreach \v [count=\i from 1] in {#3}{\dssorttreepos{\i}
+ \node[draw,rounded corners=4.5bp,minimum width=18.6bp,minimum height=9bp,inner sep=.5bp] (#1n\i) at (\dssortx,\dssorty) {\v};
+ \ifnum\i>1\relax\pgfmathtruncatemacro\p{floor(\i/2)}\dsedge{#1n\p}{#1n\i}\fi}
+ \if\relax\detokenize{#4}\relax\else\node[anchor=west] at ([xshift=8bp]#1n1.east) {#4};\fi
+ \end{scope}}
+\newcommand\dssortheap[4]{%
+ \begin{scope}[shift={(#2)}]
+ \foreach \unused [count=\nc from 1] in {#3}{\xdef\dssortnodecount{\nc}}
+ \foreach \v [count=\i from 1] in {#3}{\dssorttreepos{\i}
+ \ifnum\dssortnodecount=8\relax\ifnum\i=8\relax\def\dssortx{-3.65}\fi\fi
+ \dsnode[minimum size=10.8bp,inner sep=.35bp,fill=white]{#1n\i}{\dssortx,\dssorty}{\v}
+ \ifnum\i>1\relax
+ \pgfmathtruncatemacro\p{floor(\i/2)}
+ \ifnum\i>#4\relax\dsedge[densely dashed]{#1n\p}{#1n\i}\else\dsedge{#1n\p}{#1n\i}\fi
+ \fi}
+ \end{scope}}
+\newcommand\dssortswap[4][]{\draw[ds/link,#1] (#2) to[out=#3,in=#4] }
+
+\providecommand\dssortRadixChain[3]{%
+ \begin{scope}[shift={(#2)}]
+ \foreach \element [count=\i from 0] in {#3}{%
+  \node[dsradix] (#1n\i) at (\i,0) {\element};%
+  \ifnum\i>0\relax\edef\j{\the\numexpr\i-1\relax}\draw[ds/link] (#1n\j.east) -- (#1n\i.west);\fi%
+ }%
+ \draw[ds/link] (-.67,0) -- (#1n0.west);%
+ \end{scope}}
+\providecommand\dssortRadixBuckets[3]{%
+ \begin{scope}[shift={(#2)}]%
+ \foreach \i [count=\x from 0] in {0,...,9}{%
+  \node[inner sep=1bp] (#1f\i) at (\x,0) {f[\i]};%
+  \node[inner sep=1bp] (#1e\i) at (\x,5.25) {e[\i]};%
+ }%
+ \foreach \base/\entries in {#3}{%
+  \foreach \element [count=\y from 1] in \entries{%
+   \node[dsradix] (#1c\base-\y) at (\base,{1.22*\y}) {\element};%
+   \ifnum\y=1\relax\draw[ds/link] (#1f\base.north) -- (#1c\base-\y.south);%
+   \else\edef\pre{\the\numexpr\y-1\relax}\draw[ds/link] (#1c\base-\pre.north) -- (#1c\base-\y.south);\fi%
+   \xdef\dssortlast{\y}%
+  }%
+  \draw[ds/link] (#1e\base.south) -- (#1c\base-\dssortlast.north);%
+ }%
+ \end{scope}}
+
+\makeatletter
+\NewDocumentEnvironment{dssortcontinuedfigure}{m m +b}{\par\begin{center}\begin{minipage}{\linewidth}\centering #3\par
+ \phantomsection\protected@edef\@currentlabel{\thefigure}\label{#2}\small\figurename\thefigure\quad #1
+ \end{minipage}\end{center}}{}
+\makeatother
+\DefineVerbatimEnvironment{dssortcompactcode}{Verbatim}{fontsize=\fontsize{7.6bp}{9.75bp}\selectfont,formatcom=\dsForestMono,tabsize=4}
+\newenvironment{dssortruns}{\par\ignorespaces}{\par}
+\newcommand\dssortrun[2]{\par\indent RUN#1：#2\par}
+\newcommand\dssortthead[1]{\multicolumn{1}{c}{#1}}
+\newenvironment{dssorttracegrid}{\fontsize{7.75bp}{9.3bp}\selectfont\setlength{\tabcolsep}{4.3bp}\renewcommand{\arraystretch}{1.04}\begin{tabular}{l|l|l}\hline}{\end{tabular}}
+\newenvironment{dssorthint}{\par\noindent\rule{\linewidth}{.42bp}\par\noindent
+ \begin{minipage}[c]{.083\linewidth}\centering\footnotesize 提示\end{minipage}\hfill
+ \begin{minipage}[c]{.905\linewidth}\setlength{\parindent}{2em}\ignorespaces}{\end{minipage}\par\noindent\rule{\linewidth}{.42bp}\par}
+\newcommand\dssortchoicefour[4]{\par\nobreak\noindent\hspace*{3.6em}%
+ \makebox[.204\linewidth][l]{\dsforestchoice{#1}}\makebox[.204\linewidth][l]{\dsforestchoice{#2}}\makebox[.204\linewidth][l]{\dsforestchoice{#3}}\makebox[.204\linewidth][l]{\dsforestchoice{#4}}\par}
+\newenvironment{dssortbibliography}{%
+ \vspace*{3bp}\phantomsection\addcontentsline{toc}{chapter}{参考文献}%
+ \noindent\begin{tikzpicture}[remember picture,overlay]
+ \coordinate (refright) at (\linewidth,0);
+ \foreach \q in {5.9,1.2,-3.5,-8.2,-12.9,-17.6,-22.3,-27,-31.7,-36.4}{\draw[line width=.25bp] ([xshift=-81bp,yshift=\q bp]refright) -- ++(-.93\paperwidth,0);}
+ \node[anchor=east,inner sep=.2bp,font=\heiti\bfseries\fontsize{18bp}{21bp}\selectfont] at ([xshift=-1bp,yshift=-4bp]refright) {参考文献};
+ \end{tikzpicture}\par\vspace*{62bp}
+ \begin{enumerate}[label={[\arabic*]},leftmargin=3em,labelsep=.5em,itemsep=0pt,topsep=0pt,parsep=0pt]\ignorespaces
+ }{\end{enumerate}}
+\definecolor{dscoverInk}{HTML}{071015}
+\definecolor{dscoverBlue}{HTML}{397AD3}
+\definecolor{dscoverOrange}{HTML}{DA852A}
+\definecolor{dscoverMuted}{HTML}{ADB7BD}
+\definecolor{dscoverPurple}{HTML}{2D2347}
+\endinput

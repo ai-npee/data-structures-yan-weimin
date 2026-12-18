@@ -1,0 +1,7 @@
+\begin{dsgridtable}{C|C|C}
+\raisebox{-.5\baselineskip}{处理冲突的方法}&\multicolumn{2}{c}{平均查找长度}\\\cline{2-3}
+&查找成功&查找失败\\\hline
+线性探测法&$\displaystyle\frac{1}{2}\left(1+\frac{1}{1-\alpha}\right)$&$\displaystyle\frac{1}{2}\left(1+\frac{1}{(1-\alpha)^2}\right)$\\\hline
+\shortstack{二次探测法\\伪随机探测法}&$\displaystyle-\frac1\alpha\ln(1-\alpha)$&$\displaystyle\frac1{1-\alpha}$\\\hline
+链地址法&$\displaystyle1+\frac{\alpha}{2}$&$\alpha+e^{-\alpha}$\\
+\end{dsgridtable}

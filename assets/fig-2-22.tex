@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1.12bp,y=-1.12bp,font=\fontsize{7.8bp}{8bp}\selectfont]
+\dspolyhead{0}\dspolyhead{21}
+\draw[dsop arrow] (-12,0) node[left]{A}..controls (-4,0) and (-9,6.5)..(0,6.5);
+\draw[dsop arrow] (-12,21) node[left]{B}..controls (-4,21) and (-9,27.5)..(0,27.5);
+\dspolynode{42}{0}{7}{0}{0}\dspolynode{84}{0}{3}{1}{0}
+\dspolynode{126}{0}{9}{8}{0}\dspolynode{168}{0}{5}{17}{1}
+\dspolynode{42}{21}{8}{1}{0}\dspolynode{84}{21}{22}{7}{0}\dspolynode{126}{21}{$-9$}{8}{1}
+\foreach \x in {0,42,84,126}{\draw[dsop arrow] (\x+25,6.5)--(\x+42,6.5);}
+\foreach \x in {0,42,84}{\draw[dsop arrow] (\x+25,27.5)--(\x+42,27.5);}
+\end{tikzpicture}

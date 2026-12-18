@@ -1,0 +1,31 @@
+\begin{dssortpicture}[x=15.8bp,y=19.5bp,font=\fontsize{7.4bp}{9bp}\selectfont]{最低位优先的扑克牌排序。先按面值分堆并由小到大收集，再按花色分四堆，由梅花、方块、红桃、黑桃依次收集。}
+\tikzset{cfront/.style={minimum width=18bp,minimum height=27bp,draw,fill=white,inner sep=1bp,align=center}}
+\def\cardstack#1#2#3#4{\node[cfront] (#1) at (#2,#3) {#4};\draw (#1.north west) -- ++(.52,.16) -| ($ (#1.north east)+(.52,.16) $) -- (#1.north east);\draw (#1.north east) -- ++(.52,.16) -- ++(0,-1.39) -- (#1.south east);}
+\cardstack{start}{.9}{0}{}
+\node[cfront,label={[below]A}] (pileA) at (-.2,-2.5) {};
+\node[cfront,label={[below]K}] (pileK) at (2.2,-2.5) {};
+\node[cfront,label={[below]2}] (pile2) at (7.5,-2.8) {};
+\node at (3.2,-1.45) {$\cdots$};
+\node at (5.0,-2.7) {$\cdots$};
+\draw[ds/link] (start.south west) -- (pileA.north);
+\draw[ds/link] (start.south east) -- (pileK.north);
+\draw[ds/link] ($(start.south east)+(.52,.15)$) -- (pile2.north);
+\cardstack{card2}{5.5}{-4.45}{2\vphantom{g}}
+\cardstack{cardQ}{4.05}{-4.94}{Q\vphantom{g}}
+\cardstack{cardK}{3.37}{-5.22}{K\vphantom{g}}
+\cardstack{cardA}{2.70}{-5.54}{A\vphantom{g}}
+\node at (4.25,-3.65) {$\cdots$};
+\draw[ds/link] (pileA.south east) -- (cardA.north west);
+\draw[ds/link] (pileK.south east) -- (cardK.north west);
+\draw[ds/link] (pile2.south west) -- ($(card2.south east)+(.52,.52)$);
+\foreach \i/\x/\symbol in {0/-.2/{\clubsuit},1/1.65/{\diamondsuit},2/3.53/{\heartsuit},3/5.40/{\spadesuit}}{
+ \node[cfront] (group\i) at (\x,-8.05) {};
+ \node (symbol\i) at (\x,-9.25) {$\symbol$};
+ \draw[ds/link] (cardA.south) -- (group\i.north);
+}
+\cardstack{s3}{4.48}{-10.82}{$\spadesuit$\\2}
+\cardstack{s2}{3.73}{-11.10}{$\heartsuit$\\2}
+\cardstack{s1}{2.98}{-11.38}{$\diamondsuit$\\2}
+\cardstack{s0}{2.23}{-11.66}{$\clubsuit$\\2}
+\foreach \i in {0,1,2,3}{\draw[ds/link] (symbol\i.south) -- (s\i.north west);}
+\end{dssortpicture}

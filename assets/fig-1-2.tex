@@ -1,0 +1,16 @@
+\begin{dsdiagram}[x=.323bp,y=-.323bp,
+  vtx/.style={circle,draw,fill=white,minimum size=13bp,inner sep=0pt,font=\fontsize{8bp}{8bp}\selectfont},
+  weight/.style={inner sep=1.5bp,font=\fontsize{8bp}{9bp}\selectfont}]{A 至 B 为100、A 至 D 为30、A 至 E 为10、D 至 B 为60、D 至 C 为20、E 至 C 为50、C 至 B 为10。}
+\node[vtx](A) at (0,124){A};
+\node[vtx](B) at (144,13){B};
+\node[vtx](C) at (252,202){C};
+\node[vtx](D) at (348,125){D};
+\node[vtx](E) at (161,283){E};
+\draw[ds/link] (A)--node[weight,above left]{100}(B);
+\draw[ds/link] (A)--node[weight,pos=.30,above]{30}(D);
+\draw[ds/link] (A)--node[weight,below left]{10}(E);
+\draw[ds/link] (D)--node[weight,above right]{60}(B);
+\draw[ds/link] (D)--node[weight,below right]{20}(C);
+\draw[ds/link] (E)--node[weight,below right]{50}(C);
+\draw[ds/link] (C)--node[weight,pos=.12,left]{10}(B);
+\end{dsdiagram}

@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.52bp,>=latex,font=\fontsize{7.85bp}{9bp}\selectfont]
+\dsRecursionFrame{0}{0}{0!=1}{1}
+\dsRecursionFrame{34}{1}{1*fact (0)}{1}
+\dsRecursionFrame{68}{2}{2*fact (1)}{2}
+\dsRecursionFrame{102}{3}{3*fact (2)}{6}
+\dsRecursionFrame{136}{4}{4*fact (3)}{24}
+\draw (0,170) rectangle (158,197);
+\node at (88,183){主程序 main 调用 fact (4)};
+\foreach \y/\a/\b in {0/0/1,34/1/1,68/2/2,102/3/6,136/4/24}{
+ \draw[->] (0,\y+47)--(-24,\y+47)--(-24,\y+21)--(-10,\y+21);
+ \node[anchor=east] at (-29,\y+34){\a};
+ \draw[->] (158,\y+22)--(182,\y+22)--(182,\y+47)--(168,\y+47);
+ \node[anchor=west] at (188,\y+34){\b};
+}
+\node[align=center] at (-63,95){参\\[4bp] 数\\[4bp] 传\\[4bp] 递};
+\node[align=center] at (216,95){返\\[7bp] 回\\[7bp] 值};
+\end{tikzpicture}

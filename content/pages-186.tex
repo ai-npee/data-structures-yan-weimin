@@ -1,0 +1,51 @@
+% Physical page 186; printed page 178.
+\dsforestturn{178}{0}
+\begin{dsalgorithm}{拓扑排序}{alg:ds-graph-toposort}
+\begin{dsalgdetail}{算法步骤}
+\begin{dsforestcirc}
+\item 求出各顶点的入度存入数组 indegree[i]中，并将入度为 0 的顶点入栈。
+\item 只要栈不空，则重复以下操作：
+\begin{dsforestbullet}
+\item 将栈顶顶点 $v_i$ 出栈并保存在拓扑序列数组 topo 中；
+\item 对顶点 $v_i$ 的每个邻接点 $v_k$ 的入度减 1，如果 $v_k$ 的入度变为 0，则将 $v_k$ 入栈。
+\end{dsforestbullet}
+\item 如果输出顶点个数少于 AOV-网的顶点个数，则网中存在有向环，无法进行拓扑排序，否则拓扑排序成功。
+\end{dsforestcirc}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+    Status TopologicalSort(ALGraph G,int topo[])
+    {//有向图 G 采用邻接表存储结构
+     //若 G 无回路，则生成 G 的一个拓扑序列 topo[]并返回 OK，否则 ERROR
+       FindInDegree(G,indegree);             //求出各顶点的入度存入数组 indegree 中
+       InitStack(S);                         //栈 S 初始化为空
+       for(i=0;i<G.vexnum;++i)
+          if(!indegree[i]) Push(S,i);        //入度为 0 者进栈
+       m=0;                                 //对输出顶点计数，初始为 0
+       while(!StackEmpty(S))                 //栈 S 非空
+       {
+          Pop(S,i);                          //将栈顶顶点 vi 出栈
+          topo[m]=i;                         //将 vi 保存在拓扑序列数组 topo 中
+          ++m;                               //对输出顶点计数
+          p=G.vertices[i].firstarc;          //p 指向 vi 的第一个邻接点
+          while(p!=NULL)
+          {
+             k=p->adjvex;                    //vk 为 vi 的邻接点
+             --indegree[k];                  //vi 的每个邻接点的入度减 1
+             if(indegree[k]==0) Push(S,k);   //若入度减为 0，则入栈
+             p=p->nextarc;                   //p 指向顶点 vi 下一个邻接结点
+          }                                  //while
+       }                                     //while
+       if(m<G.vexnum) return ERROR;          //该有向图有回路
+       else return OK;
+    }
+\end{dsforestcode}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法分析}
+分析算法\,\ref{alg:ds-graph-toposort}，对有 $n$ 个顶点和 $e$ 条边的有向图而言，建立求各顶点入度的时间复杂度为 $O(e)$；建立零入度顶点栈的时间复杂度为 $O(n)$；在拓扑排序过程中，若有向图无环，则每个顶点进一次栈，出一次栈，入度减 1 的操作在循环中总共执行 $e$ 次，所以，总的时间复杂度为 $O(n+e)$。
+\end{dsalgdetail}
+\end{dsalgorithm}
+上述拓扑排序的算法亦是下面讨论的求关键路径算法的基础。
+\subsection{关键路径}\label{sec:ds-graph-criticalpath}
+\begin{dsminorhead}{AOE-网}\end{dsminorhead}
+与 AOV-网相对应的是 \textbf{AOE-网}（Activity On Edge），即以边表示活动的网。AOE-网是一个带权的有向无环图，其中，顶点表示事件，弧表示活动，权表示活动持续的时间。通常，AOE-%

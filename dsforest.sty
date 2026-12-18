@@ -1,0 +1,51 @@
+% Reusable helpers for tree/forest pages. Editorial page breaks can be disabled for reflow.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dsforest}[2026/12/18 forest-section structure]
+\RequirePackage{enumitem,fancyhdr,refcount}
+\newif\ifdsforestproofpages\dsforestproofpagestrue
+\newcommand\dsforesttitle{第~\thechapter~章\quad 树和二叉树}
+\fancypagestyle{dsforestodd}{\fancyhf{}\renewcommand\headrulewidth{0pt}\renewcommand\footrulewidth{0pt}
+ \fancyhead[C]{\begin{tikzpicture}[remember picture,overlay]
+  \foreach \dy in {27.2,31.95,36.7,41.45}{\draw[line width=.23bp] ([xshift=35bp,yshift=-\dy bp]current page.north west) -- ([yshift=-\dy bp]current page.north east);}
+  \node[anchor=east,draw,fill=white,inner xsep=4bp,inner ysep=.7bp,line width=.3bp,font=\heiti\bfseries\fontsize{8.7bp}{10bp}\selectfont] at ([xshift=-46bp,yshift=-34.4bp]current page.north east) {\dsforesttitle};
+ \end{tikzpicture}}
+ \fancyfoot[C]{\begin{tikzpicture}[remember picture,overlay]
+  \foreach \dy in {25,29.7,34.4}{\draw[line width=.25bp] ([xshift=35bp,yshift=\dy bp]current page.south west) -- ([xshift=-44bp,yshift=\dy bp]current page.south east);}
+  \node[anchor=west,inner sep=0pt,font=\fontsize{10.8bp}{11bp}\selectfont] at ([xshift=-39bp,yshift=29.7bp]current page.south east) {\thepage};
+ \end{tikzpicture}}}
+\newcommand\dsforestturn[2]{\ifdsforestproofpages\par\clearpage\setcounter{page}{#1}\ifnum#2=1\thispagestyle{dsforestodd}\else\thispagestyle{dsfolio}\fi\fi}
+\newenvironment{dsforestproofstyle}{\fontsize{9.9bp}{14.2bp}\selectfont\ctexset{section={format=\centering\heiti\bfseries\fontsize{18bp}{23bp}\selectfont,beforeskip=10bp,afterskip=10bp}}\ignorespaces}{\par}
+\newcounter{dsforeststep}
+\newenvironment{dsforeststeps}{\par\setcounter{dsforeststep}{0}\ignorespaces}{\par}
+\newcommand\dsforeststep{\par\refstepcounter{dsforeststep}\indent（\arabic{dsforeststep}）\ignorespaces}
+\newcommand\dscheckedref[2]{\IfRefUndefinedExpandable{#1}{#2}{\ref{#1}}}
+\newfontfamily\dsCircledFont[Path=fonts/]{DejaVuSans.ttf}
+\newcommand\dsforestcircle[1]{\expandafter\dsforestcircleof\csname c@#1\endcsname}
+\newcommand\dsforestcircleof[1]{{\dsCircledFont\ifcase#1\or①\or②\or③\or④\or⑤\or⑥\or⑦\or⑧\fi}}
+\AddEnumerateCounter{\dsforestcircle}{\dsforestcircleof}{{\dsCircledFont③}}
+\newlist{dsforestcirc}{enumerate}{1}
+\setlist[dsforestcirc]{label=\dsforestcircle*,leftmargin=3.2em,labelsep=.4em,itemsep=0pt,topsep=0pt,parsep=0pt}
+\newcommand\dssequence[1]{\par\nobreak\smallskip\noindent\makebox[\linewidth]{\bfseries #1}\par\smallskip}
+\newcommand\dsforestsourcecodehead[1]{\par\nobreak\noindent\hspace*{2em}{\ttfamily //------#1------}\par\nobreak}
+\newenvironment{dsforestside}{\par\noindent\begin{minipage}[t]{.60\linewidth}\vspace{0pt}\setlength\parindent{2em}}{\end{minipage}\par}
+\newcommand\dsforestaside[1]{\end{minipage}\hfill\begin{minipage}[t]{.375\linewidth}\vspace{0pt}#1}
+\newcommand\dsforestfield[4]{\draw[#1] ({#2-.52},{#3-.42}) rectangle ++(1.04,.84);\node[inner sep=0pt] at (#2,#3) {#4};}
+\newcommand\dsforestarrayfield[3]{\draw ({#1-.52},{#2-.5}) rectangle ++(1.04,1);\node[inner sep=0pt] at (#1,#2) {#3};}
+\newenvironment{dsalgdetail}[1]{\par\noindent\hspace*{2em}\textbf{【#1】}\par\nobreak\ignorespaces}{\par}
+\newfontfamily\dsForestMono[Path=fonts/]{DejaVuSansMono.ttf}
+\DefineVerbatimEnvironment{dsforestcode}{Verbatim}{fontsize=\fontsize{7.6bp}{10.85bp}\selectfont,formatcom=\dsForestMono,tabsize=4}
+\newenvironment{dsforeststatetable}{\par\noindent\fontsize{8.1bp}{10.2bp}\selectfont\renewcommand\arraystretch{.90}\setlength\tabcolsep{3.7bp}}{\par}
+\newenvironment{dsforesttablepanel}[1]{\begin{minipage}[t]{.475\linewidth}\centering #1\par\smallskip\begin{tabular}{c|c|c|c|c}\hline 结点 $i$&weight&parent&lchild&rchild\\\hline}{\end{tabular}\end{minipage}}
+\newenvironment{dsforestbullet}{\begin{itemize}[label=$\bullet$,leftmargin=1.6em,labelsep=.5em,itemsep=0pt,topsep=0pt,parsep=0pt]}{\end{itemize}}
+\newenvironment{dsforestarrowlist}{\begin{itemize}[label=$\triangleright$,leftmargin=1.1em,labelsep=.5em,itemsep=0pt,topsep=0pt,parsep=0pt]}{\end{itemize}}
+\newcounter{dsforestexercise}[chapter]
+\newcounter{dsforestquestion}[dsforestexercise]
+\newcounter{dsforestchoice}[dsforestquestion]
+\newcommand\dsforestexercisetitle{\par\bigskip\noindent\makebox[\linewidth]{\rule[.5ex]{.35\linewidth}{.55pt}\quad{\heiti\bfseries\Large 习\quad 题}\quad\rule[.5ex]{.35\linewidth}{.55pt}}\par\bigskip}
+\newcommand\dsforestcategory[1]{\par\refstepcounter{dsforestexercise}\indent\textbf{\arabic{dsforestexercise}.\quad#1}\par\nobreak}
+\newcommand\dsforestquestion{\par\refstepcounter{dsforestquestion}\indent（\arabic{dsforestquestion}）\ignorespaces}
+\newcommand\dsforestchoice[1]{\stepcounter{dsforestchoice}\textbf{\Alph{dsforestchoice}.}\enspace #1}
+\newcommand\dsforestchoicepair[2]{\par\nobreak\noindent\hspace*{3.7em}\makebox[.41\linewidth][l]{\dsforestchoice{#1}}\makebox[.45\linewidth][l]{\dsforestchoice{#2}}\par}
+\newcommand\dsforestchoiceline[1]{\par\nobreak\noindent\hspace*{3.7em}\dsforestchoice{#1}\par}
+\newcommand\dsforestblank{（\hspace{1.9em}）}
+\endinput

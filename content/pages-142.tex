@@ -1,0 +1,31 @@
+% Physical page 142; printed page 134. Continuation of 5.6.1.
+\dsforestturn{134}{0}
+\begin{dsfigure}{图\,\dscheckedref{fig:ds-tree-parent-example}{5.19} 的树的另外两种表示法}{fig:ds-tree-child-list}
+\input{assets/forest/fig-5-21}
+\end{dsfigure}
+
+\begin{dsminorhead}{孩子兄弟法}\end{dsminorhead}
+又称\textbf{二叉树表示法}，或\textbf{二叉链表表示法}，即以二叉链表做树的存储结构。链表中结点的两个链域分别指向该结点的第一个孩子结点和下一个兄弟结点，分别命名为 firstchild 域和 nextsibling 域，其结点形式如图\,\ref{fig:ds-tree-child-sibling-record} 所示。
+\begin{dsfigure}{孩子兄弟表示法的结点}{fig:ds-tree-child-sibling-record}
+\input{assets/forest/fig-5-22}
+\end{dsfigure}
+
+\dsforestsourcecodehead{树的二叉链表（孩子－兄弟）存储表示}
+\begin{dscode}
+    typedef struct CSNode{
+       ElemType data;
+       struct CSNode *firstchild,*nextsibling;
+    }CSNode,*CSTree;
+\end{dscode}
+\begin{dsforestside}
+图\,\ref{fig:ds-tree-child-sibling} 所示为图\,\dscheckedref{fig:ds-tree-parent-example}{5.19} 中的树的孩子兄弟链表。利用这种存储结构便于实现各种树的操作。首先易于实现找结点孩子等的操作。例如，若要访问结点 $x$ 的第 $i$ 个孩子，则只要先从 firstchild 域找到第 1 个孩子结点，然后沿着孩子结点的 nextsibling 域连续走 $i-1$ 步，便可找到 $x$ 的第 $i$ 个孩子。当然，如果为每个结点增设一个 parent 域，则同样能方便地实现查找双亲的操作。
+
+这种存储结构的优点是它和二叉树的二叉链表表示完全一样，便于将一般的树结构转换为二叉树进行处理，利用二叉树的算法来实现对树的操作。因此孩子兄弟表示法是应用较为普遍的一种树的存储表示方法。
+\dsforestaside{\begin{dsfigure}{图\,\dscheckedref{fig:ds-tree-parent-example}{5.19} 中树的二叉链表表示法}{fig:ds-tree-child-sibling}
+\input{assets/forest/fig-5-23}
+\end{dsfigure}}
+\end{dsforestside}
+\subsection{森林与二叉树的转换}\label{sec:ds-transform-forest-binary}
+从树的二叉链表表示的定义可知，任何一棵和树对应的二叉树，其根结点的右子树必空。若把森林中第二棵树的根结点看成是第一棵树的根结点的兄弟，则同样可导出森林和二叉树的对应关系。
+
+例如，图\,\ref{fig:ds-forest-binary} 所示为森林与二叉树之间的对应关系。

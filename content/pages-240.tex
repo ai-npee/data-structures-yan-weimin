@@ -1,0 +1,47 @@
+% Physical page 240; printed page 232.
+\dsforestturn{232}{0}
+\dsforestcategory{应用题}
+\dsforestquestion 假定对有序表：（3，4，5，7，24，30，42，54，63，72，87，95）进行折半查找，试回答下列问题。
+\begin{dsforestcirc}
+\item 画出描述折半查找过程的判定树。
+\item 若查找元素 54，需依次与哪些元素比较？
+\item 若查找元素 90，需依次与哪些元素比较？
+\item 假定每个元素的查找概率相等，求查找成功时的平均查找长度。
+\end{dsforestcirc}
+\dsforestquestion 在一棵空的二叉排序树中依次插入关键字序列为 12，7，17，11，16，2，13，9，21，4，请画出所得到的二叉排序树。
+\dsforestquestion 已知如下所示长度为 12 的表：（Jan, Feb, Mar, Apr, May, June, July, Aug, Sep, Oct, Nov, Dec）。
+\begin{dsforestcirc}
+\item 试按表中元素的顺序依次插入一棵初始为空的二叉排序树，画出插入完成之后的二叉排序树，并求其在等概率的情况下查找成功的平均查找长度。
+\item 若对表中元素先进行排序构成有序表，求在等概率的情况下对此有序表进行折半查找时查找成功的平均查找长度。
+\item 按表中元素顺序构造一棵平衡二叉排序树，并求其在等概率的情况下查找成功的平均查找长度。
+\end{dsforestcirc}
+\dsforestquestion 对图\,\ref{fig:ds-search-exercise-btree} 所示的 3 阶 B-树，依次执行下列操作，画出各步操作的结果。
+\begin{dsfigurepair}
+\begin{dsforestcirc}
+\item 插入 90
+\item 插入 25
+\item 插入 45
+\item 删除 60
+\end{dsforestcirc}
+\nextdsfigure
+\begin{dsfigure}{3 阶 B-树}{fig:ds-search-exercise-btree}
+\input{assets/hash/fig-7-31}
+\end{dsfigure}
+\end{dsfigurepair}
+\dsforestquestion 设散列表的地址范围为 $0\sim17$，散列函数为：$H(\mathrm{key})=\mathrm{key}\%16$。用线性探测法处理冲突，输入关键字序列：（10，24，32，17，31，30，46，47，40，63，49），构造散列表，试回答下列问题：
+\begin{dsforestcirc}
+\item 画出散列表的示意图。
+\item 若查找关键字 63，需要依次与哪些关键字进行比较？
+\item 若查找关键字 60，需要依次与哪些关键字进行比较？
+\item 假定每个关键字的查找概率相等，求查找成功时的平均查找长度。
+\end{dsforestcirc}
+\dsforestquestion 设有一组关键字（9，1，23，14，55，20，84，27），采用散列函数：$H(\mathrm{key})=\mathrm{key}\%7$，表长为 10，用开放地址法的二次探测法处理冲突。要求：对该关键字序列构造散列表，并计算查找成功的平均查找长度。
+\dsforestquestion 设散列函数 $H(K)=3K\%11$，散列地址空间为 $0\sim10$，对关键字序列（32，13，49，24，38，21，4，12），按下述两种解决冲突的方法构造散列表，并分别求出等概率下查找成功时和查找失败时的平均查找长度 $\mathrm{ASL}_{\mathrm{succ}}$ 和 $\mathrm{ASL}_{\mathrm{unsucc}}$。
+\begin{dsforestcirc}
+\item 线性探测法。
+\item 链地址法。
+\end{dsforestcirc}
+\dsforestcategory{算法设计题}
+\dsforestquestion 试写出折半查找的递归算法。
+\dsforestquestion 试写一个判别给定二叉树是否为二叉排序树的算法。
+\dsforestquestion 已知二叉排序树采用二叉链表存储结构，根结点的指针为 T，链结点的结构为（lchild，

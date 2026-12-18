@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,>=latex,line width=.5bp,font=\fontsize{7.7bp}{9.2bp}\selectfont]
+\begin{scope}[shift={(0,0)}]
+\dsQueueArray{22}{4/J5,5/J6}
+\dsQueuePointer{22}{Q.front} \dsQueuePointer{82}{Q.rear}
+\node at (0,110){（a）一般情况};
+\end{scope}
+\begin{scope}[shift={(70,0)}]
+\dsQueueArray{22}{0/J7,1/J8,2/J9,3/J10,4/J5,5/J6}
+\dsQueuePointer{22}{Q.front} \dsQueuePointer[below]{26}{Q.rear}
+\node at (4,110){（b）队列空间被占满};
+\end{scope}
+\begin{scope}[shift={(140,0)}]
+\dsQueueArray{22}{}
+\dsQueuePointer{82}{Q.front} \dsQueuePointer[below]{87}{Q.rear}
+\node at (13,110){（c）空队};
+\end{scope}
+\begin{scope}[shift={(210,0)}]
+\dsQueueArray{22}{0/J7,1/J8,2/J9,4/J5,5/J6}
+\dsQueuePointer{22}{Q.front} \dsQueuePointer[below]{37}{Q.rear}
+\node at (24,110){（d）呈“满”状态的循环队列};
+\end{scope}
+\end{tikzpicture}

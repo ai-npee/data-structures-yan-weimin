@@ -1,0 +1,29 @@
+% Physical 054; printed 46.
+\begin{dssourcepage}{46}{even}
+\noindent 数组来表示一元多项式的线性表。
+
+利用数组 $p$ 表示：数组中每个分量 $p[i]$ 表示多项式每项的系数 $p_i$，数组分量的下标 $i$ 即对应每项的指数。数组中非零的分量个数即为多项式的项数。
+
+例如，多项式 $P(x)=10+5x-4x^2+3x^3+2x^4$ 可以用表\,\ref{tab:ds-polynomial-array} 所示的数组表示。
+\begin{dstable}{多项式的数组表示}{tab:ds-polynomial-array}
+\begin{dsgridtable}{C|C|C|C|C|C}
+指数（下标 $i$）& 0 & 1 & 2 & 3 & 4 \\ \hline
+系数 $p[i]$ & 10 & 5 & $-4$ & 3 & 2 \\
+\end{dsgridtable}
+\end{dstable}
+显然，利用上述方法表示一元多项式，多项式相加的算法很容易实现，只要把两个数组对应的分量项相加就可以了。
+\begin{dscaserevisit}{case:linear-sparse-polynomial}{2.2}{稀疏多项式的运算}
+\begin{dsalgorithmphase}{案例分析}
+由\,\ref{sec:linear-list-cases} 节的讨论我们已知，稀疏多项式也可以抽象成一个线性表。结合\,\ref{sec:ds-linear-applications} 节介绍的两个有序表的归并方法，可以看出，稀疏多项式的相加过程和归并两个有序表的过程极其类似，不同之处仅在于，后者在比较数据元素时只出现两种情况（小于等于、大于），而多项式的相加过程在比较两个多项式指数时要考虑三种情况（等于、小于、大于）。因此，多项式相加的过程可以根据算法\,\ref{alg:ds-linear-merge-sequential} 和算法\,\ref{alg:ds-linear-merge-linked} 改进而成。
+
+和顺序存储结构相比，利用链式存储结构更加灵活，更适合表示一般的多项式，合并过程的空间复杂度为 $O(1)$，所以较为常用。本节将给出如何利用单链表的基本操作来实现多项式的相加运算。
+
+例如，图\,\ref{fig:ds-polynomial-linked-input} 所示两个链表分别表示多项式 $A(x)=7+3x+9x^8+5x^{17}$ 和多项式 $B(x)=8x+22x^7-9x^8$。从图中可见，每个结点表示多项式中的一项。
+\begin{dsfigure}{多项式的单链表存储结构}{fig:ds-polynomial-linked-input}\input{assets/fig-2-22}\end{dsfigure}
+如何实现用这种单链表表示的多项式的加法运算呢？
+
+根据多项式相加的运算规则：对于两个多项式中所有指数相同的项，对应系数相加，若其和不为零，则作为“和多项式”中的一项插入到“和多项式”链表中去；对于两个多项式中指数不相同的项，则将指数值较小的项插入到“和多项式”链表中去。“和多项式”链表中的结点无需生成，而应该从两个多项式的链表中摘取。图\,\ref{fig:ds-polynomial-linked-input} 所示的两个多项式相加的结果如图\,\ref{fig:ds-polynomial-linked-output} 所示，图中的长方框表示已被释放的结点。
+\begin{dsfigure}{相加得到的和多项式}{fig:ds-polynomial-linked-output}\input{assets/fig-2-23}\end{dsfigure}
+\end{dsalgorithmphase}
+\end{dscaserevisit}
+\end{dssourcepage}

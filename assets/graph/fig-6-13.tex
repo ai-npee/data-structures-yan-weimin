@@ -1,0 +1,12 @@
+\begin{dsgraphpic}{弧结点的五个字段为 tailvex、headvex、hlink、tlink、info。顶点结点的三个字段为 data、firstin、firstout。}
+\node[ds/cell,text width=2.9em,align=center] (a) at (0,0) {tailvex};
+\node[ds/cell,text width=3.3em,align=center,anchor=west] (b) at (a.east) {headvex};
+\node[ds/cell,text width=3.1em,align=center,anchor=west] (c) at (b.east) {hlink};
+\node[ds/cell,text width=3.1em,align=center,anchor=west] (d) at (c.east) {tlink};
+\node[ds/cell,text width=2.9em,align=center,anchor=west] at (d.east) {info};
+\node[ds/cell,text width=3.3em,align=center] (f) at (21.1,0) {data};
+\node[ds/cell,text width=3.5em,align=center,anchor=west] (g) at (f.east) {firstin};
+\node[ds/cell,text width=4em,align=center,anchor=west] at (g.east) {firstout};
+\node at (5.6,-1.72) {（a）弧结点};
+\node at (24.1,-1.72) {（b）顶点结点};
+\end{dsgraphpic}

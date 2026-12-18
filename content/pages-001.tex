@@ -1,0 +1,47 @@
+% Physical page 001. Source color cover; no printed folio.
+\par\clearpage\thispagestyle{empty}
+\noindent\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp]
+\begin{scope}[shift={(current page.north west)}]
+\fill[dscoverInk] (0,0) rectangle (502.87,722.40);
+\fill[dsfrontViolet] (12.1,10.4) rectangle (493.7,95.4);
+\fill[dsfrontViolet] (13.5,251.5) rectangle (493.7,257.35);
+\fill[dscoverBlue] (13.3,644.7) rectangle (493.7,702.0);
+\draw[dscoverMuted,line width=.55bp] (12.2,10.4) rectangle (493.7,702.0);
+\dsfrontEmblem{58,58}{dsfrontViolet}{white}
+\node[anchor=north west,text=white,inner sep=0pt,align=left,font=\bfseries\fontsize{13.1bp}{16bp}\selectfont] at (96,37) {“十二五”普通高等教育本科国家级规划教材};
+\node[anchor=north west,text=white,inner sep=0pt,align=left,font=\bfseries\fontsize{10.8bp}{12bp}\selectfont] at (96,58) {21 世纪高等学校计算机规划教材};
+\node[anchor=north west,text=dscoverMuted,inner sep=0pt,font=\fontsize{6.85bp}{8.1bp}\selectfont] at (96,73) {21st Century University Planned Textbooks of Computer Science};
+\node[anchor=north west,text=white,inner sep=0pt,font=\bfseries\fontsize{61bp}{67bp}\selectfont] at (24,123) {数据结构};
+\node[anchor=north west,text=white,inner sep=0pt,font=\bfseries\fontsize{25.3bp}{29.5bp}\selectfont] at (23.5,194) {（C 语言版）（第2版）};
+\begin{scope}[shift={(403,173)}]
+\fill[dscoverOrange] (90:54bp) \foreach \i in {1,...,39}{-- ({90+\i*9}:{50+4*mod(\i+1,2)})} -- cycle;
+\fill[dsfrontRed] (0,0) circle[radius=44bp];
+\draw[white,line width=1.05bp] (0,0) circle[radius=43bp];
+\node[text=white,font=\heiti\bfseries\fontsize{17.0bp}{17.3bp}\selectfont,align=center] at (0,0) {名师\\严蔚敏\\最新力作};
+\end{scope}
+\node[anchor=north west,inner sep=0pt,text=dscoverOrange,font=\fontsize{22.0bp}{26bp}\selectfont] at (28,266) {Data Structure {\fontsize{12.3bp}{15bp}\selectfont(2nd Edition)}};
+\node[anchor=north west,inner sep=0pt,text=dscoverMuted,font=\bfseries\fontsize{12bp}{14bp}\selectfont] at (28,310) {严蔚敏\quad 李冬梅\quad 吴伟民\quad 编著};
+\node[anchor=north east,inner sep=0pt,text=dsfrontRed,font=\heiti\bfseries\fontsize{17bp}{20bp}\selectfont] at (484,269) {符合新考研大纲要求};
+\node[anchor=north,inner sep=0pt,text=dscoverOrange,font=\heiti\bfseries\fontsize{14bp}{16.5bp}\selectfont,align=center] at (402,294) {PPT电子教案\\{\color{dscoverMuted}获高校电子课件评比}\\一等奖};
+\node[anchor=north west,inner sep=0pt,text=dscoverMuted,font=\fontsize{10.0bp}{14.0bp}\selectfont,text width=308bp] at (28,347) {
+\begin{itemize}[leftmargin=1.25em,topsep=0pt,parsep=0pt,itemsep=3.0bp,label={\color{dscoverOrange}\(\blacksquare\)}]
+\item \textbf{\color{dscoverOrange}32、48、64}学时参考教学大纲
+\item 书中超过\textbf{\color{dscoverOrange}200道}课后习题，另附赠电子版习题库
+\item 电子版实验指导书，\textbf{\color{dscoverOrange}满足平时实验和小学期}使用要求
+\item 全书课后\textbf{\color{dscoverOrange}习题答案和C语言案例代码}
+\item 书中算法的\textbf{\color{dscoverOrange}Flash动态演示}
+\end{itemize}
+};
+\begin{scope}
+\clip[rounded corners=8.4bp] (184.5,439) rectangle (325,622.4);
+\ifdsfrontcoverart\node[anchor=north west,inner sep=0pt] at (184.5,439) {\includegraphics[width=140.5bp,height=183.4bp]{assets/front/cover-illustration.png}};\fi
+\end{scope}
+\ifdsfrontcoverart\draw[dscoverMuted,rounded corners=8.4bp,line width=.45bp] (184.5,439) rectangle (325,622.4);\fi
+\dsfrontSeries{454,595.2}{dsfrontRed}{dscoverMuted}
+\begin{scope}[shift={(190,680.2)}]
+\dsfrontPublisherLogo{0,0}{dscoverInk}
+\node[anchor=west,inner sep=0pt,font=\bfseries\fontsize{13.8bp}{15bp}\selectfont,text=dscoverInk] at (22,-4.5) {人民邮电出版社};
+\node[anchor=west,inner sep=0pt,font=\bfseries\fontsize{7.7bp}{9bp}\selectfont,text=dscoverInk] at (22,7.9) {POSTS \& TELECOM PRESS};
+\end{scope}
+\end{scope}
+\end{tikzpicture}\null\clearpage

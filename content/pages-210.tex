@@ -1,0 +1,37 @@
+% Physical page 210; printed page 202.
+\dsforestturn{202}{0}
+\item 读入一个关键字为 key 的结点。
+\end{dsforestbullet}
+\end{dsforestcirc}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+void CreatBST(BSTree &T)
+{//依次读入一个关键字为 key 的结点，将此结点插入二叉排序树 T 中
+   T=NULL;                            //将二叉排序树 T 初始化为空树
+   cin>>e;
+   while(e.key!=ENDFLAG)               //ENDFLAG 为自定义常量，作为输入结束标志
+   {
+      InsertBST(T,e);                 //将此结点插入二叉排序树 T 中
+      cin>>e;
+   }
+}
+\end{dsforestcode}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法分析}
+假设有 $n$ 个结点，则需要 $n$ 次插入操作，而插入一个结点的算法时间复杂度为 $O(\log_2 n)$，所以创建二叉排序树算法的时间复杂度为 $O(n\log_2 n)$。
+
+例如，设关键字的输入次序为：45，24，53，45，12，24，90，按上述算法生成的二叉排序树的过程如图\,\ref{fig:ds-search-bst-create} 所示。
+\begin{dsfigure}{二叉排序树的创建过程}{fig:ds-search-bst-create}
+\input{assets/search/fig-7-08}
+\end{dsfigure}
+容易看出，一个无序序列可以通过构造一棵二叉排序树而变成一个有序序列，构造树的过程即为对无序序列进行排序的过程。不仅如此，从上面的插入过程还可以看到，每次插入的新结点都是二叉排序树上新的叶子结点，则在进行插入操作时，不必移动其他结点，仅需改动某个结点的指针，由空变为非空即可。这就相当于在一个有序序列上插入一个记录而不需要移动其他记录。
+\end{dsalgdetail}
+\end{dsalgorithm}
+\begin{dsminorhead}{二叉排序树的删除}\end{dsminorhead}
+被删除的结点可能是二叉排序树中的任何结点，删除结点后，要根据其位置不同修改其双亲结点及相关结点的指针，以保持二叉排序树的特性。
+\begin{dsalgorithm}{二叉排序树的删除}{alg:ds-search-bst-delete}
+\begin{dsalgdetail}{算法步骤}
+首先从二叉排序树的根结点开始查找关键字为 key 的待删结点，如果树中不存在此结点，则不做任何操作；否则，假设被删结点为 \texttt{*p}（指向结点的指针为 p），其双亲结点为 \texttt{*f}（指向结点的指针为 f），$P_L$ 和 $P_R$ 分别表示其左子树和右子树（见图\,\ref{fig:ds-search-bst-delete-schema}（a））。
+
+不失一般性，可设 \texttt{*p} 是 \texttt{*f} 的左孩子（右孩子情况类似）。下面分 3 种情况进行讨论。

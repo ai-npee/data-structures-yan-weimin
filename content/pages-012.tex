@@ -1,0 +1,32 @@
+% Source physical page 12, printed 4. First/last paragraphs continue outside this sample.
+\begin{dssourcepage}{4}{even}
+\noindent 集合，只要集合内元素的性质均相同，都可称之为一个数据对象。
+\subsection{数据结构}\label{sec:ds-definition}
+\textbf{数据结构（Data Structure）}是相互之间存在一种或多种特定关系的数据元素的集合。换句话说，数据结构是带“结构”的数据元素的集合，“结构”就是指数据元素之间存在的关系。
+
+数据结构包括逻辑结构和存储结构两个层次。
+\begin{dsminorhead}{逻辑结构}
+数据的\textbf{逻辑结构}是从逻辑关系上描述数据，它与数据的存储无关，是独立于计算机的。因此，数据的逻辑结构可以看作是从具体问题抽象出来的数学模型。
+
+数据的逻辑结构有两个要素：一是数据元素；二是关系。数据元素的含义如前所述，关系是指数据元素间的逻辑关系。根据数据元素之间关系的不同特性，通常有四类基本结构，如图\,\ref{fig:ds-four-types} 所示。它们的复杂程度依次递进。
+\begin{dsfigure}{四类基本逻辑结构关系图}{fig:ds-four-types}
+\input{assets/fig-1-3}
+\end{dsfigure}
+下面四种结构中所举的示例是以某班级学生作为数据对象（数据元素是学生的学籍档案记录），来分别考察数据元素之间的关系。
+\begin{dsnameditem}{（1）集合结构}
+数据元素之间除了“属于同一集合”的关系外，别无其他关系。例如，确定一名学生是否为班级成员，只需将班级看做一个集合结构。
+\end{dsnameditem}
+\begin{dsnameditem}{（2）线性结构}
+数据元素之间存在一对一的关系。例如，将学生信息数据按照其入学报到的时间先后顺序进行排列，将组成一个线性结构。
+\end{dsnameditem}
+\begin{dsnameditem}{（3）树结构}
+数据元素之间存在一对多的关系。例如，在班级的管理体系中，班长管理多个组长，每位组长管理多名组员，从而构成树形结构。
+\end{dsnameditem}
+\begin{dsnameditem}{（4）图结构或网状结构}
+数据元素之间存在多对多的关系。例如，多位同学之间的朋友关系，任何两位同学都可以是朋友，从而构成图状结构或网状结构。
+\end{dsnameditem}
+其中集合结构、树结构和图结构都属于非线性结构。
+
+线性结构包括线性表（典型的线性结构，如例\,\dsref{ex:ds-student-records}{1.1} 中的学生基本信息表）、栈和队列（具有特%
+\end{dsminorhead}
+\end{dssourcepage}

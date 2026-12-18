@@ -1,0 +1,10 @@
+\begin{dsdiagram}[x=11.5bp,y=10.5bp,font=\fontsize{8bp}{9.5bp}\selectfont,ds/node/.append style={minimum size=9.7bp,inner sep=0pt}]{森林与二叉树之间的对应。森林中 A 的孩子依次为 B、C、D；E 的孩子是 F；G 的孩子为 H、I，I 的孩子是 J。逐棵转换后，A 的左孩子为 B，B 的右孩子为 C，C 的右孩子为 D；E 的左孩子为 F；G 的左孩子为 H，H 的右孩子为 I，I 的左孩子为 J。再将各树根相连，A 的右孩子为 E，E 的右孩子为 G。}
+\foreach \name/\x/\y/\label in {a/1.8/0/A,b/.15/-1.8/B,c/1.8/-1.8/C,d/3.45/-1.8/D,e/5.15/0/E,f/5.15/-1.8/F,g/7.75/0/G,h/6.85/-1.8/H,i/8.65/-1.8/I,j/8.65/-3.7/J,aa/1.8/-5.2/A,bb/1/-6.85/B,cc/1.95/-8.5/C,dd/2.95/-10/D,ee/4.4/-5.2/E,ff/3.2/-6.85/F,gg/6.95/-5.3/G,hh/5.75/-6.95/H,ii/6.85/-8.6/I,jj/6.01/-10.3/J,ba/14.6/-.2/A,bc/12.2/-1.95/B,bd/13.3/-3.9/C,be/14.35/-5.6/D,bf/16.45/-2.0/E,bg/15.7/-3.9/F,bh/17.52/-3.9/G,bi/16.32/-5.6/H,bj/17.48/-7.55/I,bk/16.53/-9.2/J}{\dsnode{\name}{\x,\y}{\label}}
+\foreach \a/\b in {a/b,a/c,a/d,e/f,g/h,g/i,i/j,aa/bb,bb/cc,cc/dd,ee/ff,gg/hh,hh/ii,ii/jj,ba/bc,bc/bd,bd/be,ba/bf,bf/bg,bf/bh,bh/bi,bi/bj,bj/bk}{\dsedge{\a}{\b}}
+\node[anchor=east] at (3.9,-3.8) {树与二叉树对应};
+\node at (4.6,-3.8) {\large\rotatebox{90}{$\Leftrightarrow$}};
+\node at (11.35,.05) {森林与二叉树对应};
+\node at (10.32,-1.05) {\large$\Leftrightarrow$};
+\node at (10.45,-5.2) {\large\rotatebox{36}{$\Leftrightarrow$}};
+\node at (10.46,-6.24) {树根相连};
+\end{dsdiagram}

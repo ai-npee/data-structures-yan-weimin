@@ -1,0 +1,10 @@
+\begin{dsdiagram}[x=12bp,y=13.1bp,font=\fontsize{8.1bp}{9.3bp}\selectfont]{前缀编码表。HC 第一项是零一一零；第二项是一零；第三项是一一一零；第四项是一一一一；第五项是一一零；第六项是零零；第七项是零一一一；第八项是零一零。}
+\node at (0,.87) {HC};
+\foreach \i/\bits [count=\p from 0] in {1/{0,1,1,0},2/{1,0},3/{1,1,1,0},4/{1,1,1,1},5/{1,1,0},6/{0,0},7/{0,1,1,1},8/{0,1,0}}{
+  \draw (-.9,{-\p-.5}) rectangle (.9,{-\p+.5});
+  \node[anchor=east,inner sep=1bp] at (-1.12,-\p) {\i};
+  \draw[ds/link] (0,-\p) -- (2.06,-\p);
+  \foreach \b [count=\j] in \bits{\node[inner sep=0pt] at ({1.78+\j*.91},-\p) {\b};\xdef\dsbitend{1.78+\j*.91+.69}}
+  \draw (2.06,{-\p-.29}) rectangle ({\dsbitend},{-\p+.29});
+}
+\end{dsdiagram}

@@ -1,0 +1,6 @@
+\begin{dssortpicture}[x=16.5bp,y=16bp,font=\fontsize{7.4bp}{8bp}\selectfont]{九个归并段的三路最优归并树，二、三、六并成十一；九、十一、十二并成三十二；十七、十八、二十四并成五十九；三十、三十二、五十九并成一百二十一。}
+\tikzset{tmp/.style={draw,inner sep=.85bp,minimum width=12bp,minimum height=10.5bp,fill=white}}
+\foreach \val/\x/\y in {2/1/0,3/2/0,6/3/0,9/1/-1.2,12/3/-1.2,17/4/-1.2,18/5/-1.2,24/6/-1.2,30/0/-2.43}{\dsnode[minimum size=10bp,inner sep=.2bp,fill=white]{n\val}{\x,\y}{\val}}
+\foreach \val/\x/\y in {11/2/-1.2,32/2/-2.43,59/5/-2.43,121/2/-3.6}{\node[tmp] (n\val) at (\x,\y) {\val};}
+\foreach \n/\p in {2/11,3/11,6/11,9/32,11/32,12/32,17/59,18/59,24/59,30/121,32/121,59/121}{\draw (n\n)--(n\p);}
+\end{dssortpicture}

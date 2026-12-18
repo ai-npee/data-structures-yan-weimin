@@ -1,0 +1,46 @@
+% Physical page 264; printed page 256.
+\dsforestturn{256}{0}
+\begin{dsalgdetail}{算法分析}
+\begin{dsforeststeps}
+\dsforeststep 时间复杂度
+
+当有 $n$ 个记录时，需进行 $\lceil\log_2 n\rceil$ 趟归并排序，每一趟归并，其关键字比较次数不超过 $n$，元素移动次数都是 $n$，因此，归并排序的时间复杂度为 $O(n\log_2 n)$。
+\dsforeststep 空间复杂度
+
+用顺序表实现归并排序时，需要和待排序记录个数相等的辅助存储空间，所以空间复杂度为 $O(n)$。
+\end{dsforeststeps}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法特点}
+\begin{dsforeststeps}
+\dsforeststep 是稳定排序。
+\dsforeststep 可用于链式结构，且不需要附加存储空间，但递归实现时仍需要开辟相应的递归工作栈。
+\end{dsforeststeps}
+\end{dsalgdetail}
+\end{dsalgorithm}
+\section[基数排序]{基\quad 数\quad 排\quad 序}\label{sec:ds-sort-radix}
+前述各类排序方法都是建立在关键字比较的基础上，而分配类排序不需要比较关键字的大小，它是根据关键字中各位的值，通过对待排序记录进行若干趟“分配”与“收集”来实现排序的，是一种借助于多关键字排序的思想对单关键字排序的方法。\textbf{基数排序}（Radix Sorting）是典型的分配类排序。
+\subsection{多关键字的排序}\label{sec:ds-sort-multikey}
+\noindent
+\begin{minipage}[t]{.572\linewidth}\vspace{0pt}
+先看一个具体例子。
+
+已知扑克牌中 52 张牌面的次序关系为
+
+$\clubsuit 2<\clubsuit 3<\cdots<\clubsuit\mathrm A<
+\blacklozenge 2<\blacklozenge 3<\cdots<\blacklozenge\mathrm A<
+\heartsuit 2<\heartsuit 3<\cdots<\heartsuit\mathrm A<
+\spadesuit 2<\spadesuit 3<\cdots<\spadesuit\mathrm A$
+
+每一张牌有两个“关键字”：花色（$\clubsuit<\blacklozenge<\heartsuit<\spadesuit$）和面值（$2<3<\cdots<\mathrm A$），且“花色”的地位高于“面值”，在比较任意两张牌面的大小时，必须先比较“花色”，若“花色”相同，则再比较面值。
+
+由此，将扑克牌整理成如上所述次序关系时，有以下两种排序法。
+\begin{dsforeststeps}
+\dsforeststep \textbf{最高位优先法}：先按不同“花色”分成有次序的 4 堆，每一堆的牌均具有相同的“花色”，然后分别对每一堆按“面值”大小整理有序。
+\dsforeststep \textbf{最低位优先法}：这是一种“分配”与“收集”交替进行的方法。先按不同“面值”分成 13 堆，然后将这 13 堆牌自小至大叠在一起（“3”在“2”之上，“4”在“3”之上，……，最上面的是 4 张“A”），然后将每堆按照面值的次序收集到一起。再重新对这些牌按不同“花色”分成 4 堆，最后将这 4 堆牌按花色的次序再收集到一起（$\clubsuit$ 在最下面，$\spadesuit$ 在最上面），此时同样得到一副满足如上所述次序关系的牌，如图\,\ref{fig:ds-sort-cards} 所示。
+\end{dsforeststeps}
+\end{minipage}\hfill
+\begin{minipage}[t]{.405\linewidth}\vspace{0pt}
+\begin{dsfigure}{扑克牌的一种洗牌过程}{fig:ds-sort-cards}
+\input{assets/sort/fig-8-14}
+\end{dsfigure}
+\end{minipage}

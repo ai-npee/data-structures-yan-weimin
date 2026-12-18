@@ -1,0 +1,50 @@
+% Physical 036; printed 28.
+\begin{dssourcepage}{28}{even}
+\begin{dscode}[fontsize={\fontsize{8.6bp}{11.35bp}\selectfont},vspace=1bp]
+      L.elem[j+1]=L.elem[j];                        //插入位置及之后的元素后移
+   L.elem[i-1]=e;                                   //将新元素e放入第i个位置
+   ++L.length;                                      //表长加1
+   return OK;
+}
+\end{dscode}
+上述算法没有处理表的动态扩充，因此当表长已经达到预设的最大空间时，则不能再插入元素。
+\begin{dsalgorithmphase}{算法分析}
+当在顺序表中某个位置上插入一个数据元素时，其时间主要耗费在移动元素上，而移动元素的个数取决于插入元素的位置。
+
+假设 $p_i$ 是在第 $i$ 个元素之前插入一个元素的概率，$E_{\mathrm{ins}}$ 为在长度为 $n$ 的线性表中插入一个元素时所需移动元素次数的期望值（平均次数），则有
+\begin{dscompactdisplays}
+\begin{equation}\label{eq:ds-seq-insert-expected}
+E_{\mathrm{ins}}=\sum_{i=1}^{n+1}p_i(n-i+1)
+\end{equation}
+\noindent 不失一般性，可以假定在线性表的任何位置上插入元素都是等概率的，即
+\dsmathdisplay{p_i=\frac{1}{n+1}}
+\noindent 则式\eqref{eq:ds-seq-insert-expected} 可简化为式\eqref{eq:ds-seq-insert-uniform}
+\begin{equation}\label{eq:ds-seq-insert-uniform}
+E_{\mathrm{ins}}=\frac{1}{n+1}\sum_{i=1}^{n+1}(n-i+1)=\frac{n}{2}
+\end{equation}
+\end{dscompactdisplays}
+由此可见，顺序表插入算法的平均时间复杂度为 $O(n)$。
+\end{dsalgorithmphase}
+\begin{dsminorhead}{删除}
+线性表的删除操作是指将表的第 $i$ 个元素删去，将长度为 $n$ 的线性表
+\begin{dspreviewcolumns}
+\begin{dscompactdisplays}
+\dsmathdisplay{(a_1,\cdots,a_{i-1},a_i,a_{i+1},\cdots,a_n)}
+\noindent 变成长度为 $n-1$ 的线性表
+\dsmathdisplay{(a_1,\cdots,a_{i-1},a_{i+1},\cdots,a_n)}
+\end{dscompactdisplays}
+\noindent 数据元素 $a_{i-1}$、$a_i$ 和 $a_{i+1}$ 之间的逻辑关系发生了变化，为了在存储结构上反映这个变化，同样需要移动元素。如图\,\ref{fig:ds-seq-delete} 所示，为了删除第 4 个数据元素，必须将第 5 个至第 8 个元素都依次向前移动一个位置。
+
+一般情况下，删除第 $i$（$1\leqslant i\leqslant n$）个元素时需将第 $i+1$ 个至第 $n$ 个元素（共 $n-i$ 个元素）依次向前移动一个位置（$i=n$ 时无需移动）。
+\begin{dslinearalgorithm}{顺序表的删除}{alg:ds-seq-delete}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 判断删除位置 $i$ 是否合法（合法值为 $1\leqslant i\leqslant n$），若不合法则返回 ERROR。
+\dsalgorithmstep 将第 $i+1$ 个至第 $n$ 个的元素依次向前移动一个位置（$i=n$ 时无需移动）。
+\dsalgorithmstep 表长减 1。
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\dsnextpreview
+\begin{dsfigure}{线性表删除前后的状况}{fig:ds-seq-delete}\input{assets/fig-2-6}\end{dsfigure}
+\end{dspreviewcolumns}
+\end{dsminorhead}
+\end{dssourcepage}

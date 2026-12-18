@@ -1,0 +1,24 @@
+\begin{dssortpicture}[x=10.9bp,y=21.15bp,font=\fontsize{7.3bp}{8.7bp}\selectfont]{堆排序的十四个状态，从初始大根堆开始，交替交换堆顶与未排序末尾并调整。虚线表示排定的后缀，直至第七趟结束。}
+\dssortheap{a}{0,0}{97,76,65,\dssortmarked{49},49,13,27,38}{8}
+\dssortheap{b}{9.9,0}{38,76,65,\dssortmarked{49},49,13,27,97}{7}
+\dssortheap{c}{19.8,0}{76,\dssortmarked{49},65,38,49,13,27,97}{7}
+\dssortheap{d}{29.7,0}{27,\dssortmarked{49},65,38,49,13,76,97}{6}
+\dssortheap{e}{0,-6.1}{65,\dssortmarked{49},27,38,49,13,76,97}{6}
+\dssortheap{f}{9.9,-6.1}{13,\dssortmarked{49},27,38,49,65,76,97}{5}
+\dssortheap{g}{19.8,-6.1}{\dssortmarked{49},49,27,38,13,65,76,97}{5}
+\dssortheap{h}{29.7,-6.1}{13,49,27,38,\dssortmarked{49},65,76,97}{4}
+\dssortheap{i}{0,-12.2}{49,38,27,13,\dssortmarked{49},65,76,97}{4}
+\dssortheap{j}{9.9,-12.2}{13,38,27,49,\dssortmarked{49},65,76,97}{3}
+\dssortheap{k}{19.8,-12.2}{38,13,27,49,\dssortmarked{49},65,76,97}{3}
+\dssortheap{l}{29.7,-12.2}{27,13,38,49,\dssortmarked{49},65,76,97}{2}
+\dssortheap{m}{0,-18.3}{27,13,38,49,\dssortmarked{49},65,76,97}{2}
+\dssortheap{n}{9.9,-18.3}{13,27,38,49,\dssortmarked{49},65,76,97}{1}
+\draw[<->] (an1.west) to[out=207,in=100] (an8.north west);
+\draw[<->] (cn1.east) to[out=-28,in=90] (cn7.north);
+\draw[<->] (en1.south) to[out=-80,in=105] (en6.north);
+\draw[<->] (gn1.south) to[out=-80,in=105] (gn5.north);
+\draw[<->] (in1.west) to[out=210,in=95] (in4.north west);
+\draw[<->] (kn1.east) to[out=-28,in=90] (kn3.north);
+\draw[<->] (mn1.west) to[out=210,in=90] (mn2.north west);
+\foreach \x/\y/\label in {0/-4.92/{（a）初始大根堆 r[1..8]},9.9/-4.92/{（b）第一趟排序的\\交换操作之后},19.8/-4.92/{（c）第一趟重调整堆\\r[1..7]之后},29.7/-4.92/{（d）第二趟排序的\\交换操作之后},0/-11.02/{（e）第二趟重调整堆\\r[1..6]之后},9.9/-11.02/{（f）第三趟排序的\\交换操作之后},19.8/-11.02/{（g）第三趟重调整堆\\r[1..5]之后},29.7/-11.02/{（h）第四趟排序的\\交换操作之后},0/-17.12/{（i）第四趟重调整堆\\r[1..4]之后},9.9/-17.12/{（j）第五趟排序的\\交换操作之后},19.8/-17.12/{（k）第五趟重调整堆\\r[1..3]之后},29.7/-17.12/{（l）第六趟排序的\\交换操作之后},0/-23.22/{（m）第六趟重调整堆\\r[1..2]之后},9.9/-23.22/{（n）第七趟排序的\\交换操作之后}}{\node[align=center] at (\x,\y) {\label};}
+\end{dssortpicture}

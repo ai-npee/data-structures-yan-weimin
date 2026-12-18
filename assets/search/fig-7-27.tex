@@ -1,0 +1,18 @@
+\begin{dssearchpic}[x=17bp,y=13bp]{一棵三阶 B 加树。root 指向含五十九、九十七的根；sqt 指向最左叶。叶子从左到右相连，各关键字下有记录指针。}
+\dssearchbtpill{a}{8.2,0}{}{59\quad97}
+\dssearchbtpill{b}{3.6,-2.6}{}{15\enspace44\enspace59}
+\dssearchbtpill{c}{13.25,-2.6}{}{72\quad97}
+\dssearchbtpill{d}{-.15,-5.5}{}{10\quad15}
+\dssearchbtpill{e}{3.6,-5.5}{}{21\enspace37\enspace44}
+\dssearchbtpill{f}{7.4,-5.5}{}{51\quad59}
+\dssearchbtpill{g}{11.5,-5.5}{}{63\quad72}
+\dssearchbtpill{h}{15.0,-5.5}{}{85\enspace91\enspace97}
+\foreach \u/\v in {a/b,a/c,b/d,b/e,b/f,c/g,c/h}{\dsedge{\u}{\v}}
+\foreach \u/\v in {d/e,e/f,f/g,g/h}{\dsedge{\u}{\v}}
+\node (root) at (10,2.55) {root};
+\node (sqt) at (-.05,-3.4) {sqt};
+\draw[ds/link] (root) to[out=-135,in=45] (a.north);
+\draw[ds/link] (sqt.west) to[out=-155,in=172] (d.west);
+\foreach \id in {d,f,g}{\foreach \x in {-5.4,5.4}{\draw ([xshift=\x bp]\id.south) -- ++(0,-.64);}}
+\foreach \id in {e,h}{\foreach \x in {-8,0,8}{\draw ([xshift=\x bp]\id.south) -- ++(0,-.64);}}
+\end{dssearchpic}

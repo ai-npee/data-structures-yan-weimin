@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,>=latex,line width=.47bp,font=\fontsize{8.05bp}{9.8bp}\selectfont]
+\foreach \x/\level/\desc in {0/66/{（a）空栈},99/56/{（b）A 进栈},199/-10/{（c）B、C、D、E 依次进栈},300/39/{（d）E、D、C 依次出栈}}{
+  \begin{scope}[shift={(\x,0)}]
+    \draw (0,0) rectangle (32,76);
+    \foreach \y in {15.2,30.4,45.6,60.8}{\draw (0,\y)--(32,\y);}
+    \draw[->] (-33,\level)--(-2,\level); \node[above] at (-18,\level){top};
+    \draw[->] (-33,73)--(-2,73); \node[above] at (-18,73){base};
+    \node at (12,88){\desc};
+  \end{scope}
+}
+\foreach \x in {99,199,300}{\node at (\x+16,69){A};}
+\foreach \x in {199,300}{\node at (\x+16,53){B};}
+\foreach \y/\e in {39/C,23/D,8/E}{\node at (215,\y){\e};}
+\end{tikzpicture}

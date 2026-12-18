@@ -1,0 +1,41 @@
+% Physical 066; printed 58.
+\begin{dssourcepage}{58}{even}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+{
+  SElemType *base;        //栈底指针
+  SElemType *top;         //栈顶指针
+  int stacksize;          //栈可用的最大容量
+}SqStack;
+\end{dscode}
+\begin{dsnote}
+\begin{dsparagraphlist}
+\dssummaryitem base 为栈底指针，初始化完成后，栈底指针 base 始终指向栈底的位置，若 base 的值为 NULL，则表明栈结构不存在。top 为栈顶指针，其初值指向栈底。每当插入新的栈顶元素时，指针 top 增 1；删除栈顶元素时，指针 top 减 1。因此，栈空时，top 和 base 的值相等，都指向栈底；栈非空时，top 始终指向栈顶元素的上一个位置。
+\dssummaryitem stacksize 指示栈可使用的最大容量，后面算法\,\ref{alg:ds-seqstack-init} 的初始化操作为顺序栈动态分配 MAXSIZE 大小的数组空间，将 stacksize 置为 MAXSIZE。
+\end{dsparagraphlist}
+\end{dsnote}
+图\,\ref{fig:ds-stack-pointers} 所示为顺序栈中数据元素和栈指针之间的对应关系。
+\begin{dsfigure}{栈中元素和栈指针之间的关系}{fig:ds-stack-pointers}\input{assets/fig-3-3}\end{dsfigure}
+由于顺序栈的插入和删除只在栈顶进行，因此顺序栈的基本操作比顺序表要简单得多，以下给出顺序栈部分操作的实现。
+\begin{dsminorhead}{初始化}
+顺序栈的初始化操作就是为顺序栈动态分配一个预定义大小的数组空间。
+\begin{dslinearalgorithm}{顺序栈的初始化}{alg:ds-seqstack-init}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 为顺序栈动态分配一个最大容量为 MAXSIZE 的数组空间，使 base 指向这段空间的基地址，即栈底。
+\dsalgorithmstep 栈顶指针 top 初始为 base，表示栈为空。
+\dsalgorithmstep stacksize 置为栈的最大容量 MAXSIZE
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+Status InitStack(SqStack &S)
+{//构造一个空栈S
+  S.base=new SElemType[MAXSIZE];       //为顺序栈动态分配一个最大容量为MAXSIZE的数组空间
+  if(!S.base) exit(OVERFLOW);          //存储分配失败
+  S.top=S.base;                       //top初始为base，空栈
+  S.stacksize=MAXSIZE;                //stacksize置为栈的最大容量MAXSIZE
+  return OK;
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\end{dssourcepage}

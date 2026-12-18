@@ -1,0 +1,13 @@
+% Common two vertical arrays for source diagrams 2.5 and 2.6.
+\newcommand\dsshiftpicture[7]{\begin{tikzpicture}[x=1bp,y=-1bp,font=\fontsize{7.4bp}{8.3bp}\selectfont]
+\foreach \sx in {0,65}{\begin{scope}[xshift=\sx bp]
+ \node at (7,0){序号};\node[align=center] at (29,4){数据\\元素};
+ \draw (18,19) rectangle (41,154);
+ \foreach \y in {34,49,64,79,94,109,124,139}{\draw (18,\y)--(41,\y);}
+\end{scope}}
+\foreach \value [count=\ix] in {#1}{\node at (7,11.5+15*\ix){\ix};\node at (29.5,11.5+15*\ix){\value};}
+\foreach \value [count=\ix] in {#2}{\node at (72,11.5+15*\ix){\ix};\node at (94.5,11.5+15*\ix){\value};}
+\pgfmathsetmacro\dsarrowend{#3==71.5 ? 3 : 16}\draw[-{Stealth[length=3bp]},line width=.4bp] (-9,#3)--(\dsarrowend,#3) node[pos=0,left,inner sep=0pt]{#4};
+#5
+\node at (22,167){#6};\node at (87,167){#7};
+\end{tikzpicture}}

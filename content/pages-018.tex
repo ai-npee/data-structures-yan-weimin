@@ -1,0 +1,47 @@
+% Physical 018; original printed page 10.
+\begin{dssourcepage}{10}{even}
+\noindent 义，对于数据结构的表示方法，则根据不同的存储结构相应给出，同时用类 C 语言给出主要操作的实现方法。下面为了让读者对抽象数据类型有一个完整、正确的理解，给出复数的存储表示和相应操作的具体实现过程。
+\begin{dsnameditem}{（2）表示部分：}
+\begin{dscode}[baselinestretch=.90]
+typedef struct             //复数类型
+{
+   float Realpart;         //实部
+   float Imagepart;        //虚部
+}Complex;
+\end{dscode}
+\end{dsnameditem}
+\begin{dsnameditem}{（3）实现部分：}
+\begin{dscode}[baselinestretch=.90]
+void Create( &Complex C, float x, float y)
+{ //构造一个复数
+   C.Realpart=x;
+   C.Imagepart=y;
+}
+float GetReal(Complex C)
+{ //取复数C=x+yi的实部
+   return C.Realpart;
+}
+float GetImag(Complex C)
+{ //取复数C=x+yi的虚部
+   return C.Imagepart;
+}
+Complex Add(Complex C1, Complex C2)
+{ //求两个复数C1和C2的和sum
+   Complex sum;
+   sum.Realpart=C1.Realpart+C2.Realpart;
+   sum.Imagepart=C1.Imagepart+C2.Imagepart;
+   return sum;
+}
+Complex Sub(Complex C1, Complex C2)
+{ //求两个复数C1和C2的差difference
+   Complex difference;
+   difference.Realpart=C1.Realpart-C2.Realpart;
+   difference.Imagepart=C1.Imagepart-C2.Imagepart;
+   return difference;
+}
+\end{dscode}
+\end{dsnameditem}
+这样定义之后，就可以在主程序中通过调用 Create 函数构造一个复数，调用 Add 或 Sub 函数实现复数的加法或减法运算，用户可以像使用整数类型那样使用复数类型了。通过上述实例，读者可以对抽象数据类型的概念有更加深刻的理解。
+\section{算法和算法分析}\label{sec:ds-algorithms}
+数据结构与算法之间存在着本质联系，在某一类型数据结构上，总要涉及其上施加的运算，而只有通过对所定义运算的研究，才能清楚理解数据结构的定义和作用；在涉及运算时，总要联系到该算法处理的对象和结果的数据。在“数据结构”中，将遇到大量的算法问题，因为算法联%
+\end{dssourcepage}

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,>=latex,font=\fontsize{7.6bp}{8.5bp}\selectfont]
+\foreach \r/\astate/\bstate/\cstate in {0/{4,3,2,1}/{}/{},1/{4}/{3,2,1}/{},2/{}/{3,2,1}/{4},3/{}/{}/{4,3,2,1}}{
+ \begin{scope}[shift={(0,\r*59)}]
+ \foreach \x/\letter in {0/A,60/B,120/C}{
+   \draw[line width=.65bp] (\x-25,40)--(\x+25,40);
+   \path[draw,fill=black!28,line width=.35bp,rounded corners=.9bp] (\x-1.15,0) rectangle (\x+1.15,39.25);
+   \node at (\x,47){\letter};
+ }
+ \foreach[count=\y from 0] \disk in \astate{
+   \path[draw,fill=white,line width=.35bp,rounded corners=1.9bp] (-5.5-3.85*\disk,35.75-4.25*\y) rectangle (5.5+3.85*\disk,40-4.25*\y);
+   \draw[thin] (4+3.85*\disk,36.5-4.25*\y)--(4+3.85*\disk,39.1-4.25*\y);
+ }
+ \foreach[count=\y from 0] \disk in \bstate{
+   \path[draw,fill=white,line width=.35bp,rounded corners=1.9bp] (60-5.5-3.85*\disk,35.75-4.25*\y) rectangle (60+5.5+3.85*\disk,40-4.25*\y);
+   \draw[thin] (64+3.85*\disk,36.5-4.25*\y)--(64+3.85*\disk,39.1-4.25*\y);
+ }
+ \foreach[count=\y from 0] \disk in \cstate{
+   \path[draw,fill=white,line width=.35bp,rounded corners=1.9bp] (120-5.5-3.85*\disk,35.75-4.25*\y) rectangle (120+5.5+3.85*\disk,40-4.25*\y);
+   \draw[thin] (124+3.85*\disk,36.5-4.25*\y)--(124+3.85*\disk,39.1-4.25*\y);
+ }
+ \end{scope}
+}
+\end{tikzpicture}

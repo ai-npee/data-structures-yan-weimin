@@ -1,0 +1,32 @@
+% Physical 046; printed 38.
+\begin{dssourcepage}{38}{even}
+\begin{dsalgorithmcontinuation}{alg:ds-create-rear}
+\begin{dsfigure}{后插法创建单链表}{fig:ds-build-tail}\input{assets/fig-2-16}\end{dsfigure}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsLinkedCodeSize,vspace=2bp]
+void CreateList_R(LinkList &L,int n)
+{//正位序输入n个元素的值，建立带表头结点的单链表L
+   L=new LNode;
+   L->next=NULL;                  //先建立一个带头结点的空链表
+   r=L;                           //尾指针r指向头结点
+   for(i=0;i<n;++i)
+   {
+      p=new LNode;                //生成新结点
+      cin>>p->data;               //输入元素值赋给新结点*p的数据域
+      p->next=NULL; r->next=p;    //将新结点*p插入尾结点*r之后
+      r=p;                        //r指向新的尾结点*p
+   }
+}
+\end{dscode}
+\end{dsalgorithmphase}
+算法\,\ref{alg:ds-create-rear} 的时间复杂度亦为 $O(n)$。
+\end{dsalgorithmcontinuation}
+\subsection{循环链表}\label{sec:ds-circular-list}
+\begin{dsdefinition}{循环链表（Circular Linked List）}
+是另一种形式的链式存储结构。其特点是表中最后一个结点的指针域指向头结点，整个链表形成一个环。由此，从表中任一结点出发均可找到表中其他结点，图\,\ref{fig:ds-circular-linked} 所示为单链的循环链表。类似地，还可以有多重链的循环链表。
+\end{dsdefinition}
+\begin{dsfigure}{单循环链表}{fig:ds-circular-linked}\input{assets/fig-2-17}\end{dsfigure}
+循环单链表的操作和单链表基本一致，差别仅在于：当链表遍历时，判别当前指针 p 是否指向表尾结点的终止条件不同。在单链表中，判别条件为 p!=NULL 或 p$\to$next!=NULL，而循环单链表的判别条件为 p!=L 或 p$\to$next!=L。
+
+在某些情况下，若在循环链表中设置尾指针而不设头指针（见图\,\dsref{fig:ds-circular-rear-concat}{2.18}（a）），可使一些操作简化。例如，将两个线性表合并成一个表时，仅需将第一个表的尾指针指向第二个表的第%
+\end{dssourcepage}

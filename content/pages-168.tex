@@ -1,0 +1,35 @@
+% Physical page 168; printed page 160.
+\dsforestturn{160}{0}
+\noindent 附于顶点 jvex 的边，info 为指向和边相关的各种信息的指针域。
+
+每一个顶点也用一个结点表示，它由如图\,\ref{fig:ds-multilist-fields}（b）所示的两个域组成。其中，data 域存储和该顶点相关的信息，firstedge 域指示第一条依附于该顶点的边。例如，图\,\ref{fig:ds-multilist-example} 所示为无向图 $G_2$ 的邻接多重表。在邻接多重表中，所有依附于同一顶点的边串联在同一链表中，由于每条边依附于两个顶点，则每个边结点同时链接在两个链表中。可见，对无向图而言，其邻接多重表和邻接表的差别，仅仅在于同一条边在邻接表中用两个结点表示，而在邻接多重表中只有一个结点。因此，除了在边结点中增加一个标志域外，邻接多重表所需的存储量和邻接表相同。
+\begin{dsfigure}{边结点和顶点结点}{fig:ds-multilist-fields}
+\input{assets/graph/fig-6-15}
+\end{dsfigure}
+\begin{dsfigure}{无向图 $G_2$ 的邻接多重表}{fig:ds-multilist-example}
+\input{assets/graph/fig-6-16}
+\end{dsfigure}
+在邻接多重表上，各种基本操作的实现亦和邻接表相似。邻接多重表的类型说明如下：
+\dsforestsourcecodehead{无向图的邻接多重表存储表示}
+\begin{dsforestcode}
+    #define MAX_VERTEX_NUM 20
+    typedef enum{unvisited,visited} VisitIf;
+    typedef struct EBox
+    {
+       VisitIf mark;                 //访问标记
+       int ivex, jvex;               //该边依附的两个顶点的位置
+       struct EBox *ilink, *jlink;   //分别指向依附这两个顶点的下一条边
+       InfoType *info;               //该边信息指针
+    }EBox;
+    typedef struct VexBox
+    {
+       VertexType data;
+       EBox *firstedge;              //指向第一条依附该顶点的边
+    }VexBox;
+    typedef struct{
+       VexBox adjmulist[MAX_VERTEX_NUM];
+       int vexnum, edgenum;          //无向图的当前顶点数和边数
+    }AMLGraph;
+\end{dsforestcode}
+\section[图的遍历]{图\,的\,遍\,历}\label{sec:ds-graph-traversal}
+和树的遍历类似，图的遍历也是从图中某一顶点出发，按照某种方法对图中所有顶点访问且%

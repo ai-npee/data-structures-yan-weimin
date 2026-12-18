@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,>=latex,line width=.52bp,font=\fontsize{7.4bp}{8.8bp}\selectfont]
+\newcommand\gn{$\wedge$}
+\node[anchor=east] at (-18,7){A}; \draw[->] (-18,7)--(0,7);
+\dsGListCell{0}{0}{1}{\gn}{\gn}
+\node[anchor=east] at (-18,27){B}; \draw[->] (-18,27)--(0,27);
+\dsGListCell{0}{20}{1}{}{\gn}\dsGListCell{0}{45}{0}{e}{\gn}
+\fill (19.5,27) circle (1.35bp);\draw[->] (19.5,27)--(19.5,45);
+\node[anchor=east] at (70,27){C}; \draw[->] (70,27)--(90,27);
+\dsGListCell{90}{20}{1}{}{\gn}\dsGListCell{90}{45}{0}{a}{}
+\fill (109.5,27) circle (1.35bp);\draw[->] (109.5,27)--(109.5,45);
+\dsGListCell{141}{45}{1}{}{\gn}
+\dsGListHeadTailArrow{90}{45}{141}{45}
+\dsGListCell{141}{68}{0}{b}{} \dsGListCell{192}{68}{0}{c}{} \dsGListCell{243}{68}{0}{d}{\gn}
+\draw[->] (160.5,52)--(160.5,68);
+\dsGListHeadTailArrow{141}{68}{192}{68}\dsGListHeadTailArrow{192}{68}{243}{68}
+\fill (224.5,75) circle (1.3bp);
+\node[anchor=east] at (-18,75){D}; \draw[->] (-18,75)--(0,75);
+\dsGListCell{0}{68}{1}{}{\gn}
+\dsGListCell{0}{90}{1}{\gn}{} \dsGListCell{51}{90}{1}{}{} \dsGListCell{102}{90}{1}{}{\gn}
+\draw[->] (19.5,75)--(19.5,90);
+\dsGListHeadTailArrow{0}{90}{51}{90}\dsGListHeadTailArrow{51}{90}{102}{90}
+\draw[->] (70.5,97)--(70.5,62)--(-10,62)--(-10,35)--(19.5,35);
+\draw[->] (121.5,97)--(121.5,62)--(82,62)--(82,36)--(109.5,36);
+\node[anchor=east] at (-18,117){E}; \draw[->] (-18,117)--(0,117);
+\dsGListCell{0}{110}{1}{}{\gn}\dsGListCell{0}{135}{0}{a}{}\dsGListCell{55}{135}{1}{}{\gn}
+\fill (19.5,117) circle (1.35bp);\draw[->] (19.5,117)--(19.5,135);
+\dsGListHeadTailArrow{0}{135}{55}{135}
+\draw[->] (74.5,142)--(74.5,155)--(-9,155)--(-9,127)--(19.5,127);
+\end{tikzpicture}

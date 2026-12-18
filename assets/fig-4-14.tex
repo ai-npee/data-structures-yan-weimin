@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.58bp,font=\fontsize{8.35bp}{9.5bp}\selectfont]
+\node[circle,draw,inner sep=0,minimum size=9bp,label=above left:D] (d) at (0,0){};
+\node[circle,draw,inner sep=0,minimum size=9bp,label=above left:A] (a) at (-28,20){};
+\node[circle,draw,inner sep=0,minimum size=9bp] (b) at (0,20){};
+\node at (-7,16){B};
+\node[circle,draw,inner sep=0,minimum size=9bp,label=above:C] (c) at (30,20){};
+\node[draw,minimum width=14bp,minimum height=10bp,inner sep=0pt] (be) at (0,40){e};
+\node[draw,minimum width=14bp,minimum height=10bp,inner sep=0pt] (ca) at (24,40){a};
+\node[circle,draw,inner sep=0,minimum size=9bp] (cl) at (45,40){};
+\node[draw,minimum width=14bp,minimum height=10bp,inner sep=0pt] (cb) at (21,61){b};
+\node[draw,minimum width=14bp,minimum height=10bp,inner sep=0pt] (cc) at (45,61){c};
+\node[draw,minimum width=14bp,minimum height=10bp,inner sep=0pt] (cd) at (67,61){d};
+\draw (d)--(a) (d)--(b) (d)--(c) (b)--(be) (c)--(ca) (c)--(cl) (cl)--(cb) (cl)--(cc) (cl)--(cd);
+\end{tikzpicture}

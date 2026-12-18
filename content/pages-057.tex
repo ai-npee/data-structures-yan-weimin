@@ -1,0 +1,52 @@
+% Physical 057; printed 49.
+\begin{dssourcepage}{49}{odd}
+\begin{dsalgorithmcontinuation}{alg:ds-polynomial-add}
+\begin{dscode}[fontsize=\dsLinkedCodeSize,vspace=2bp]
+         {
+            r=p1; p1=p1->next; delete r;  //删除Pa当前结点，p1指向后一项
+            r=p2; p2=p2->next; delete r;  //删除Pb当前结点，p2指向后一项
+         }
+      }
+      else if(p1->expn<p2->expn)       //Pa当前结点的指数值小
+      {
+         p3->next=p1;                 //将p1链在p3之后
+         p3=p1;                       //p3指向p1
+         p1=p1->next;                 //p1指向后一项
+      }
+      else                            //Pb当前结点的指数值小
+      {
+         p3->next=p2;                 //将p2链在p3之后
+         p3=p2;                       //p3指向p2
+         p2=p2->next;                 //p2指向后一项
+      }
+   }                                  //while
+   p3->next=p1?p1:p2;                 //插入非空多项式的剩余段
+   delete Pb;                         //释放Pb的头结点
+}
+\end{dscode}
+\begin{dsalgorithmphase}{算法分析}
+假设两个多项式的项数分别为 $m$ 和 $n$，则同算法\,\ref{alg:ds-linear-merge-linked} 一样，该算法的时间复杂度为 $O(m+n)$，空间复杂度为 $O(1)$。
+\end{dsalgorithmphase}
+\end{dsalgorithmcontinuation}
+对于两个一元多项式减法和乘法的运算，都可以利用多项式加法的算法来实现。减法运算比较简单，只需要先对要减的多项式的每项系数进行取反，然后再调用加法运算 AddPolyn 即可。多项式的乘法运算可以分解为一系列的加法运算。假设 $A(x)$ 和 $B(x)$ 为式\eqref{eq:ds-sparse-poly} 的多项式，则
+\begin{dscompactdisplays}
+\dsmathdisplay{\begin{aligned}
+M(x)&=A(x)\times B(x)\\
+    &=A(x)\times[b_1x^{e_1}+b_2x^{e_2}+\cdots+b_nx^{e_n}]\\
+    &=\sum_{i=1}^n b_i A(x)x^{e_i}
+\end{aligned}}
+\end{dscompactdisplays}
+\noindent 其中，每一项都是一个一元多项式。
+
+多项式相加的例子说明，对于一些有规律的数学运算，借助链表实现是一种解决问题的途径。
+\begin{dscaserevisit}{case:linear-catalog}{2.3}{图书信息管理系统}
+\begin{dsalgorithmphase}{案例分析}
+把图书表抽象成一个线性表，每本图书（包括 ISBN、书名、定价）作为线性表中的一个元素。在图书信息管理系统中要求实现查找、插入、删除、修改、排序和计数总计 6 个功能，具体分析如下。
+\begin{dsparagraphlist}
+\dssummaryitem 对于查找、插入、删除这 3 个功能的算法，本章已分别给出了线性表利用顺序存储结构和链式存储结构表示时相应的算法描述。
+\dssummaryitem 对于修改功能，可以通过调用查找算法，找到满足条件的图书进行修改即可。
+\dssummaryitem 对于排序功能，如果在没有时间复杂度限制的情况下，可以采用读者熟悉的冒泡排序来%
+\end{dsparagraphlist}
+\end{dsalgorithmphase}
+\end{dscaserevisit}
+\end{dssourcepage}

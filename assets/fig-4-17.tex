@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,>=latex,line width=.55bp,font=\fontsize{7.9bp}{9bp}\selectfont]
+\foreach \x/\tag/\mid/\sub in {0/1/hp/表结点,167/0/atom/原子结点}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw (0,0) rectangle (130,15) (57,0)--(57,15) (94,0)--(94,15);
+ \node at (28.5,7.5){tag=\tag};\node at (75.5,7.5){\mid};\node at (112,7.5){tp};
+ \node at (65,23){\sub};
+ \end{scope}
+}
+\end{tikzpicture}

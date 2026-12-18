@@ -1,0 +1,48 @@
+% Physical 065; printed 57.
+\begin{dssourcepage}{57}{odd}
+\noindent 给出栈的抽象数据类型定义：
+\begin{dsADTSpec}
+\dsadttitle{ADT Stack \{}
+\dsadtrow{数据对象}{$D=\{a_i\mid a_i\in\mathtt{ElemSet},i=1,2,\cdots,n,n\geqslant0\}$}
+\dsadtrow{数据关系}{$R=\{\langle a_{i-1},a_i\rangle\mid a_{i-1},a_i\in D,i=2,\cdots,n\}$}
+\dsadtrelationnote{约定 $a_n$ 端为栈顶，$a_1$ 端为栈底。}
+\dsadtrow{基本操作}{}
+\dsadtop{InitStack(\&S)}
+\dsadtpost{构造一个空栈 S。}
+\dsadtop{DestroyStack(\&S)}
+\dsadtpre{栈 S 已存在。}
+\dsadtpost{栈 S 被销毁。}
+\dsadtop{ClearStack(\&S)}
+\dsadtpre{栈 S 已存在。}
+\dsadtpost{将 S 清为空栈。}
+\dsadtop{StackEmpty(S)}
+\dsadtpre{栈 S 已存在。}
+\dsadtpost{若栈 S 为空栈，则返回 true，否则返回 false。}
+\dsadtop{StackLength(S)}
+\dsadtpre{栈 S 已存在。}
+\dsadtpost{返回 S 的元素个数，即栈的长度。}
+\dsadtop{GetTop(S)}
+\dsadtpre{栈 S 已存在且非空。}
+\dsadtpost{返回 S 的栈顶元素，不修改栈顶指针。}
+\dsadtop{Push(\&S,e)}
+\dsadtpre{栈 S 已存在。}
+\dsadtpost{插入元素 e 为新的栈顶元素。}
+\dsadtop{Pop(\&S,\&e)}
+\dsadtpre{栈 S 已存在且非空。}
+\dsadtpost{删除 S 的栈顶元素，并用 e 返回其值。}
+\dsadtop{StackTraverse(S)}
+\dsadtpre{栈 S 已存在且非空。}
+\dsadtpost{从栈底到栈顶依次对 S 的每个数据元素进行访问。}
+\dsadttitle{\}ADT Stack}
+\end{dsADTSpec}
+本书在以后各章中引用的栈大多为如上定义的数据类型，栈的数据元素类型在应用程序内定义。
+
+和线性表类似，栈也有两种存储表示方法，分别称为顺序栈和链栈。
+\subsection{顺序栈的表示和实现}\label{sec:ds-sequential-stack}
+顺序栈是指利用顺序存储结构实现的栈，即利用一组地址连续的存储单元依次存放自栈底到栈顶的数据元素，同时附设指针 top 指示栈顶元素在顺序栈中的位置。通常习惯的做法是：以 $\mathtt{top}=0$ 表示空栈，鉴于 C 语言中数组的下标约定从 0 开始，则当以 C 语言作描述语言时，如此设定会带来很大不便，因此另设指针 base 指示栈底元素在顺序栈中的位置。当 top 和 base 的值相等时，表示空栈。顺序栈的定义如下：
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+//-----顺序栈的存储结构-----
+#define MAXSIZE 100       //顺序栈存储空间的初始分配量
+typedef struct
+\end{dscode}
+\end{dssourcepage}

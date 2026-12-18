@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1.12bp,y=-1.12bp,font=\fontsize{7.8bp}{8bp}\selectfont]
+\dspolyhead{0}
+\dspolynode{42}{0}{7}{0}{0}\dspolynode{84}{0}{11}{1}{0}\dspolynode{168}{0}{5}{17}{1}
+\dspolynode{84}{21}{22}{7}{0}
+\draw (126,0) rectangle ++(30,13);
+\foreach \x in {0,42,126}{\draw (\x,21) rectangle ++(30,13);}
+\draw[dsop arrow] (-12,0) node[left]{C}..controls (-4,0) and (-9,6.5)..(0,6.5);
+\foreach \x in {0,42}{\draw[dsop arrow] (\x+25,6.5)--(\x+42,6.5);}
+\draw[dsop arrow] (109,6.5)--(114,6.5)..controls (126,6.5) and (124,16)..(114,16)--(84,16)..controls (73,16) and (73,27.5)..(84,27.5);
+\draw[dsop arrow] (109,27.5)--(117,27.5)..controls (123,27.5) and (122,17)..(130,17)--(158,17)..controls (168,17) and (159,6.5)..(168,6.5);
+\end{tikzpicture}

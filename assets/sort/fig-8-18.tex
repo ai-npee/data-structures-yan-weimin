@@ -1,0 +1,20 @@
+\begin{dssortpicture}[x=19bp,y=19bp,font=\fontsize{7.3bp}{8.7bp}\selectfont]{五路归并败者树，第二图用值十五替换第三段中的冠军六，重新比赛后冠军变成第一段。}
+\tikzset{lsrun/.style={draw,rectangle,minimum width=11bp,inner sep=.9bp,align=center}}
+\foreach \p/\x/\n/\w/\b/\l/\st in {a/0/3/1/0/4/6,b/12/1/0/4/3/15}{
+ \begin{scope}[shift={(\x,0)}]
+ \foreach \key/\u/\v/\value in {0/0/0/\n,1/0/-1/\w,2/-1.55/-1.96/\b,3/1.58/-1.96/2,4/-2.73/-2.98/\l}{
+ \dsnode[minimum size=10.4bp,inner sep=.2bp,fill=white]{\p n\key}{\u,\v}{\value}
+ \node[anchor=south east,inner sep=.4bp] at (\p n\key.north) {ls[\key]};
+ }
+ \foreach \c/\d in {0/1,1/2,1/3,2/4}{\dsedge{\p n\c}{\p n\d}}
+ \foreach \pos/\u/\v/\value/\parent/\remaining in {3/-3.53/-4.1/\st/4/{\ifnum\st=6\relax6\\\fi15\\25},4/-1.95/-4.1/12/4/{12\\37\\48},0/-.79/-3.1/10/2/{10\\15\\16},1/.80/-3.1/9/3/{9\\18\\20},2/2.37/-3.1/20/3/{20\\22\\40}}{
+ \node[lsrun] (\p b\pos) at (\u,\v) {\value};
+ \draw (\p n\parent) -- (\p b\pos);
+ \node[anchor=south,inner sep=.6bp] at (\p b\pos.north) {b\pos};
+ \node[draw,lsrun,anchor=north] at (\u,{\v-.70}) {\remaining};
+ }
+ \node at (0,-6.5) {（\p）};
+ \end{scope}
+}
+\node[anchor=west,inner sep=2bp] at (an0.east) {冠军};
+\end{dssortpicture}

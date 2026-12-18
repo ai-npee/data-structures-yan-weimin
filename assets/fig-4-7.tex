@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,>=latex,line width=.48bp,font=\fontsize{7.7bp}{9bp}\selectfont]
+\foreach \y/\r in {0/一,60/二,118/三,175/四}{\begin{scope}[shift={(0,\y)}]
+ \node[anchor=east] at (-10,8){第\r 趟};
+ \node[anchor=east] at (14,1){主串};\node[anchor=east] at (14,13){模式};
+ \dsTraceKMPMain{24}{7.7}{a,c,a,b,a,a,b,a,a,b,c,a,c,a,a,b,c}
+\end{scope}}
+\foreach \x/\c in {1/a,2/b}{\node at (24+7.7*\x,15){\c};}
+\draw[->] (39.4,-14)--(39.4,-4);\node[anchor=west] at (42,-12){$i=2$};
+\draw[->] (39.4,29)--(39.4,20);\node[anchor=west] at (41,27){$j=2$};
+\node[anchor=west] at (69,27){next[2]=1};
+\node at (39.4,72){a};
+\draw[->] (39.4,47)--(39.4,56);\node[anchor=west] at (42,48){$i=2$};
+\draw[->] (39.4,87)--(39.4,78);\node[anchor=west] at (41,83){$j=1$};
+\node[anchor=west] at (69,83){next[1]=0};
+\foreach \x/\c in {3/a,4/b,5/a,6/a,7/b,8/c}{\node at (24+7.7*\x,130){\c};}
+\draw[->] (47.1,104)--(47.1,114);\node[anchor=west] at (49,105){$i=3\,\to$};
+\draw[->] (85.6,104)--(85.6,114);\node[anchor=west] at (88,105){$i=8$};
+\draw[->] (47.1,144)--(47.1,135);\node[anchor=west] at (49,142){$j=1$};
+\draw[->] (69,142)--(84,142);\node[anchor=west] at (88,142){$j=6$};
+\node[anchor=west] at (113,142){next[6]=3};
+\foreach \x/\c in {6/(a,7/b),8/a,9/a,10/b,11/c,12/a,13/c}{\node at (24+7.7*\x,187){\c};}
+\draw[->] (85.6,161)--(85.6,171);\node[anchor=west] at (88,162){$i=8$};
+\draw[->] (109,162)--(121,162);\draw[->] (131.8,161)--(131.8,171);\node[anchor=west] at (134,162){$i=14$};
+\draw[->] (85.6,202)--(85.6,192);\node[anchor=west] at (88,200){$j=3$};
+\draw[->] (111,200)--(124,200);\draw[->] (131.8,202)--(131.8,192);\node[anchor=west] at (134,200){$j=9$};
+\end{tikzpicture}

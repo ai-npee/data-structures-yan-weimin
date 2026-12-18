@@ -1,0 +1,6 @@
+\begin{dsdiagram}[x=10.15bp,y=9.9bp,font=\fontsize{7.8bp}{9.25bp}\selectfont,ds/node/.append style={minimum size=9.2bp,inner sep=0pt}]{哈夫曼树构造四步。第一步，独立的 a、b、c、d 权为七、五、二、四。第二步，合并 c 和 d 得到权六的根。第三步，将 b 与权六的树合并得到权十一的根。第四步，将 a 与权十一的树合并得到权十八的总根。}
+\foreach \name/\x/\y/\label in {aa/0/0/a,ab/1.43/0/b,ac/2.86/0/c,ad/4.29/0/d,ba/6.22/0/a,bb/7.65/0/b,br/9.1/0/{},bc/8.43/-1.8/c,bd/9.8/-1.8/d,ca/.7/-4.65/a,cr/2.63/-4.65/{},cb/1.5/-6.4/b,cp/3.63/-6.4/{},cc/2.63/-8.15/c,cd/4.6/-8.15/d,dr/6.85/-4.65/{},da/5.83/-6.4/a,dq/7.85/-6.4/{},db/6.85/-8.15/b,dp/8.85/-8.15/{},dc/7.85/-9.9/c,dd/9.85/-9.9/d}{\dsnode{\name}{\x,\y}{\label}}
+\foreach \a/\b in {br/bc,br/bd,cr/cb,cr/cp,cp/cc,cp/cd,dr/da,dr/dq,dq/db,dq/dp,dp/dc,dp/dd}{\dsedge{\a}{\b}}
+\foreach \a/\w in {aa/7,ab/5,ac/2,ad/4,ba/7,bb/5,br/6,ca/7,cr/11,dr/18}{\node[anchor=south,inner sep=.5bp] at (\a.north) {\w};}
+\foreach \x/\y/\j in {2.1/-2.84/a,7.95/-2.84/b,2.1/-10.9/c,7.95/-10.9/d}{\node at (\x,\y) {（\j）};}
+\end{dsdiagram}

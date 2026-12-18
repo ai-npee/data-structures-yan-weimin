@@ -1,0 +1,46 @@
+% Physical 130; printed 122.
+\begin{dssourcepage}{122}{even}
+\begin{dscompactdisplays}
+\noindent 驱、后继信息存储下来，便于再次遍历二叉树。
+\subsection{遍历二叉树}\label{sec:ds-binary-traverse}
+\begin{dsminorhead}{遍历二叉树算法描述}
+\textbf{遍历二叉树}（traversing binary tree）是指按某条搜索路径巡访树中每个结点，使得每个结点均被访问一次，而且仅被访问一次。访问的含义很广，可以是对结点做各种处理，包括输出结点的信息，对结点进行运算和修改等。遍历二叉树是二叉树最基本的操作，也是二叉树其他各种操作的基础，遍历的实质是对二叉树进行线性化的过程，即遍历的结果是将非线性结构的树中结点排成一个线性序列。由于二叉树的每个结点都可能有两棵子树，因而需要寻找一种规律，以便使二叉树上的结点能排列在一个线性队列上，从而便于遍历。
+
+回顾二叉树的递归定义可知，二叉树是由 3 个基本单元组成：根结点、左子树和右子树。因此，若能依次遍历这三部分，便是遍历了整个二叉树。假如从 L、D、R 分别表示遍历左子树、访问根结点和遍历右子树，则可有 DLR、LDR、LRD、DRL、RDL、RLD 这 6 种遍历二叉树的方案。若限定先左后右，则只有前 3 种情况，分别称之为先（根）序遍历、中（根）序遍历和后（根）序遍历。基于二叉树的递归定义，可得下述遍历二叉树的递归算法定义。
+
+先序遍历二叉树的操作定义如下：
+
+若二叉树为空，则空操作；否则
+\begin{dsparagraphlist}
+\dssummaryitem 访问根结点；
+\dssummaryitem 先序遍历左子树；
+\dssummaryitem 先序遍历右子树。
+\end{dsparagraphlist}
+中序遍历二叉树的操作定义如下：
+
+若二叉树为空，则空操作；否则
+\begin{dsparagraphlist}
+\dssummaryitem 中序遍历左子树；
+\dssummaryitem 访问根结点；
+\dssummaryitem 中序遍历右子树。
+\end{dsparagraphlist}
+后序遍历二叉树的操作定义如下：
+
+若二叉树为空，则空操作；否则
+\begin{dsparagraphlist}
+\dssummaryitem 后序遍历左子树；
+\dssummaryitem 后序遍历右子树；
+\dssummaryitem 访问根结点。
+\end{dsparagraphlist}
+例如，图\,\ref{fig:ds-tree-expression-start} 所示的二叉树表示下述表达式
+\dsTreeMath{\mathrm{a+b*(c-d)-e/f}}
+若先序遍历此二叉树，按访问结点的先后次序将结点排列起来，可得到二叉树的先序序列为
+\begin{equation}\label{eq:ds-tree-prefix}\mathrm{-+a*b-cd/ef}\end{equation}
+类似地，中序遍历此二叉树，可得此二叉树的中序序列为
+\begin{equation}\label{eq:ds-tree-infix}\mathrm{a+b*c-d-e/f}\end{equation}
+后序遍历此二叉树，可得此二叉树的后序序列为
+\begin{equation}\label{eq:ds-tree-postfix}\mathrm{abcd-*+ef/-}\end{equation}
+从表达式来看，以上 3 个序列（\ref{eq:ds-tree-prefix}）、（\ref{eq:ds-tree-infix}）和（\ref{eq:ds-tree-postfix}）恰好为表达式的前缀表示（波兰式）、中缀表示和后缀表示（逆波兰式）。
+\end{dsminorhead}
+\end{dscompactdisplays}
+\end{dssourcepage}

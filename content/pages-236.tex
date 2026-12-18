@@ -1,0 +1,36 @@
+% Physical page 236; printed page 228.
+\dsforestturn{228}{0}
+\noindent 入口依次进行计算。
+
+假设待查找的关键字不在表中，若计算散列函数 $H(\mathrm{key})=0$，\texttt{HT[0].key} 为空，比较 1 次即确定查找失败。若 $H(\mathrm{key})=1$，\texttt{HT[1].key} 非空，则依次向后比较，直到 \texttt{HT[13].key} 为空，总共比较 13 次才能确定查找失败。类似地，对 $H(\mathrm{key})=2,3,\cdots,12$ 进行分析，可得查找失败的平均查找长度为
+\[
+\mathrm{ASL}_{\mathrm{unsucc}}=\frac1{13}(1+13+12+11+10+9+8+7+6+5+4+3+2)=7
+\]
+
+在例\,\ref{ex:ds-hash-chaining} 中，采用链地址法处理冲突时，对于图\,\ref{fig:ds-hash-chaining} 中所示的每个单链表中的第 1 个结点的关键字（如 14、68、19、20、23、11），查找成功时只需比较 1 次，而对于第 2 个结点的关键字（如 1、55、84、10），查找成功时需比较 2 次，第 3 个结点的关键字 27 需比较 3 次，第 4 个结点的关键字 79 则需比较 4 次才能查找成功。这时，查找成功时的平均查找长度为
+\[
+\mathrm{ASL}_{\mathrm{succ}}=\frac1{12}(1\cdot6+2\cdot4+3+4)=1.75
+\]
+
+采用链地址法处理冲突时，待查的关键字不在表中，若计算散列函数 $H(\mathrm{key})=0$，\texttt{HT[0]} 的指针域为空，比较 1 次即确定查找失败。若 $H(\mathrm{key})=1$，\texttt{HT[1]} 所指的单链表包括 4 个结点，所以需要比较 5 次才能确定失败。类似地，对 $H(\mathrm{key})=2,3,\cdots,12$ 进行分析，可得查找失败的平均查找长度为
+\[
+\mathrm{ASL}_{\mathrm{unsucc}}=\frac1{13}(1+5+1+3+1+1+3+2+1+1+3+2+1)=1.92
+\]
+
+容易看出，线性探测法在处理冲突的过程中易产生记录的二次聚集，使得散列地址不相同的记录又产生新的冲突；而链地址法处理冲突不会发生类似情况，因为散列地址不同的记录在不同的链表中，所以链地址法的平均查找长度小于开放地址法。另外，由于链地址法的结点空间是动态申请的，无需事先确定表的容量，因此更适用于表长不确定的情况。同时，易于实现插入和删除操作。
+\end{dsexample}
+
+通过上面的示例，可以看出，在查找概率相等的前提下，直接计算查找成功的平均查找长度可以采用以下公式
+\begin{equation}
+\mathrm{ASL}_{\mathrm{succ}}=\frac1n\sum_{i=1}^n C_i\tag{7-7}\label{eq:ds-hash-asl-success}
+\end{equation}
+\noindent 其中，$n$ 为散列表中记录的个数，$C_i$ 为成功查找第 $i$ 个记录所需的比较次数。
+
+而直接计算查找失败的平均查找长度可以采用以下公式
+\begin{equation}
+\mathrm{ASL}_{\mathrm{unsucc}}=\frac1r\sum_{i=1}^r C_i\tag{7-8}\label{eq:ds-hash-asl-fail}
+\end{equation}
+\noindent 其中，$r$ 为散列函数取值的个数，$C_i$ 为散列函数取值为 $i$ 时查找失败的比较次数。
+
+\section[小结]{小\qquad 结}\label{sec:ds-search-summary}
+查找是数据处理中经常使用的一种操作。本章主要介绍了对查找表的查找，查找表实际上仅

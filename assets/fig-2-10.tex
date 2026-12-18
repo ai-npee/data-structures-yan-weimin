@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.45bp,
+ font=\fontsize{8bp}{9bp}\selectfont,dslink/.style={-{Stealth[length=4bp,width=3bp]}}]
+\newcommand\dsMiniNode[3]{\draw (#1,0) rectangle ++(23,14);\draw (#1+12,0)--(#1+12,14);
+ \node at (#1+6,7){#2};\node at (#1+17.5,7){#3};}
+\dsMiniNode{13}{}{}
+\dsMiniNode{46}{$a_1$}{}
+\dsMiniNode{78}{$a_2$}{}
+\dsMiniNode{131}{$a_n$}{\textasciicircum}
+\dsMiniNode{176}{}{\textasciicircum}
+\draw[pattern=north east lines] (13,0) rectangle (25,14) (176,0) rectangle (188,14);
+\node[anchor=east] at (0,7){L};\draw[dslink] (0,7)--(13,7);
+\draw[dslink] (30.5,7)--(46,7);
+\draw[dslink] (63.5,7)--(78,7);
+\draw[dslink] (95.5,7)--(111,7);
+\node at (114,7){\ldots};
+\draw[dslink] (120,7)--(131,7);
+\node[anchor=east] at (163,7){L};\draw[dslink] (163,7)--(176,7);
+\node at (83,24){（a）非空表};\node at (174,24){（b）空表};
+\end{tikzpicture}

@@ -1,0 +1,39 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dslinear}[2026/12/18 linear data structures]
+\newcounter{dscase}[chapter]
+\renewcommand\thedscase{\thechapter.\arabic{dscase}}
+\newenvironment{dscase}[2]{\par\indent\refstepcounter{dscase}\label{#1}\textbf{案例\,\thedscase：#2。}\par\nobreak\ignorespaces}{\par}
+\newenvironment{dscaseresume}{\par\ignorespaces}{\par}
+\newcommand\dsmathdisplay[1]{\begin{equation*}#1\end{equation*}}
+\numberwithin{equation}{chapter}
+\renewcommand\theequation{\thechapter-\arabic{equation}}
+\newenvironment{dspreviewcolumns}{\par\noindent\begin{minipage}[t]{.60\textwidth}\setlength\parindent{2em}\dsBodyFont}{\end{minipage}\par}
+\newcommand\dsnextpreview{\end{minipage}\hfill\begin{minipage}[t]{.39\textwidth}\vspace{0pt}\centering}
+\newenvironment{dsnote}{\par\smallskip\hrule height .35bp\smallskip\noindent
+ \begin{minipage}[c]{.09\linewidth}\centering\begin{tikzpicture}[x=1bp,y=1bp]
+ \fill[black!86] (0,0) rectangle (14,13);
+ \draw[line width=2bp] (10,11)--(19,19);
+ \draw[white,line width=.35bp] (8,9)--(12,13);
+ \end{tikzpicture}\par\textbf{说明}\end{minipage}\hfill
+ \begin{minipage}[c]{.89\linewidth}\setlength\parindent{2em}\dsBodyFont}{\end{minipage}\par\smallskip\hrule height .35bp\smallskip}
+\newenvironment{dsADTSpec}{\par\begingroup\addvspace{2bp}\fontsize{8.25bp}{11.75bp}\selectfont\setlength\parindent{2.5em}\raggedright}{\par\endgroup\smallskip}
+\newcommand\dsadttitle[1]{\par\noindent\hspace{2.5em}\texttt{\bfseries #1}\par}
+\newcommand\dsadtrow[2]{\par\noindent\hspace{3.2em}\textbf{#1：}\,#2\par}
+\newcommand\dsadtop[1]{\par\noindent\hspace{4.3em}\texttt{#1}\par}
+\newcommand\dsadtpre[1]{\par\noindent\hspace{5.5em}初始条件：#1\par}
+\newcommand\dsadtpost[1]{\par\noindent\hangindent=5.5em\hangafter=1\hspace{5.5em}操作结果：#1\par}
+\newenvironment{dscompactdisplays}{\begingroup\fontsize{10.07bp}{14.85bp}\selectfont\setlength\abovedisplayskip{1.25bp}\setlength\belowdisplayskip{1.25bp}\setlength\abovedisplayshortskip{1bp}\setlength\belowdisplayshortskip{1bp}}{\par\endgroup}
+\usetikzlibrary{decorations.pathreplacing}
+\newenvironment{dsnoteresume}{\par\noindent\hrule height .35bp\smallskip\noindent\hfill\begin{minipage}{.90\linewidth}\setlength\parindent{2em}}{\end{minipage}\par\smallskip\hrule height .35bp\smallskip}
+\input{assets/fig-2-storage}
+\newcounter{dsalgstep}[dsalgorithm]
+\newenvironment{dslinearalgorithm}[2]{\par\refstepcounter{dsalgorithm}\label{#2}\indent\textbf{算法\,\thedsalgorithm\quad #1}\par\nobreak\ignorespaces}{\par}
+\newenvironment{dsalgorithmphase}[1]{\par\indent\textbf{【#1】}\par\nobreak\ignorespaces}{\par}
+\newcommand\dsalgorithmstep{\par\stepcounter{dsalgstep}\indent\dscircled{\arabic{dsalgstep}}\enspace\ignorespaces}
+\newcommand\dsLte[1]{\ensuremath{\leqslant}}
+\input{assets/fig-2-shifts}
+% The source C listings contain literal square brackets for array indexing.
+\DefineVerbatimEnvironment{dslinearcode}{Verbatim}{fontsize=\small,tabsize=4,xleftmargin=2em,commandchars=!\@\~}
+\usetikzlibrary{patterns}
+\input{assets/fig-2-chain}
+\endinput

@@ -1,0 +1,34 @@
+% Physical page 151; printed page 143.
+\dsforestturn{143}{1}
+\section{案例分析与实现}\label{sec:ds-tree-applications}
+在\,\dscheckedref{sec:ds-case-examples-tree}{5.2} 节引入的案例\,\dscheckedref{case:ds-huffman-code}{5.1} 已在\,\ref{sec:ds-huffman} 节中进行了详细的讨论，案例\,\dscheckedref{case:ds-tree-expression}{5.2} 提出了可以利用二叉树来表示表达式，本节将对案例\,\dscheckedref{case:ds-tree-expression}{5.2} 作进一步的分析，给出利用表达式构建表达式树和利用表达式树求解表达式的算法。
+\begin{dsdefinition}{案例\,\dscheckedref{case:ds-tree-expression}{5.2}：利用二叉树求解表达式的值。}\end{dsdefinition}
+\begin{dsalgdetail}{案例分析}
+对于任意一个算术表达式，都可用二叉树来表示。表达式对应的二叉树创建后，利用二叉树的遍历等操作，很容易实现表达式的求值运算。因此问题的关键就是如何创建表达式树，下面讨论由中缀表达式创建表达式树的方法。
+
+假设运算符均为双目运算符，则表达式对应的表达式树中叶子结点均为操作数，分支结点均为运算符。由于创建的表达式树需要准确的表达运算次序，因此在扫描表达式创建表达式树的过程中，当遇到运算符时不能直接创建结点，而应将其与前面的运算符进行优先级比较，根据比较的结果再进行处理。这种处理方式类似于第\,\dscheckedref{ch:ds-stack-queue}{3} 章的表达式求值算法中的运算符的比较，可以借助一个运算符栈，来暂存已经扫描到的还未处理的运算符。
+
+根据表达式树与表达式对应关系的递归定义，每两个操作数和一个运算符就可以建立一棵表达式二叉树，而该二叉树又可以作为另一个运算符结点的一棵子树。可以另外借助一个表达式树栈，来暂存已建立好的表达式树的根结点，以便其作为另一个运算符结点的子树而被引用。
+\end{dsalgdetail}
+\begin{dsalgdetail}{案例实现}
+为实现表达式树的创建算法，可以使用两个工作栈，一个称做 OPTR，用以暂存运算符；另一个称做 EXPT，用以暂存已建立好的表达式树的根结点。
+
+为了便于实现，和第\,\dscheckedref{ch:ds-stack-queue}{3} 章一样，假设每个表达式均以“\#”开始，以“\#”结束。
+\end{dsalgdetail}
+\begin{dsalgorithm}{表达式树的创建}{alg:ds-expression-tree-create}
+\begin{dsalgdetail}{算法步骤}
+\begin{dsforestcirc}
+\item 初始化 OPTR 栈和 EXPT 栈，将表达式起始符“\#”压入 OPTR 栈。
+\item 扫描表达式，读入第一个字符 ch，如果表达式没有扫描完毕至“\#”或 OPTR 的栈顶元素不为“\#”时，则循环执行以下操作：
+ \begin{dsforestbullet}
+ \item 若 ch 不是运算符，则以 ch 为根创建一棵只有根结点的二叉树，且将该树根结点压入 EXPT 栈，读入下一字符 ch；
+ \item 若 ch 是运算符，则根据 OPTR 的栈顶元素和 ch 的优先级比较结果，做不同的处理：
+  \begin{dsforestarrowlist}
+  \item 若是小于，则 ch 压入 OPTR 栈，读入下一字符 ch；
+  \item 若是大于，则弹出 OPTR 栈顶的运算符，从 EXPT 栈弹出两个表达式子树的根结点，以该运算符为根结点，以 EXPT 栈中弹出的第二个子树作为左子树，以 EXPT 栈中弹出的第一个子树作为右子树，创建一棵新二叉树，并将该树根结点压入 EXPT 栈；
+  \item 若是等于，则 OPTR 的栈顶元素是“(”且 ch 是“)”，这时弹出 OPTR 栈顶的“(”，相当于括号匹配成功，然后读入下一字符 ch。
+  \end{dsforestarrowlist}
+ \end{dsforestbullet}
+\end{dsforestcirc}
+\end{dsalgdetail}
+% Algorithm description follows on physical page 152.

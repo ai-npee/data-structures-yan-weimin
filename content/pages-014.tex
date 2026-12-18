@@ -1,0 +1,26 @@
+% Physical 014; original printed page 6.
+\begin{dssourcepage}{6}{even}
+\noindent 段，用于存放后继结点的首地址，则可得到如表\,\ref{tab:ds-linked-storage} 所示的链式存储结构。从表中可以看出，每个结点占用两个连续的存储单元，一个存放结点的信息，另一个存放后继结点的首地址。
+\begin{dstable}{链式存储结构}{tab:ds-linked-storage}
+\begin{dsgridtable}{>{\centering\arraybackslash}p{.07\linewidth}|>{\centering\arraybackslash}p{.13\linewidth}|C|C|C|>{\centering\arraybackslash}p{.20\linewidth}|>{\centering\arraybackslash}p{.20\linewidth}}
+地址 & 学号 & 姓名 & 性别 & 籍贯 & 专业 & 后继结点的首地址 \\ \hline
+0 & 060214201 & 杨阳 & 男 & 安徽 & 计算机科学与技术 & 100 \\ \hline
+50 & 060214216 & 冯子晗 & 女 & 山东 & 计算机科学与技术 & \textasciicircum \\ \hline
+100 & 060214202 & 薛林 & 男 & 福建 & 计算机科学与技术 & 150 \\ \hline
+150 & 060214215 & 王诗萌 & 女 & 吉林 & 计算机科学与技术 & 50 \\
+\end{dsgridtable}
+\end{dstable}
+为了更清楚地反映链式存储结构，可采用更直观的图示来表示，如“学生基本信息表”的链式存储结构可用如图\,\ref{fig:ds-linked-storage} 所示的方式表示。
+\begin{dsfigure}{链式存储结构示意图}{fig:ds-linked-storage}\input{assets/fig-1-5}\end{dsfigure}
+\subsection{数据类型和抽象数据类型}
+\begin{dsminorhead}{数据类型}
+\textbf{数据类型（Data Type）}是高级程序设计语言中的一个基本概念，前面提到过顺序存储结构可以借助程序设计语言的数组类型描述，链式存储结构可以借助指针类型描述，所以数据类型和数据结构的概念密切相关。
+
+一方面，在程序设计语言中，每一个数据都属于某种数据类型。类型明显或隐含地规定了数据的取值范围、存储方式以及允许进行的运算，\textbf{数据类型}是一个值的集合和定义在这个值集上的一组操作的总称。例如，C 语言中的整型变量，其值集为某个区间上的整数（区间大小依赖于不同的机器），定义在其上的操作为加、减、乘、除和取模等算术运算；而实型变量也有自己的取值范围和相应运算，比如取模运算是不能用于实型变量的。程序设计语言允许用户直接使用的数据类型由具体语言决定，数据类型反映了程序设计语言的数据描述和处理能力。C 语言除了提供整型、实型、字符型等基本类型数据外，还允许用户自定义各种类型数据，例如数组、结构体和指针等。
+\end{dsminorhead}
+\begin{dsminorhead}{抽象数据类型}
+抽象就是抽取出实际问题的本质。在计算机中使用二进制数来表示数据，在汇编语言中则可给出各种数据的十进制表示，它们是二进制数据的抽象，使用者在编程时可以直接使用，不必考虑实现细节。在高级语言中，则给出更高一级的数据抽象，出现了数据类型，如整型、实型、字符型等，可以进一步利用这些类型构造出线性表、栈、队列、树、图等复杂的抽象数据类型。
+
+\textbf{抽象数据类型（Abstract Data Type，ADT）}一般指由用户定义的、表示应用问题的数学模型，%
+\end{dsminorhead}
+\end{dssourcepage}

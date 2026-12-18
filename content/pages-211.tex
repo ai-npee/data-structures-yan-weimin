@@ -1,0 +1,24 @@
+% Physical page 211; printed page 203.
+\dsforestturn{203}{1}
+\begin{dsforeststeps}
+\dsforeststep 若 \texttt{*p} 结点为叶子结点，即 $P_L$ 和 $P_R$ 均为空树。由于删去叶子结点不破坏整棵树的结构，则只需修改其双亲结点的指针即可。
+\dssequence{\texttt{f->lchild = NULL;}}
+\dsforeststep 若 \texttt{*p} 结点只有左子树 $P_L$ 或者只有右子树 $P_R$，此时只要令 $P_L$ 或 $P_R$ 直接成为其双亲结点 \texttt{*f} 的左子树即可。
+\dssequence{\texttt{f->lchild = p->lchild;}（或 \texttt{f->lchild = p->rchild;}）}
+\dsforeststep 若 \texttt{*p} 结点的左子树和右子树均不空。从图\,\ref{fig:ds-search-bst-delete-schema}（b）可知，在删去 \texttt{*p} 结点之前，中序遍历该二叉树得到的序列为 $\{\cdots C_LC\cdots Q_LQS_LSPP_RF\cdots\}$，在删去 \texttt{*p} 之后，为保持其他元素之间的相对位置不变，可以有两种处理方法：
+\begin{dsforestcirc}
+\item 令 \texttt{*p} 的左子树为 \texttt{*f} 的左子树，而 \texttt{*p} 的右子树为 \texttt{*s} 的右子树，如图\,\ref{fig:ds-search-bst-delete-schema}（c）所示。
+\dssequence{\texttt{f->lchild = p->lchild; s->rchild = p->rchild;}}
+\item 令 \texttt{*p} 的直接前驱（或直接后继）替代 \texttt{*p}，然后再从二叉排序树中删去它的直接前驱（或直接后继）。如图\,\ref{fig:ds-search-bst-delete-schema}（d）所示，当以直接前驱 \texttt{*s} 替代 \texttt{*p} 时，由于 \texttt{*s} 只有左子树 $S_L$，则在删去 \texttt{*s} 之后，只要令 $S_L$ 为 \texttt{*s} 的双亲 \texttt{*q} 的右子树即可。
+\end{dsforestcirc}
+\end{dsforeststeps}
+\begin{dsfigure}{在二叉排序树中删除 \texttt{*p}}{fig:ds-search-bst-delete-schema}
+\input{assets/search/fig-7-09}
+\end{dsfigure}
+\dssequence{\texttt{p->data = s->data; q->rchild = s->lchild;}}
+显然，前一种处理方法可能增加树的深度，而后一种方法是以被删结点左子树中关键字最大的结点替代被删结点，然后从左子树中删除这个结点。此结点一定没有右子树（否则它就不是左子树中关键字最大的结点），这样不会增加树的高度，所以常采用这种处理方案。下面的算法描述即采用这种方案。
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+void DeleteBST(BSTree &T,KeyType key)
+\end{dsforestcode}

@@ -1,0 +1,32 @@
+% Physical page 258; printed page 250.
+\dsforestturn{250}{0}
+首先给出堆的定义。
+
+$n$ 个元素的序列 $\{k_1,k_2,\cdots,k_n\}$ 称之为堆，当且仅当满足以下条件时：
+\[
+\text{（1）}k_i\geq k_{2i}\text{ 且 }k_i\geq k_{2i+1}
+\qquad\text{或（2）}k_i\leq k_{2i}\text{ 且 }k_i\leq k_{2i+1}
+\qquad (1\leq i\leq\lfloor n/2\rfloor)
+\]
+若将和此序列对应的一维数组（即以一维数组做此序列的存储结构）看成是一个完全二叉树，则堆实质上是满足如下性质的完全二叉树：树中所有非终端结点的值均不大于（或不小于）其左、右孩子结点的值。
+
+例如，关键字序列 $\{96,83,27,38,11,09\}$ 和 $\{12,36,24,85,47,30,53,91\}$ 分别满足条件（1）和条件（2），故它们均为堆，对应的完全二叉树分别如图\,\ref{fig:ds-sort-heap-examples}（a）和（b）所示。显然，在这两种堆中，堆顶元素（或完全二叉树的根）必为序列中 $n$ 个元素的最大值（或最小值），分别称之为大根堆和小根堆。
+\begin{dsfigure}{堆的示例}{fig:ds-sort-heap-examples}
+\input{assets/sort/fig-8-09}
+\end{dsfigure}
+堆排序利用了大根堆（或小根堆）堆顶记录的关键字最大（或最小）这一特征，使得当前无序的序列中选择关键字最大（或最小）的记录变得简单。下面讨论用大根堆进行排序，堆排序的步骤如下。
+\begin{dsforestcirc}
+\item 按堆的定义将待排序序列 \texttt{r[1..n]} 调整为大根堆（这个过程称为建初堆），交换 \texttt{r[1]} 和 \texttt{r[n]}，则 \texttt{r[n]} 为关键字最大的记录。
+\item 将 \texttt{r[1..n-1]} 重新调整为堆，交换 \texttt{r[1]} 和 \texttt{r[n-1]}，则 \texttt{r[n-1]} 为关键字次大的记录。
+\item 循环 $n-1$ 次，直到交换了 \texttt{r[1]} 和 \texttt{r[2]} 为止，得到了一个非递减的有序序列 \texttt{r[1..n]}。
+\end{dsforestcirc}
+同样，可以通过构造小根堆得到一个非递增的有序序列。
+
+由此，实现堆排序需要解决如下两个问题。
+\begin{dsforeststeps}
+\dsforeststep \textbf{建初堆}：如何将一个无序序列建成一个堆？
+\dsforeststep \textbf{调整堆}：去掉堆顶元素，在堆顶元素改变之后，如何调整剩余元素成为一个新的堆？
+\end{dsforeststeps}
+因为建初堆要用到调整堆的操作，所以下面先讨论调整堆的实现。
+\begin{dsminorhead}{调整堆}\end{dsminorhead}
+先看一个例子，图\,\dscheckedref{fig:ds-sort-heap-adjust}{8.10}（a）是个堆，将堆顶元素 97 和堆中最后一个元素 38 交换后，如图\,\dscheckedref{fig:ds-sort-heap-adjust}{8.10}（b）所示。由于此时除根结点外，其余结点均满足堆的性质，由此仅需自上至下进行一条路径上的结点调整即可。首先以堆顶元素 38 和其左、右子树根结点的值进行比较，由于左子树根结点的值大于右子树根结点的值且大于根结点的值，则将 38 和 76 交换；由于 38 替代了 76 之后破坏了左子树的“堆”，则需进行和上述相同的调整，直至叶子结点，调整后的状态如图\,\dscheckedref{fig:ds-sort-heap-adjust}{8.10}（c）所示。重复上述过程，将堆顶元素 76 和堆中最后一个元素 27 交换且调整，得到如图\,\dscheckedref{fig:ds-sort-heap-adjust}{8.10}（d）所示新的堆。

@@ -1,0 +1,41 @@
+% Physical 091; printed 83.
+\begin{dssourcepage}{83}{odd}
+\begin{dsSummaryTableContinuation}
+\begin{dsgridtable}{p{80bp}|T|T}
+\dsStackCompareHeader\\ \hline
+\multirow{2}{80bp}{\centering 存储结构} & 顺序存储：\par 存储空间预先分配，可能会导致空间闲置或栈满溢出现象；数据元素个数不能自由扩充 & 顺序存储（常设计成循环队列形式）：\par 存储空间预先分配，可能会导致空间闲置或队满溢出现象；数据元素个数不能自由扩充\\ \cline{2-3}
+ & 链式存储：\par 动态分配，不会出现闲置或栈满溢出现象；数据元素个数可以自由扩充 & 链式存储：\par 动态分配，不会出现闲置或队满溢出现象；数据元素个数可以自由扩充\\ \hline
+\centering\arraybackslash 运算规则 & 插入和删除在表的一端（栈顶）完成，后进先出 & 插入运算在表的一端（队尾）进行，删除运算在表的另一端（队头），先进先出\\
+\end{dsgridtable}
+\end{dsSummaryTableContinuation}
+\begin{dsparagraphlist}
+\setcounter{dsparagraphitem}{3}
+\dssummaryitem 栈有一个重要应用是在程序设计语言中实现递归。递归是程序设计中最为重要的方法之一，递归程序结构清晰，形式简洁。但递归程序在执行时需要系统提供隐式的工作栈来保存调用过程中的参数、局部变量和返回地址，因此递归程序占用内存空间较多，运行效率较低。
+\end{dsparagraphlist}
+学习完本章后，要求掌握栈和队列的特点，熟练掌握栈的顺序栈和链栈的进栈和出栈算法，循环队列和链队列的进队和出队算法。要求能够灵活运用栈和队列设计解决实际应用问题，掌握表达式求值算法，深刻理解递归算法执行过程中栈的状态变化过程，便于更好地使用递归算法。
+\begin{dsexercises}
+\begin{dsexercise}{ex:ds-stack-queue-mcq}\textbf{选择题}
+\begin{dsmcq}{若让元素 1，2，3，4，5 依次进栈，则出栈次序不可能出现\dsemptychoice 的情况。}
+\dschoicepair{5，4，3，2，1}{2，1，5，4，3}
+\dschoicepair{4，3，1，2，5}{2，3，5，4，1}
+\end{dsmcq}
+\begin{dsmcq}{若已知一个栈的入栈序列是 $1,2,3,\cdots,n$，其输出序列为 $p_1,p_2,p_3,\cdots,p_n$，若 $p_1=n$，则 $p_i$ 为\dsemptychoice。}
+\dschoicepair{$i$}{$n-i$}
+\dschoicepair{$n-i+1$}{不确定}
+\end{dsmcq}
+\begin{dsmcq}{数组 Q[$n$]用来表示一个循环队列，$f$ 为当前队列头元素的前一位置，$r$ 为队尾元素的位置，假定队列中元素的个数小于 $n$，计算队列中元素个数的公式为\dsemptychoice。}
+\dschoicepair{$r-f$}{$(n+f-r)\%n$}
+\dschoicepair{$n+r-f$}{$(n+r-f)\%n$}
+\end{dsmcq}
+\begin{dsmcq}{链式栈结点为（data，link），top 指向栈顶，若想摘除栈顶结点，并将删除结点的值保存到 x 中，则应执行操作\dsemptychoice。}
+\dschoicepair{\texttt{x=top->data;top=top->link;}}{\texttt{top=top->link;x=top->link;}}
+\dschoicepair{\texttt{x=top;top=top->link;}}{\texttt{x=top->link;}}
+\end{dsmcq}
+\begin{dsmcq}{设有一个递归算法如下：}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+int fact(int n)
+\end{dscode}
+\end{dsmcq}
+\end{dsexercise}
+\end{dsexercises}
+\end{dssourcepage}

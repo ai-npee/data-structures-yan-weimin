@@ -1,0 +1,29 @@
+% Physical page 219; printed page 211.
+\dsforestturn{211}{1}
+\noindent 个数）。
+
+从上述定义可以看出，对任一关键字 $K_i$ 而言，$P_{i-1}$ 相当于指向其“左子树”，$P_i$ 相当于指向其“右子树”。
+
+B-树具有平衡、有序、多路的特点，图\,\ref{fig:ds-search-btree-order-four} 所示为一棵 4 阶的 B-树，能很好地说明其特点。
+\begin{dsfigure}{一棵 4 阶的 B-树}{fig:ds-search-btree-order-four}
+\input{assets/search/fig-7-22}
+\end{dsfigure}
+\begin{dsforeststeps}
+\dsforeststep 所有叶子结点均在同一层次，这体现出其平衡的特点。
+\dsforeststep 树中每个结点中的关键字都是有序的，且关键字 $K_i$ “左子树”中的关键字均小于 $K_i$，而其“右子树”中的关键字均大于 $K_i$，这体现出其有序的特点。
+\dsforeststep 除叶子结点外，有的结点中有一个关键字，两棵子树，有的结点中有两个关键字，三棵子树，这种 4 阶的 B-树最多有三个关键字，四棵子树，这体现出其多路的特点。
+\end{dsforeststeps}
+在具体实现时，为记录其双亲结点，B-树结点的存储结构通常增加一个 parent 指针，指向其双亲结点，存储结构示意图如图\,\ref{fig:ds-search-btree-storage} 所示。
+\begin{dsfigure}{B-树结点的存储结构}{fig:ds-search-btree-storage}
+\input{assets/search/fig-7-23}
+\end{dsfigure}
+\begin{dsminorhead}{B-树的查找}\end{dsminorhead}
+由 B-树的定义可知，在 B-树上进行查找的过程和二叉排序树的查找类似。
+
+例如，在图\,\ref{fig:ds-search-btree-order-four} 所示的 B-树上查找关键字 47 的过程如下：首先从根开始，根据根结点指针 t 找到 \texttt{*a} 结点，因 \texttt{*a} 结点中只有一个关键字，且 $47>35$，若查找的记录存在，则必在指针 $P_1$ 所指的子树内，顺指针找到 \texttt{*c} 结点，该结点有两个关键字（43 和 78），而 $43<47<78$，若查找的记录存在，则必在指针 $P_1$ 所指的子树中。同样，顺指针找到 \texttt{*g} 结点，在该结点中顺序查找，找到关键字 47，由此，查找成功。
+
+查找不成功的过程也类似，例如，在同一棵树中查找 23。从根开始，因为 $23<35$，则顺该结点中指针 $P_0$ 找到 \texttt{*b} 结点，又因为 \texttt{*b} 结点中只有一个关键字 18，且 $23>18$，所以顺结点中第二个指针 $P_1$ 找到 \texttt{*e} 结点。同理，因为 $23<27$，则顺指针往下找，此时因指针所指为叶子结点，说明此棵 B-树中不存在关键字 23，查找因失败而告终。
+
+由此可见，在 B-树上进行查找的过程是一个顺指针查找结点，和在结点的关键字中查找交叉进行的过程。
+
+由于 B-树主要用做文件的索引，因此它的查找涉及外存的存取，在此略去外存的读写，只做

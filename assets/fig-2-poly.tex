@@ -1,0 +1,8 @@
+\newcommand\dspolynode[5]{\draw (#1,#2) rectangle ++(30,13);
+ \draw (#1+10,#2)--(#1+10,#2+13) (#1+20,#2)--(#1+20,#2+13);
+ \node at (#1+5,#2+6.5){#3};\node at (#1+15,#2+6.5){#4};
+ \ifnum#5=1\node at (#1+25,#2+6.5){\textasciicircum};\else\fill (#1+25,#2+6.5) circle[radius=1.4bp];\fi}
+\newcommand\dspolyhead[1]{\draw[pattern=north east lines] (0,#1) rectangle ++(10,13);
+ \draw (10,#1) rectangle ++(20,13);\draw (20,#1)--(20,#1+13);
+ \node at (15,#1+6.5){$-1$};\fill (25,#1+6.5) circle[radius=1.4bp];}
+\endinput

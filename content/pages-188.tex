@@ -1,0 +1,50 @@
+% Physical page 188; printed page 180.
+\dsforestturn{180}{0}
+\fontsize{9.9bp}{14.2bp}\selectfont
+\begin{equation*}e(i)=\mathrm{ve}(j)\end{equation*}
+\dsforeststep 活动 $a_i=\langle v_j,v_k\rangle$ 的最晚开始时间 $l(i)$
+
+活动 $a_i$ 的开始时间需保证不延误事件 $v_k$ 的最迟发生时间。所以活动 $a_i$ 的最晚开始时间 $l(i)$ 等于事件 $v_k$ 的最迟发生时间 $\mathrm{vl}(k)$ 减去活动 $a_i$ 的持续时间 $w_{j,k}$，即：
+\begin{equation*}l(i)=\mathrm{vl}(k)-w_{j,k}\end{equation*}
+\end{dsforeststeps}
+\fontsize{9.9bp}{14.2bp}\selectfont
+显然，对于关键活动而言，$e(i)=l(i)$。对于非关键活动，$l(i)-e(i)$ 的值是该工程的期限余量，在此范围内的适度延误不会影响整个工程的工期。
+
+一个活动 $a_i$ 的最迟开始时间 $l(i)$ 和其最早开始时间 $e(i)$ 的差值 $l(i)-e(i)$ 是该活动完成的时间余量。它是在不增加完成整个工程所需的总时间的情况下，活动 $a_i$ 可以拖延的时间。当一活动的时间余量为零时，说明该活动必须如期完成，否则就会拖延整个工程的进度。所以称 $l(i)-e(i)=0$，即 $l(i)=e(i)$ 时的活动 $a_i$ 是关键活动。
+\begin{dsminorhead}{关键路径求解的过程}\end{dsminorhead}
+\begin{dsforeststeps}
+\dsforeststep 对图中顶点进行排序，在排序过程中按拓扑序列求出每个事件的最早发生时间 $\mathrm{ve}(i)$。
+\dsforeststep 按逆拓扑序列求出每个事件的最迟发生时间 $\mathrm{vl}(i)$。
+\dsforeststep 求出每个活动 $a_i$ 的最早开始时间 $e(i)$。
+\dsforeststep 求出每个活动 $a_i$ 的最晚开始时间 $l(i)$。
+\dsforeststep 找出 $e(i)=l(i)$ 的活动 $a_i$，即为关键活动。由关键活动形成的由源点到汇点的每一条路径就是关键路径，关键路径有可能不止一条。
+\end{dsforeststeps}
+\begin{dsexample}{ex:ds-graph-criticalpath}
+对图\,\ref{fig:ds-aoe-network} 所示的 AOE-网，计算关键路径。
+
+计算过程如下。
+\begin{dsforeststeps}
+\dsforeststep 计算各顶点事件 $v_i$ 的最早发生时间 $\mathrm{ve}(i)$。
+\begin{dsgraphcalc}
+\dsgraphcalcrow{\mathrm{ve}(0)=0}
+\dsgraphcalcrow{\mathrm{ve}(1)=\operatorname{Max}\{\mathrm{ve}(0)+w_{0,1}\}=6}
+\dsgraphcalcrow{\mathrm{ve}(2)=\operatorname{Max}\{\mathrm{ve}(0)+w_{0,2}\}=4}
+\dsgraphcalcrow{\mathrm{ve}(3)=\operatorname{Max}\{\mathrm{ve}(0)+w_{0,3}\}=5}
+\dsgraphcalcrow{\mathrm{ve}(4)=\operatorname{Max}\{\mathrm{ve}(1)+w_{1,4},\ \mathrm{ve}(2)+w_{2,4}\}=7}
+\dsgraphcalcrow{\mathrm{ve}(5)=\operatorname{Max}\{\mathrm{ve}(3)+w_{3,5}\}=7}
+\dsgraphcalcrow{\mathrm{ve}(6)=\operatorname{Max}\{\mathrm{ve}(4)+w_{4,6}\}=16}
+\dsgraphcalcrow{\mathrm{ve}(7)=\operatorname{Max}\{\mathrm{ve}(4)+w_{4,7},\ \mathrm{ve}(5)+w_{5,7}\}=14}
+\dsgraphcalcrow{\mathrm{ve}(8)=\operatorname{Max}\{\mathrm{ve}(6)+w_{6,8},\ \mathrm{ve}(7)+w_{7,8}\}=18}
+\end{dsgraphcalc}
+\dsforeststep 计算各顶点事件 $v_i$ 的最迟发生时间 $\mathrm{vl}(i)$。
+\begin{dsgraphcalc}
+\dsgraphcalcrow{\mathrm{vl}(8)=\mathrm{ve}(8)=18}
+\dsgraphcalcrow{\mathrm{vl}(7)=\operatorname{Min}\{\mathrm{vl}(8)-w_{7,8}\}=14}
+\dsgraphcalcrow{\mathrm{vl}(6)=\operatorname{Min}\{\mathrm{vl}(8)-w_{6,8}\}=16}
+\dsgraphcalcrow{\mathrm{vl}(5)=\operatorname{Min}\{\mathrm{vl}(7)-w_{5,7}\}=10}
+\dsgraphcalcrow{\mathrm{vl}(4)=\operatorname{Min}\{\mathrm{vl}(6)-w_{4,6},\ \mathrm{vl}(7)-w_{4,7}\}=7}
+\dsgraphcalcrow{\mathrm{vl}(3)=\operatorname{Min}\{\mathrm{vl}(5)-w_{3,5}\}=8}
+\dsgraphcalcrow{\mathrm{vl}(2)=\operatorname{Min}\{\mathrm{vl}(4)-w_{2,4}\}=6}
+\dsgraphcalcrow{\mathrm{vl}(1)=\operatorname{Min}\{\mathrm{vl}(4)-w_{1,4}\}=6}
+\dsgraphcalcrow{\mathrm{vl}(0)=\operatorname{Min}\{\mathrm{vl}(1)-w_{0,1},\ \mathrm{vl}(2)-w_{0,2},\ \mathrm{vl}(3)-w_{0,3}\}=0}
+\end{dsgraphcalc}

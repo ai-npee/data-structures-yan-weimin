@@ -1,0 +1,47 @@
+% Physical 077; printed 69.
+\begin{dssourcepage}{69}{odd}
+\dsSectionOpenGap
+\section{队列的表示和操作的实现}\label{sec:ds-queue-representation}
+\dsChapterOpeningSubsectionGap
+\subsection{队列的类型定义}\label{sec:ds-adt-queue}
+队列的操作与栈的操作类似，不同的是，删除是在表的头部（即队头）进行。
+
+下面给出队列的抽象数据类型定义：
+\begin{dsQueueADTSpec}
+\dsadttitle{ADT Queue \{}
+\dsadtrow{数据对象}{$D=\{a_i\mid a_i\in\mathtt{ElemSet},i=1,2,\cdots,n,n\geqslant0\}$}
+\dsadtrow{数据关系}{$R=\{\langle a_{i-1},a_i\rangle\mid a_{i-1},a_i\in D,i=2,\cdots,n\}$}
+\dsadtrelationnote{约定其中 $a_1$ 端为队列头，$a_n$ 端为队列尾。}
+\dsadtrow{基本操作}{}
+\dsadtop{InitQueue(\&Q)}
+\dsadtpost{构造一个空队列 Q。}
+\dsadtop{DestroyQueue(\&Q)}
+\dsadtpre{队列 Q 已存在。}
+\dsadtpost{队列 Q 被销毁，不再存在。}
+\dsadtop{ClearQueue(\&Q)}
+\dsadtpre{队列 Q 已存在。}
+\dsadtpost{将 Q 清为空队列。}
+\dsadtop{QueueEmpty(Q)}
+\dsadtpre{队列 Q 已存在。}
+\dsadtpost{若 Q 为空队列，则返回 true，否则返回 false。}
+\dsadtop{QueueLength(Q)}
+\dsadtpre{队列 Q 已存在。}
+\dsadtpost{返回 Q 的元素个数，即队列的长度。}
+\dsadtop{GetHead(Q)}
+\dsadtpre{Q 为非空队列。}
+\dsadtpost{返回 Q 的队头元素。}
+\dsadtop{EnQueue(\&Q,e)}
+\dsadtpre{队列 Q 已存在。}
+\dsadtpost{插入元素 e 为 Q 的新的队尾元素。}
+\dsadtop{DeQueue(\&Q,\&e)}
+\dsadtpre{Q 为非空队列。}
+\dsadtpost{删除 Q 的队头元素，并用 e 返回其值。}
+\dsadtop{QueueTraverse(Q)}
+\dsadtpre{Q 已存在且非空。}
+\dsadtpost{从队头到队尾，依次对 Q 的每个数据元素访问。}
+\dsadttitle{\}ADT Queue}
+\end{dsQueueADTSpec}
+和栈类似，在本书后面内容中引用的队列都是如上定义的队列类型，队列的数据元素类型在应用程序内定义。
+\subsection{循环队列——队列的顺序表示和实现}\label{sec:ds-circular-queue}
+队列也有两种存储表示，顺序表示和链式表示。
+\end{dssourcepage}

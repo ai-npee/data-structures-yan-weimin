@@ -1,0 +1,22 @@
+% Physical 102; printed 94.
+\begin{dssourcepage}{94}{even}
+\noindent 法可以在 $O(n+m)$ 的时间数量级上完成串的模式匹配操作。其改进在于：每当一趟匹配过程中出现字符比较不等时，不需回溯 $i$ 指针，而是利用已经得到的“部分匹配”的结果将模式向右“滑动”尽可能远的一段距离后，继续进行比较。下面先从具体例子看起。
+
+回顾图\,\ref{fig:ds-string-bf} 中的匹配过程示例，在第三趟的匹配中，当 $i=7,j=5$ 字符比较不等时，又从 $i=4$、$j=1$ 重新开始比较。然后，经仔细观察可发现，$i=4$ 和 $j=1$，$i=5$ 和 $j=1$，以及 $i=6$ 和 $j=1$ 这 3 次比较都是不必进行的。因为从第三趟部分匹配的结果就可得出，主串中第 4 个、第 5 个和第 6 个字符必然是“b”、“c”和“a”（即模式串中第 2 个、第 3 个和第 4 个字符）。因为模式中的第一个字符是“a”，因此它无需再和这 3 个字符进行比较，而仅需将模式向右滑动 3 个字符的位置继续进行 $i=7,j=2$ 时的字符比较即可。同理，在第一趟匹配中出现字符不等时，仅需将模式向右移动两个字符的位置继续进行 $i=3$、$j=1$ 时的字符比较。由此，在整个匹配的过程中，$i$ 指针没有回溯，如图\,\ref{fig:ds-string-kmp-first} 所示。
+\begin{dsfigure}{KMP 算法的匹配过程}{fig:ds-string-kmp-first}\input{assets/fig-4-5}\end{dsfigure}
+现在讨论一般情况。假设主串为 \dsStringQuote{s_1s_2\cdots s_n}，模式串为 \dsStringQuote{t_1t_2\cdots t_m}，从上例的分析可知，为了实现改进算法，需要解决下述问题：当匹配过程中产生“失配”（即 $s_i\ne t_j$）时，模式串“向右滑动”可行的距离多远，换句话说，当主串中第 $i$ 个字符与模式中第 $j$ 个字符“失配”（即比较不等）时，主串中第 $i$ 个字符（$i$ 指针不回溯）应与模式中哪个字符再比较？
+
+假设此时应与模式中第 $k$（$k<j$）个字符继续比较，则模式中前 $k-1$ 个字符的子串必须满足下列关系式\eqref{eq:ds-kmp-prefix-text}，且不可能存在 $k'>k$ 满足下列关系式\eqref{eq:ds-kmp-prefix-text}
+\begin{equation}\label{eq:ds-kmp-prefix-text}
+\dsStringQuote{t_1t_2\cdots t_{k-1}}=\dsStringQuote{s_{i-k+1}s_{i-k+2}\cdots s_{i-1}}
+\end{equation}
+而已经得到的“部分匹配”的结果是
+\begin{equation}\label{eq:ds-kmp-suffix-text}
+\dsStringQuote{t_{j-k+1}t_{j-k+2}\cdots t_{j-1}}=\dsStringQuote{s_{i-k+1}s_{i-k+2}\cdots s_{i-1}}
+\end{equation}
+由式\eqref{eq:ds-kmp-prefix-text}和式\eqref{eq:ds-kmp-suffix-text}推得下列等式
+\begin{equation}\label{eq:ds-kmp-prefix-suffix}
+\dsStringQuote{t_1t_2\cdots t_{k-1}}=\dsStringQuote{t_{j-k+1}t_{j-k+2}\cdots t_{j-1}}
+\end{equation}
+反之，若模式串中存在满足式\eqref{eq:ds-kmp-prefix-suffix}的两个子串，则当匹配过程中，主串中第 $i$ 个字符与模式中第 $j$ 个字符比较不等时，仅需将模式向右滑动至模式中第 $k$ 个字符和主串中第 $i$ 个字符对齐，此时，模式中头 $k-1$ 个字符的子串 \dsStringQuote{t_1t_2\cdots t_{k-1}} 必定与主串中第 $i$ 个字符之前长度为 $k-1$ 的子串 \dsStringQuote{s_{i-k+1}s_{i-k+2}\cdots s_{i-1}} 相等，由此，匹配仅需从模式中第 $k$ 个字符与主串中第 $i$ 个字符开始，依次向后进行比较。
+\end{dssourcepage}

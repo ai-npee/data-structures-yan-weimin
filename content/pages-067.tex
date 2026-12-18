@@ -1,0 +1,58 @@
+% Physical 067; printed 59.
+\begin{dssourcepage}{59}{odd}
+\begin{dsminorhead}{入栈}
+入栈操作是指在栈顶插入一个新的元素。
+\begin{dslinearalgorithm}{顺序栈的入栈}{alg:ds-seqstack-push}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 判断栈是否满，若满则返回 ERROR。
+\dsalgorithmstep 将新元素压入栈顶，栈顶指针加 1。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+Status Push(SqStack &S, SElemType e)
+{//插入元素e为新的栈顶元素
+  if(S.top-S.base==S.stacksize) return ERROR;   //栈满
+  *S.top++=e;                                  //元素e压入栈顶，栈顶指针加1
+  return OK;
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\begin{dsminorhead}{出栈}
+出栈操作是将栈顶元素删除。
+\begin{dslinearalgorithm}{顺序栈的出栈}{alg:ds-seqstack-pop}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 判断栈是否空，若空则返回 ERROR。
+\dsalgorithmstep 栈顶指针减 1，栈顶元素出栈。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+Status Pop(SqStack &S,SElemType &e)
+{删除S的栈顶元素，用e返回其值
+  if(S.top==S.base) return ERROR;      //栈空
+  e=*--S.top;                          //栈顶指针减1，将栈顶元素赋给e
+  return OK;
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\begin{dsminorhead}{取栈顶元素}
+当栈非空时，此操作返回当前栈顶元素的值，栈顶指针保持不变。
+\begin{dslinearalgorithm}{取顺序栈的栈顶元素}{alg:ds-seqstack-gettop}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+SElemType GetTop(SqStack S)
+{//返回S的栈顶元素，不修改栈顶指针
+  if(S.top!=S.base)           //栈非空
+    return *(S.top-1);        //返回栈顶元素的值，栈顶指针不变
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+由于顺序栈和顺序表一样，受到最大空间容量的限制，虽然可以在“满员”时重新分配空间扩大容量，但工作量较大，应该尽量避免。因此在应用程序无法预先估计栈可能达到的最大容量时，还是应该使用下面介绍的链栈。
+\subsection{链栈的表示和实现}\label{sec:ds-linked-stack}
+链栈是指采用链式存储结构实现的栈。通常链栈用单链表来表示，如图\,\dsref{fig:ds-link-stack}{3.4} 所示。链栈的结
+\end{dssourcepage}

@@ -1,0 +1,40 @@
+% Physical page 275; printed page 267.
+\dsforestturn{267}{1}
+\noindent 案的外存读/写次数为 386。显然，这不是最佳方案。正确的做法是，当初始归并段的数目不足时，需附加长度为零的“虚段”，按照哈夫曼树构成的原则，权为零的叶子应离树根最远，因此，这个只有 8 个初始归并段的归并树应如图\,\ref{fig:ds-sort-opt8} 所示。
+\par\noindent\begin{minipage}[t]{.475\linewidth}\vspace{0pt}
+\begin{dsfigure}{3-路平衡归并的最佳归并树图}{fig:ds-sort-opt9}
+\input{assets/sort/fig-8-22}
+\end{dsfigure}
+\end{minipage}\hfill
+\begin{minipage}[t]{.475\linewidth}\vspace{0pt}
+\begin{dsfigure}{8 个归并段的最佳归并树}{fig:ds-sort-opt8}
+\input{assets/sort/fig-8-23}
+\end{dsfigure}
+\end{minipage}\par
+那么，如何判断附加虚段的数目？当 3 叉树中只有度为 3 或 0 的结点时，必有 $n_3=(n_0-1)/2$，其中，$n_3$ 是度为 3 的结点数，$n_0$ 是度为 0 的结点数。由于 $n_3$ 必为整数，则 $(n_0-1)\ \mathrm{MOD}\ 2=0$。也就是说，对 3-路归并而言，只有当初始归并段的个数为偶数时，才需加 1 个虚段。
+
+一般情况下，对 $k$-路归并而言，容易推算得到，若 $(m-1)\ \mathrm{MOD}\ (k-1)=0$，则不需加虚段，否则需附加 $k-(m-1)\ \mathrm{MOD}\ (k-1)$ 个虚段。换句话说，第一次归并为 $(m-1)\ \mathrm{MOD}\ (k-1)+1$ 路归并。
+
+若按最佳归并树的归并方案进行磁盘归并排序，需在内存建立一张载有归并段的长度和它在磁盘上的物理位置的索引表。
+\section[小结]{小\qquad 结}\label{sec:ds-sort-summary}
+本章介绍了内部排序和外部排序的方法，内部排序是外部排序的基础，必须通过内部排序产生初始归并段之后，才能进行外部排序。
+
+对于内部排序，总计介绍了 5 类 9 种较常用的排序方法，下面从时间复杂度、空间复杂度和稳定性几个方面对这些内部排序方法做比较，结果如表\,\ref{tab:ds-sort-all-methods} 所示。
+\begin{dstable}{各种内部排序方法的比较}{tab:ds-sort-all-methods}
+{\renewcommand\arraystretch{1.06}\fontsize{8.65bp}{10.4bp}\selectfont
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{72bp}|*{3}{>{\centering\arraybackslash}X|}>{\centering\arraybackslash}X|>{\centering\arraybackslash}X}
+\hline
+&\multicolumn{3}{c|}{时间复杂度}&&\\\cline{2-4}
+排序方法&最好情况&最坏情况&平均情况&空间复杂度&稳定性\\\hline
+直接插入排序&$O(n)$&$O(n^2)$&$O(n^2)$&$O(1)$&稳定\\\hline
+折半插入排序&$O(n\log_2 n)$&$O(n^2)$&$O(n^2)$&$O(1)$&稳定\\\hline
+希尔排序&&&$O(n^{1.3})$&$O(1)$&不稳定\\\hline
+冒泡排序&$O(n)$&$O(n^2)$&$O(n^2)$&$O(1)$&稳定\\\hline
+简单选择排序&$O(n^2)$&$O(n^2)$&$O(n^2)$&$O(1)$&稳定\\\hline
+快速排序&$O(n\log_2 n)$&$O(n^2)$&$O(n\log_2 n)$&$O(\log_2 n)$&不稳定\\\hline
+堆排序&$O(n\log_2 n)$&$O(n\log_2 n)$&$O(n\log_2 n)$&$O(1)$&不稳定\\\hline
+归并排序&$O(n\log_2 n)$&$O(n\log_2 n)$&$O(n\log_2 n)$&$O(n)$&稳定\\\hline
+基数排序&$O(d(n+rd))$&$O(d(n+rd))$&$O(d(n+rd))$&$O(n+rd)$&稳定\\\hline
+\end{tabularx}}
+\end{dstable}
+从表\,\ref{tab:ds-sort-all-methods} 的时间复杂度的平均情况来看，直接插入排序、折半插入排序、冒泡排序和简单选择排序的速度较慢，而其他排序方法的速度较快。从算法实现的角度来看，速度较慢的算法实现

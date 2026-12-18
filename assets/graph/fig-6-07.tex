@@ -1,0 +1,10 @@
+\begin{dsgraphpic}[x=9.5bp,y=9bp]{由 SNS 社区把上部混杂人群分成下方三个各具特征的小群组；按原图构图以矢量头像示意。}
+\tikzset{head/.pic={\path[fill=black!78] (0,.22) circle[radius=.135];\path[fill=black!78] (-.23,-.13) .. controls (-.225,.1) and (-.19,.1) .. (0,.1) .. controls (.15,.1) and (.205,.1) .. (.23,-.13) -- cycle;}}
+\fill[gray!14] (0,0) ellipse[x radius=2,y radius=.72];
+\draw[gray!65] (0,0) ellipse[x radius=2,y radius=.72];
+\draw[gray!65] (-1.93,-.23) -- (-.48,-2.85) arc[start angle=180,end angle=360,x radius=.48,y radius=.17] -- (1.93,-.23);
+\foreach \x/\y in {-.95/.42,-.53/.18,-.1/.52,.34/.21,.82/.52,-.78/-.2,-.24/-.28,.24/-.19,.68/-.13,-.06/-.65,.4/-.51,-1.14/.05,1.15/.08}{\pic at (\x,\y) {head};}
+\node[font=\bfseries\small] at (0,-1.49) {SNS社区};
+\draw[ds/link,gray!76,line width=2.1bp] (0,-3.13) -- (0,-3.72);
+\foreach \x/\y in {-1.72/-3.42,-1.19/-3.36,-1.42/-3.84,1.13/-3.48,1.65/-3.49,1.39/-3.92,-.32/-4.45,.31/-4.43,0/-4.85}{\pic at (\x,\y) {head};}
+\end{dsgraphpic}

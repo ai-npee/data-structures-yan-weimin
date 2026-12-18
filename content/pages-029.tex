@@ -1,0 +1,33 @@
+% Physical 029; printed 21.
+\begin{dssourcepage}{21}{odd}
+那么，如何利用链式存储结构表示由式\eqref{eq:ds-sparse-list} 定义的多项式，并实现多项式的相关运算呢？本章\dsref{sec:linear-list-case-implementation}{2.8} 节将给出详细的介绍。
+\begin{dscase}{case:linear-catalog}{图书信息管理系统}
+出版社有一些图书数据保存在一个文本文件 book.txt 中，为简单起见，在此假设每种图书只包括三部分信息：ISBN（书号）、书名和价格，文件中的部分数据如图\,\ref{fig:ds-book-data} 所示。现要求实现一个图书信息管理系统，包括以下 6 个具体功能。
+\begin{dsparagraphlist}
+\dssummaryitem 查找：根据指定的 ISBN 或书名查找相应图书的有关信息，并返回该图书在表中的位置序号。
+\dssummaryitem 插入：插入一种新的图书信息。
+\dssummaryitem 删除：删除一种图书信息。
+\dssummaryitem 修改：根据指定的 ISBN，修改该图书的价格。
+\dssummaryitem 排序：将图书按照价格由低到高进行排序。
+\dssummaryitem 计数：统计图书表中的图书数量。
+\end{dsparagraphlist}
+\begin{dspreviewcolumns}
+要实现上述功能，与以上案例中的多项式一样，我们首先根据图书表的特点将其抽象成一个线性表，每本图书作为线性表中的一个元素，然后可以采用适当的存储结构来表示该线性表，在此基础上设计完成有关的功能算法。具体采取哪种存储结构，可以根据两种不同存储结构的优缺点，视实际情况而定。
+
+可以看出，在工作和生活中的许多实际应用问题都会涉及图书信息管理中用到的这些基本操作。这些问题中都包含由 $n$ 个数据特性相同的元素，即可以表示为线性表。
+\dsnextpreview
+\begin{dsfigure}{图书数据}{fig:ds-book-data}\resizebox{.98\linewidth}{!}{\input{assets/fig-2-1}}\end{dsfigure}
+\end{dspreviewcolumns}
+\noindent 不同的问题所涉及元素的数据类型不尽相同，可以为简单数据类型（如案例\,\ref{case:linear-polynomial} 所示的一元多项式表示），也可以为复杂数据类型（如案例\,\ref{case:linear-sparse-polynomial} 所示的稀疏多项式表示和案例\,\ref{case:linear-catalog} 中的图书数据），但这些问题所涉及的基本操作都具有很大的相似性，如果为每个具体应用都编一个程序显然不是一种很好的方法。解决这类问题的最好方法就是从具体应用中抽象出共性的逻辑结构和基本操作（即抽象数据类型），然后采用程序设计语言实现相应的存储结构和基本操作。
+
+本章后续章节将依次给出线性表的抽象数据类型定义、线性表的顺序和链式存储结构的表示及实现、线性表应用实例的实现。
+
+在学完本章后，案例\,\ref{case:linear-catalog} 的基本操作读者很容易就能实现。
+\end{dscase}
+\section{线性表的类型定义}\label{sec:linear-list-adt}
+线性表是一个相当灵活的数据结构，其长度可根据需要增长或缩短，即对线性表的数据元素不仅可以进行访问，而且可以进行插入和删除等操作。为不失一般性，本书采用\dsref{sec:basic-concepts}{1.2} 节抽象数据类型格式对各种数据结构进行描述。下面给出线性表的抽象数据类型定义：
+\begin{dsADTSpec}
+\dsadttitle{ADT List\{}
+\dsadtrow{数据对象}{$D=\{a_i\mid a_i\in\mathrm{ElemSet},i=1,2,\cdots,n,n\geqslant0\}$}
+\end{dsADTSpec}
+\end{dssourcepage}

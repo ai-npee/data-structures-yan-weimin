@@ -1,0 +1,32 @@
+% Physical page 271; printed page 263.
+\dsforestturn{263}{1}
+最后要提及一点，$k$ 值的选择并非越大越好，如何选择合适的 $k$ 是一个需要综合考虑的问题。
+\subsection{置换-选择排序}\label{sec:ds-sort-replacement}
+由 \ref{eq:ds-sort-merge-rounds} 式得知，归并的趟数 $s$ 不仅和 $k$ 成反比，也和 $m$ 成反比，因此，减少 $m$ 是减少 $s$ 的另一条途径。然而，我们从\,\ref{sec:ds-sort-external-basic}\,小节的讨论中也得知，$m$ 是外部文件经过内部排序之后得到的初始归并段的个数，显然，$m=\lceil n/l\rceil$，其中 $n$ 为外部文件中的记录数，$l$ 为初始归并段中的记录数。回顾前面讨论的各种内排方法，在内排过程中移动记录和对关键字进行比较都是在内存中进行的。因此，用这些方法进行内部排序得到的各个初始归并段的长度 $l$（除最后一段外）都相同，且完全依赖于进行内部排序时可用内存工作区的大小，则 $m$ 也随其而限定。由此，若要减小 $m$，即增加 $l$，就必须探索新的排序方法。
+
+\textbf{置换-选择排序}（Replacement-Selection Sorting）是在树形选择排序的基础上得来的，它的特点是：在整个排序（得到所有初始归并段）的过程中，选择最小（或最大）关键字和输入、输出交叉或平行进行。
+
+先从具体例子谈起。已知初始文件含有 24 个记录，它们的关键字分别为 51,\allowbreak{}49,\allowbreak{}39,\allowbreak{}46,\allowbreak{}38,\allowbreak{}29,\allowbreak{}14,\allowbreak{}61,\allowbreak{}15,\allowbreak{}30,\allowbreak{}1,\allowbreak{}48,\allowbreak{}52,\allowbreak{}3,\allowbreak{}63,\allowbreak{}27,\allowbreak{}4,\allowbreak{}13,\allowbreak{}89,\allowbreak{}24,\allowbreak{}46,\allowbreak{}58,\allowbreak{}33,\allowbreak{}76。假设内存工作区可容纳 6 个记录，则按前面讨论的选择排序可求得如下 4 个初始归并段：
+\begin{dssortruns}
+\dssortrun{1}{29,38,39,46,49,51}
+\dssortrun{2}{1,14,15,30,48,61}
+\dssortrun{3}{3,4,13,27,52,63}
+\dssortrun{4}{24,33,46,58,76,89}
+\end{dssortruns}
+若按置换-选择排序进行排序，则可求得如下 3 个初始归并段：
+\begin{dssortruns}
+\dssortrun{1}{29,38,39,46,49,51,61}
+\dssortrun{2}{1,3,14,15,27,30,48,52,63,89}
+\dssortrun{3}{4,13,24,33,46,58,76}
+\end{dssortruns}
+假设初始待排文件为输入文件 FI，初始归并段文件为输出文件 FO，内存工作区为 WA，FO 和 WA 的初始状态为空，并设内存工作区的容量可容纳 $w$ 个记录，则置换-选择排序的操作过程为：
+\begin{dsforestcirc}
+\item 从 FI 输入 $w$ 个记录到工作区 WA。
+\item 从 WA 中选出其中关键字取最小值得记录，记为 MINIMAX 记录。
+\item 将 MINIMAX 记录输入到 FO 中去。
+\item 若 FI 不空，则从 FI 输入下一个记录到 WA 中。
+\item 从 WA 中所有关键字比 MINIMAX 记录的关键字大的记录中选出最小关键字记录，作为新的 MINIMAN 记录。
+\item 重复\dsforestcircleof{3}$\sim$\dsforestcircleof{5}，直至 WA 中选不出新的 MIMIMAX 记录为止，由此得到一个初始归并段，输出一个归并段的结束标志到 FO 中去。
+\item 重复\dsforestcircleof{2}$\sim$\dsforestcircleof{6}，直至 WA 为空。由此得到所有初始归并段。
+\end{dsforestcirc}
+例如，以上所举之例的置换-选择过程如表\,\ref{tab:ds-sort-replacement-steps} 所示。

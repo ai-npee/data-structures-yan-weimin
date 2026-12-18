@@ -1,0 +1,40 @@
+% Physical 109; printed 101.
+\begin{dssourcepage}{101}{odd}
+\noindent 同的元只分配一个存储空间，对零元不分配空间。
+
+倘若值相同的元素或者零元素在矩阵中的分布有一定规律，则称此类矩阵为\textbf{特殊矩阵}。特殊矩阵主要包括对称矩阵、三角矩阵和对角矩阵等，下面我们重点讨论这三种特殊矩阵的压缩存储。
+\begin{dsminorhead}{对称矩阵}
+若 $n$ 阶矩阵 $A$ 中的元满足下述性质
+\dsmathdisplay{a_{ij}=a_{ji}\qquad1\leqslant i,j\leqslant n}
+\noindent 则称为 $n$ 阶对称矩阵。
+
+对于对称矩阵，可以为每一对对称元分配一个存储空间，则可将 $n^2$ 个元压缩存储到 $n(n+1)/2$ 个元的空间中，不失一般性，可以行序为主序存储其下三角（包括对角线）中的元。
+
+假设以一维数组 $\mathit{sa}[n(n+1)/2]$作为 $n$ 阶对称矩阵 $A$ 的存储结构，则 $\mathit{sa}[k]$和矩阵元 $a_{ij}$ 之间存在着一一对应的关系：
+\begin{equation}\label{eq:ds-array-symmetric-packed}
+k=\begin{cases}
+\dfrac{i(i-1)}2+j-1 &\text{当 }i\geqslant j\\[4bp]
+\dfrac{j(j-1)}2+i-1 &\text{当 }i<j
+\end{cases}
+\end{equation}
+对于任意给定的一组下标（$i,j$），均可在 $\mathit{sa}$ 中找到矩阵元 $a_{ij}$；反之，对所有的 $k=0,1,2,\dots,$\allowbreak$\dfrac{n(n+1)}2-1$，都能确定 $\mathit{sa}[k]$中的元在矩阵中的位置（$i,j$）。由此，称 $\mathit{sa}[n(n+1)/2]$为 $n$ 阶对称矩阵 $A$ 的压缩存储（见图\,\ref{fig:ds-array-packed-symmetric}）。
+\begin{dsfigure}{对称矩阵的压缩存储}{fig:ds-array-packed-symmetric}\input{assets/fig-4-12}\end{dsfigure}
+\end{dsminorhead}
+\begin{dsminorhead}{三角矩阵}
+以主对角线划分，三角矩阵有上三角矩阵和下三角矩阵两种。上三角矩阵是指矩阵下三角（不包括对角线）中的元均为常数 $c$ 或零的 $n$ 阶矩阵，下三角矩阵与之相反。对三角矩阵进行压缩存储时，除了和对称矩阵一样，只存储其上（下）三角中的元素之外，再加一个存储常数 $c$ 的存储空间即可。
+\begin{dsparagraphlist}
+\dssummaryitem 上三角矩阵
+
+$\mathit{sa}[k]$和矩阵元 $a_{ij}$ 之间的对应关系为
+\begin{equation}\label{eq:ds-array-upper-triangular}
+k=\begin{cases}
+\dfrac{(i-1)(2n-i+2)}2+(j-i) &\text{当 }i\leqslant j\\[4bp]
+\dfrac{n(n+1)}2 &\text{当 }i>j
+\end{cases}
+\end{equation}
+\dssummaryitem 下三角矩阵
+
+$\mathit{sa}[k]$和矩阵元 $a_{ij}$ 之间的对应关系为
+\end{dsparagraphlist}
+\end{dsminorhead}
+\end{dssourcepage}

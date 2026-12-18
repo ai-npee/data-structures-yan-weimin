@@ -1,0 +1,30 @@
+% Physical 113; printed 105.
+\begin{dssourcepage}{105}{odd}
+\noindent 点中的 hp 域指示广义表表头（或为原子结点，或为表结点），tp 域指向广义表表尾（除非表尾为空，则指针为空，否则必为表结点）。
+\begin{dsparagraphlist}
+\setcounter{dsparagraphitem}{1}
+\dssummaryitem 容易分清列表中原子和子表所在层次。如在广义表 D 中，原子 a 和 e 在同一层次上，而 b、c 和 d 在同一层次且比 a 和 e 低一层，B 和 C 是同一层的子表。
+\dssummaryitem 最高层的表结点个数即为广义表的长度。
+\end{dsparagraphlist}
+以上 3 个特点在某种程度上给广义表的操作带来方便。
+\begin{dsminorhead}{扩展线性链表的存储结构}
+在这种结构中，无论是原子结点还是表结点均由三个域组成，其结点结构如图\,\ref{fig:ds-glist-extended-node} 所示。
+\dsGListIllustrationGap{8bp}
+\begin{dsfigure}{扩展线性链表表示的结点结构}{fig:ds-glist-extended-node}\input{assets/fig-4-17}\end{dsfigure}
+\dsGListIllustrationGap{9bp}
+\ref{sec:ds-glist-definition}\,小节中广义表例子所对应的这种表示法的存储结构，如图\,\ref{fig:ds-glist-extended-example} 所示。
+\begin{dsfigure}{扩展线性链表表示的存储结构示例}{fig:ds-glist-extended-example}\input{assets/fig-4-18}\end{dsfigure}
+\dsGListIllustrationGap{10bp}
+\end{dsminorhead}
+\section{案例分析与实现}\label{sec:ds-string-case-revisit}
+\begin{dscaserevisit}{case:ds-string-virus-toy}{4.1}{病毒感染检测}
+\begin{dsalgorithmphase}{案例分析}
+因为患者的 DNA 和病毒 DNA 均是由一些字母组成的字符串序列，要检测某种病毒 DNA 序列是否在患者的 DNA 序列中出现过，实际上就是字符串的模式匹配问题。可以利用 BF 算法，也可以利用更高效的 KMP 算法。但与一般的模式匹配问题不同的是，此案例中病毒的 DNA 序列是环状的，这样需要对传统的 BF 算法或 KMP 算法进行改进。
+
+下面给出利用 BF 算法实现检测的方案。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{案例实现}
+对于每一个待检测的任务，假设病毒 DNA 序列的长度是 $m$，因为病毒 DNA 序列是环状的，
+\end{dsalgorithmphase}
+\end{dscaserevisit}
+\end{dssourcepage}

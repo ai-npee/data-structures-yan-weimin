@@ -1,0 +1,50 @@
+% Physical page 201; printed page 193.
+\dsforestturn{193}{1}
+\begin{dsforestcode}
+   return 0;
+}
+\end{dsforestcode}
+\end{dsalgdetail}
+\end{dsalgorithm}
+
+算法\,\ref{alg:ds-search-seq} 在查找过程中每步都要检测整个表是否查找完毕，即每步都要有循环变量是否满足条件 \texttt{i>=1} 的检测。改进这个程序，可以免去这个检测过程。改进方法是查找之前先对 \texttt{ST.R[0]} 的关键字赋值 key，在此，\texttt{ST.R[0]} 起到了监视哨的作用，如算法\,\ref{alg:ds-search-sentinel} 所示。
+\begin{dsalgorithm}{设置监视哨的顺序查找}{alg:ds-search-sentinel}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+int Search_Seq(SSTable ST,KeyType key)
+{//在顺序表 ST 中顺序查找其关键字等于 key 的数据元素。若找到，则函数值为该元素在表中的位置，否则为 0
+   ST.R[0].key=key;                            //“哨兵”
+   for(i=ST.length;ST.R[i].key!=key;--i);        //从后往前找
+   return i;
+}
+\end{dsforestcode}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法分析}
+因此，算法\,\ref{alg:ds-search-sentinel} 仅是一个程序设计技巧上的改进，即通过设置监视哨，免去查找过程中每一步都要检测整个表是否查找完毕。然而实践证明，这个改进能使顺序查找在 $\text{\texttt{ST.length}}\ge 1000$ 时，进行一次查找所需的平均时间几乎减少一半。当然，监视哨也可设在高下标处。
+
+算法\,\ref{alg:ds-search-sentinel} 和算法\,\ref{alg:ds-search-seq} 的时间复杂度一样，在第\,\dscheckedref{ch:linear-lists}{2}\,章已经做过分析，即
+\[
+\mathrm{ASL}=\frac{1}{n}\sum_{i=1}^n i=\frac{n+1}{2}
+\]
+算法\,\ref{alg:ds-search-sentinel} 的时间复杂度为 $O(n)$。
+\end{dsalgdetail}
+\end{dsalgorithm}
+
+顺序查找的优点是：算法简单，对表结构无任何要求，既适用于顺序结构，也适用于链式结构，无论记录是否按关键字有序均可应用。其缺点是：平均查找长度较大，查找效率较低，所以当 $n$ 很大时，不宜采用顺序查找。
+
+\subsection{折半查找}\label{sec:ds-search-binary}
+
+\textbf{折半查找}（Binary Search）也称\textbf{二分查找}，它是一种效率较高的查找方法。但是，折半查找要求线性表必须采用顺序存储结构，而且表中元素按关键字有序排列。在下面及后续的讨论中，均假设有序表是递增有序的。
+
+折半查找的查找过程为：从表的中间记录开始，如果给定值和中间记录的关键字相等，则查找成功；如果给定值大于或者小于中间记录的关键字，则在表中大于或小于中间记录的那一半中查找，这样重复操作，直到查找成功，或者在某一步中查找区间为空，则代表查找失败。
+
+折半查找每一次查找比较都使查找范围缩小一半，与顺序查找相比，很显然会提高查找效率。
+
+为了标记查找过程中每一次的查找区间，下面分别用 low 和 high 来表示当前查找区间的下界和上界，mid 为区间的中间位置。
+\begin{dsalgorithm}{折半查找}{alg:ds-search-binary}
+\begin{dsalgdetail}{算法步骤}
+\begin{dsforestcirc}
+\item 置查找区间初值，low 为 1，high 为表长。
+\item 当 low 小于等于 high 时，循环执行以下操作：
+\begin{dsforestbullet}
+\item mid 取值为 low 和 high 的中间值；

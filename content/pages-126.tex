@@ -1,0 +1,59 @@
+% Physical 126; printed 118.
+\begin{dssourcepage}{118}{even}
+\begin{dsTreeADT}
+\dsadtop{DeleteChild(\&T,p,LR)}
+\dsadtpre{二叉树 T 存在，p 指向 T 中某个结点，LR 为 0 或 1。}
+\dsadtpost{根据 LR 为 0 或 1，删除 T 中 p 所指结点的左或右子树。}
+\dsadtop{PreOrderTraverse(T)}
+\dsadtpre{二叉树 T 存在。}
+\dsadtpost{先序遍历 T，对每个结点访问一次。}
+\dsadtop{InOrderTraverse(T)}
+\dsadtpre{二叉树 T 存在。}
+\dsadtpost{中序遍历 T，对每个结点访问一次。}
+\dsadtop{PostOrderTraverse(T)}
+\dsadtpre{二叉树 T 存在。}
+\dsadtpost{后序遍历 T，对每个结点访问一次。}
+\dsadtop{LevelOrderTraverse(T)}
+\dsadtpre{二叉树 T 存在。}
+\dsadtpost{层序遍历 T，对每个结点访问一次。}
+\dsadttitle{\} ADT BinaryTree}
+\end{dsTreeADT}
+\section{二叉树的性质和存储结构}\label{sec:ds-bin-tree-physical}
+\dsStringOpeningPostTitle
+\subsection{二叉树的性质}\label{sec:ds-bin-tree-properties}
+二叉树具有下列重要特性：
+\begin{dsTreeProperty}
+在二叉树的第 $i$ 层上至多有 $2^{i-1}$ 个结点（$i\geqslant1$）。
+\end{dsTreeProperty}
+\begin{dsTreeProof}
+利用归纳法容易证得此性质。
+
+$i=1$ 时，只有一个根结点。显然，$2^{i-1}=2^0=1$ 是对的。
+
+现在假定对所有的 $j$（$1\leqslant j<i$），命题成立，即第 $j$ 层上至多有 $2^{j-1}$ 个结点。那么，可以证明 $j=i$ 时命题也成立。
+
+由归纳假设：第 $i-1$ 层上至多有 $2^{i-2}$ 个结点。由于二叉树每个结点的度至多为 2，故在第 $i$ 层上的最大结点数为第 $i-1$ 层上的最大结点数的 2 倍，即 $2\times 2^{i-2}=2^{i-1}$。
+\end{dsTreeProof}
+\begin{dsTreeProperty}
+深度为 $k$ 的二叉树至多有 $2^k-1$ 个结点（$k\geqslant1$）。
+\end{dsTreeProperty}
+\begin{dsTreeProof}
+由性质 1 可见，深度为 $k$ 的二叉树的最大结点数为
+\dsTreeMath{\sum_{i=1}^k \text{（第 $i$ 层上的最大结点数）}=\sum_{i=1}^k 2^{i-1}=2^k-1}
+\end{dsTreeProof}
+\begin{dsTreeProperty}
+对任何一棵二叉树 $T$，如果其终端结点数为 $n_0$，度为 2 的结点数为 $n_2$，则 $n_0=n_2+1$。
+\end{dsTreeProperty}
+\begin{dsTreeProof}
+设 $n_1$ 为二叉树 $T$ 中度为 1 的结点数。因为二叉树中所有结点的度均小于或等于 2，所以其结点总数为
+\begin{equation}\label{eq:ds-tree-node-count}
+n=n_0+n_1+n_2
+\end{equation}
+再看二叉树中的分支数。除了根结点外，其余结点都有一个分支进入，设 $B$ 为分支总数，则 $n=B+1$。由于这些分支是由度为 1 或 2 的结点射出的，所以又有 $B=n_1+2n_2$。
+
+于是得
+\begin{equation}\label{eq:ds-tree-edge-count}
+n=n_1+2n_2+1
+\end{equation}
+\end{dsTreeProof}
+\end{dssourcepage}

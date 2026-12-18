@@ -1,0 +1,42 @@
+% Physical page 254; printed page 246.
+\dsforestturn{246}{0}
+\begin{align*}
+&\leq kn+2^kT(n/2^k)\\
+&\because\quad k=\log_2 n\\
+&\therefore\quad T(n)\leq n\log_2 n+n\,T(1)\approx O(n\log_2 n)
+\end{align*}
+最坏情况：在待排序序列已经排好序的情况下，其递归树成为单支树，每次划分只得到一个比上一次少一个记录的子序列。这样，必须经过 $n-1$ 趟才能将所有记录定位，而且第 $i$ 趟需要经过 $n-i$ 次比较。这样，总的关键字比较次数 KCN 为
+\[
+\mathrm{KCN}=\sum_{i=1}^{n-1} n-i=n(n-1)/2\approx n^2/2
+\]
+
+这种情况下，快速排序的速度已经蜕化到简单排序的水平。枢轴记录的合理选择可避免这种最坏情况的出现，如利用“三者取中”的规则：比较当前表中第一个记录、最后一个记录和中间一个记录的关键字，取关键字居中的记录作为枢轴记录，事先调换到第一个记录的位置。
+
+理论上可以证明，平均情况下，快速排序的时间复杂度为 $O(n\log_2 n)$。
+\begin{dsforeststeps}
+\setcounter{dsforeststep}{1}
+\dsforeststep 空间复杂度
+
+快速排序是递归的，执行时需要有一个栈来存放相应的数据。最大递归调用次数与递归树的深度一致，所以最好情况下的空间复杂度为 $O(\log_2 n)$，最坏情况下为 $O(n)$。
+\end{dsforeststeps}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法特点}
+\begin{dsforeststeps}
+\dsforeststep 记录非顺次的移动导致排序方法是不稳定的。
+\dsforeststep 排序过程中需要定位表的下界和上界，所以适合用于顺序结构，很难用于链式结构。
+\dsforeststep 当 $n$ 较大时，在平均情况下快速排序是所有内部排序方法中速度最快的一种，所以其适合初始记录无序、$n$ 较大时的情况。
+\end{dsforeststeps}
+\end{dsalgdetail}
+\end{dsalgorithm}
+\section[选择排序]{选\quad 择\quad 排\quad 序}\label{sec:ds-sort-selection}
+选择排序的基本思想是：每一趟从待排序的记录中选出关键字最小的记录，按顺序放在已排序的记录序列的最后，直到全部排完为止。本节首先介绍一种简单选择排序方法，然后给出另一种改进的选择排序方法——堆排序。
+\subsection{简单选择排序}\label{sec:ds-sort-simple-selection}
+\textbf{简单选择排序}（Simple Selection Sort）也称作\textbf{直接选择排序}。
+\begin{dsalgorithm}{简单选择排序}{alg:ds-sort-select}
+\begin{dsalgdetail}{算法步骤}
+\begin{dsforestcirc}
+\item 设待排序的记录存放在数组 \texttt{r[1}$\cdots$\texttt{n]} 中。第一趟从 \texttt{r[1]} 开始，通过 $n-1$ 次比较，从 $n$ 个记录中选出关键字最小的记录，记为 \texttt{r[k]}，交换 \texttt{r[1]} 和 \texttt{r[k]}。
+\item 第二趟从 \texttt{r[2]} 开始，通过 $n-2$ 次比较，从 $n-1$ 个记录中选出关键字最小的记录，记为 \texttt{r[k]}，交换 \texttt{r[2]} 和 \texttt{r[k]}。
+\item 依次类推，第 $i$ 趟从 \texttt{r[i]} 开始，通过 $n-i$ 次比较，从 $n-i+1$ 个记录中选出关键字最小的记录，记为 \texttt{r[k]}，交换 \texttt{r[i]} 和 \texttt{r[k]}。
+\item 经过 $n-1$ 趟，排序完成。
+\end{dsforestcirc}

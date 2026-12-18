@@ -1,0 +1,39 @@
+% Physical 045; printed 37.
+\begin{dssourcepage}{37}{odd}
+\begin{dsalgorithmcontinuation}{alg:ds-create-head}
+\begin{dsfigure}{前插法创建单链表}{fig:ds-build-head}\input{assets/fig-2-15}\end{dsfigure}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsLinkedCodeSize,vspace=2bp]
+void CreateList_H(LinkList &L,int n)
+{//逆位序输入n个元素的值，建立带表头结点的单链表L
+   L=new LNode;
+   L->next=NULL;                    //先建立一个带头结点的空链表
+   for(i=0;i<n;++i)
+   {
+      p=new LNode;                  //生成新结点*p
+      cin>>p->data;                 //输入元素值赋给新结点*p的数据域
+      p->next=L->next;L->next=p;    //将新结点*p插入到头结点之后
+   }
+}
+\end{dscode}
+\end{dsalgorithmphase}
+显然，算法\,\ref{alg:ds-create-head} 的时间复杂度为 $O(n)$。
+\end{dsalgorithmcontinuation}
+\begin{dsnameditem}{（2）后插法}
+后插法是通过将新结点逐个插入到链表的尾部来创建链表。同前插法一样，每次申请一个新结点，读入相应的数据元素值。不同的是，为了使新结点能够插入到表尾，需要增加一个尾指针 r 指向链表的尾结点。
+\begin{dslinearalgorithm}{后插法创建单链表}{alg:ds-create-rear}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 创建一个只有头结点的空链表。
+\dsalgorithmstep 尾指针 r 初始化，指向头结点。
+\dsalgorithmstep 根据待创建链表包括的元素个数 $n$，循环 $n$ 次执行以下操作：
+\begin{dsitems}
+\item 生成一个新结点*p；
+\item 输入元素值赋给新结点*p 的数据域；
+\item 将新结点*p 插入到尾结点*r 之后；
+\item 尾指针 r 指向新的尾结点*p。
+\end{dsitems}
+\end{dsalgorithmphase}
+图\,\ref{fig:ds-build-tail} 所示为线性表（a,b,c,d,e）后插法的创建过程，读入数据的顺序和线性表中的逻辑顺序是相同的。
+\end{dslinearalgorithm}
+\end{dsnameditem}
+\end{dssourcepage}

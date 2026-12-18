@@ -1,0 +1,34 @@
+\begin{dsgraphpic}[x=10.9bp,y=12bp,ds/node/.append style={minimum size=9.3bp}]{有向图的十字链表。零指向一、二；二指向零、三；三指向零、一、二。左图顶点 V1 至 V4 分别对应索引零至三。右侧保留各弧的首入、首出和后续同弧头或同弧尾的链路。}
+\dsgraphvertices{a/0/0/\dsgraphv1,b/3.45/0/\dsgraphv2,c/0/-3.45/\dsgraphv3,d/3.45/-3.45/\dsgraphv4}
+\dsgrapharrows{a/b,a/c,c/d,d/a,d/b}
+\draw[ds/link] (c) to[bend left=41] (a);
+\draw[ds/link] (d) to[bend left=41] (c);
+\node at (1.66,-5.65) {（a）};
+\foreach \i/\label/\nul in {0/1/{},1/2/{$\wedge$},2/3/{},3/4/{}}{
+ \pgfmathsetmacro\dy{-\i*1.55}
+ \dsgraphrecord{v\i}{5.7}{\dy}{\dsgraphv{\label},{},\nul}
+ \node[anchor=east,inner sep=1bp] at (5.12,\dy) {\i};
+}
+\dsgraphrecord{q01}{14}{0}{0,1,{},{}}
+\dsgraphrecord{q02}{18.7}{0}{0,2,{},{$\wedge$}}
+\dsgraphrecord{q20}{9.35}{-3.1}{2,0,{},{}}
+\dsgraphrecord{q23}{22.05}{-3.1}{2,3,{$\wedge$},{$\wedge$}}
+\dsgraphrecord{q30}{9.35}{-4.65}{3,0,{$\wedge$},{}}
+\dsgraphrecord{q31}{14}{-4.65}{3,1,{$\wedge$},{}}
+\dsgraphrecord{q32}{18.7}{-4.65}{3,2,{$\wedge$},{$\wedge$}}
+\dsgraphrouted{(v0-2)--(q01-west)}
+\dsgraphrouted{(v2-2)--(q20-west)}
+\dsgraphrouted{(v3-2)--(q30-west)}
+\dsgraphrouted{(v0-1) -- (6.7,-.73) -| (q20-n-1)}
+\dsgraphrouted{(v1-1) -- (6.7,-2.1) -| (q01-s-1)}
+\dsgraphrouted{(v2-1) -- (6.7,-3.78) -| (q02-s-1)}
+\dsgraphrouted{(v3-1) -- (6.7,-5.27) -| (q23-s-1)}
+\dsgraphrouted{(q01-3)--(q02-west)}
+\dsgraphrouted{(q20-3)--(q23-west)}
+\dsgraphrouted{(q30-3)--(q31-west)}
+\dsgraphrouted{(q31-3)--(q32-west)}
+\dsgraphrouted{(q01-2)--(q31-n-2)}
+\dsgraphrouted{(q02-2)--(q32-n-2)}
+\dsgraphrouted{(q20-2)--(q30-n-2)}
+\node at (15.4,-5.88) {（b）};
+\end{dsgraphpic}

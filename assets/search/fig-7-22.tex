@@ -1,0 +1,22 @@
+\begin{dssearchpic}[x=13.2bp,y=15.0bp]{四阶 B 树。根 a 含三十五；两个子树根 b 含十八、c 含四十三和七十八。底层 d、e、f、g、h 依次含十一、二十七、三十九、四十七五十三六十四、九十九。各指针的终端 F 在同一层。两条虚线分别显示查找二十三失败和查找四十七成功。}
+\dssearchbtrow{a}{11}{0}{1}{35}
+\dssearchbtrow{b}{3.0}{-2.1}{1}{18}
+\dssearchbtrow{c}{17.9}{-2.1}{2}{43,78}
+\dssearchbtrow{d}{-.5}{-4.25}{1}{11}
+\dssearchbtrow{e}{4.5}{-4.25}{1}{27}
+\dssearchbtrow{f}{9.45}{-4.25}{1}{39}
+\dssearchbtrow{g}{14.45}{-4.25}{3}{47,53,64}
+\dssearchbtrow{h}{24.1}{-4.25}{1}{99}
+\node (rootpointer) at (14.43,2.0) {t};
+\draw[ds/link] (rootpointer) to[out=-125,in=50] (ak1.north);
+\dssearchbtjunction{a}{0}{b}{1}
+\dssearchbtjunction{a}{1}{c}{1}
+\dssearchbtjunction{b}{0}{d}{0}
+\dssearchbtjunction{b}{1}{e}{1}
+\dssearchbtjunction{c}{0}{f}{0}
+\dssearchbtjunction{c}{1}{g}{1}
+\dssearchbtjunction{c}{2}{h}{0}
+\foreach \id/\base/\keys in {d/-.5/1,e/4.5/1,f/9.45/1,g/14.45/3,h/24.1/1}{%
+ \foreach \i in {0,...,\keys}{\pgfmathsetmacro\x{2*\i+\base+1}\dssearchbtmark{\id}{\i}{\x}{-6.45}}}
+\draw[ds/link,densely dashed] ([xshift=-2.2bp]ep0.south) -- ([xshift=-2.2bp]eF0.north);
+\end{dssearchpic}

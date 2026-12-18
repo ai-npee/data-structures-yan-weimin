@@ -1,0 +1,31 @@
+% Physical page 167; printed page 159. Continues section 6.4.3.
+\dsforestturn{159}{1}
+\begin{dsfigure}{有向图的十字链表}{fig:ds-orthogonal-example}
+\input{assets/graph/fig-6-14}
+\end{dsfigure}
+有向图的十字链表存储表示的形式说明如下所示：
+\dsforestsourcecodehead{有向图的十字链表存储表示}
+\begin{dsforestcode}
+    #define MAX_VERTEX_NUM 20
+    typedef struct ArcBox
+    {
+       int tailvex,headvex;               //该弧的尾和头顶点的位置
+       struct ArcBox *hlink, *tlink;     //分别为弧头相同和弧尾相同的弧的链域
+       InfoType *info;                   //该弧相关信息的指针
+    }ArcBox;
+    typedef struct VexNode
+    {
+       VertexType data;
+       ArcBox *firstin,*firstout;         //分别指向该顶点第一条入弧和出弧
+    }VexNode;
+    typedef struct
+    {
+       VexNode xlist[MAX_VERTEX_NUM];    //表头向量
+       int vexnum, arcnum;               //有向图的当前顶点数和弧数
+    }OLGraph;
+\end{dsforestcode}
+只要输入 $n$ 个顶点的信息和 $e$ 条弧的信息，便可建立该有向图的十字链表，读者可以模仿算法\,\dsgraphchecked{alg:ds-create-udg}{6.2} 写出采用十字链表表示法创建有向图的算法。建立十字链表的时间复杂度和建立邻接表是相同的。在十字链表中既容易找到以 $v_i$ 为尾的弧，也容易找到以 $v_i$ 为头的弧，因而容易求得顶点的出度和入度（或需要，可在建立十字链表的同时求出）。在某些有向图的应用中，十字链表是很有用的工具。
+\subsection{邻接多重表}\label{sec:ds-graph-multilist}
+\textbf{邻接多重表}（Adjacency Multilist）是无向图的另一种链式存储结构。虽然邻接表是无向图的一种很有效的存储结构，在邻接表中容易求得顶点和边的各种信息。但是，在邻接表中每一条边 $(v_i,v_j)$ 有两个结点，分别在第 $i$ 个和第 $j$ 个链表中，这给某些图的操作带来不便。例如在某些图的应用问题中需要对边进行某种操作，如对已被搜索过的边作记号或删除一条边等，此时需要找到表示同一条边的两个结点。因此，在进行这一类操作的无向图的问题中采用邻接多重表作存储结构更为适宜。
+
+邻接多重表的结构和十字链表类似。在邻接多重表中，每一条边用一个结点表示，它由如图\,\ref{fig:ds-multilist-fields}（a）所示的 6 个域组成。其中，mark 为标志域，可用以标记该条边是否被搜索过；ivex 和 jvex 为该边依附的两个顶点在图中的位置；ilink 指向下一条依附于顶点 ivex 的边；jlink 指向下一条依%

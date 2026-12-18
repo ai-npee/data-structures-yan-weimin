@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,>=latex,line width=.47bp,font=\fontsize{7.15bp}{9bp}\selectfont]
+\draw (40,0)--(139,0) (40,16)--(139,16);
+\foreach \a/\x in {a_1/56,a_2/73,a_3/90,\cdots/107,a_n/123}{\node at (\x,8){$\a$};}
+\draw (56,16)--(56,26) (123,16)--(123,26);
+\node[below,align=center,inner sep=0pt] at (56,27){队\\头};
+\node[below,align=center,inner sep=0pt] at (123,27){队\\尾};
+\draw[->] (34,8)--(0,8); \node[above] at (19,8){出队列};
+\draw[->] (176,8)--(141,8); \node[above] at (161,8){入队列};
+\end{tikzpicture}

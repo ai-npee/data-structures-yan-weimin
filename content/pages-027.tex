@@ -1,0 +1,27 @@
+% Physical 027; printed 19.
+\begin{dssourcepage}{19}{opening}
+\chapter{线性表}\label{ch:linear-lists}
+从本章至第 4 章讨论的线性表、栈、队列、串和数组都属于线性结构。线性结构的基本特点是除第一个元素无直接前驱，最后一个元素无直接后继之外，其他每个数据元素都有一个前驱和后继。线性表是最基本且最常用的一种线性结构，同时也是其他数据结构的基础，尤其单链表，是贯穿整个数据结构课程的基本技术。本章将讨论线性表的逻辑结构、存储结构和相关运算，以及线性表的应用实例。本章所涉及的许多问题都具有一定的普遍性。因此，本章是整个课程的重点与核心内容，也是其他后续章节的重要基础。
+\section{线性表的定义和特点}\label{sec:linear-list-definition}
+在日常生活中，线性表的例子比比皆是。例如，26 个英文字母的字母表：
+\dsmathdisplay{(\mathrm{A,\ B,\ C,}\ \cdots,\ \mathrm{Z})}
+\noindent 是一个线性表，表中的数据元素是单个字母。在稍复杂的线性表中，一个数据元素可以包含若干个数据项。例如在第 1 章中提到的学生基本信息表，每个学生为一个数据元素，包括学号、姓名、性别、籍贯、专业等数据项。
+
+由以上示例可以看出，它们的数据元素虽然不同，但同一线性表中的元素必定具有相同的特性，即属于同一数据对象，相邻数据元素之间存在着序偶关系。
+
+诸如此类由 $n$（$n\geqslant0$）个数据特性相同的元素构成的有限序列称为\textbf{线性表}。
+
+线性表中元素的个数 $n$（$n\geqslant0$）定义为线性表的长度，$n=0$ 时称为\textbf{空表}。
+
+对于非空的线性表或线性结构，其特点是：
+\begin{dsparagraphlist}
+\dssummaryitem 存在唯一的一个被称作“第一个”的数据元素；
+\dssummaryitem 存在唯一的一个被称作“最后一个”的数据元素；
+\dssummaryitem 除第一个之外，结构中的每个数据元素均只有一个前驱；
+\dssummaryitem 除最后一个之外，结构中的每个数据元素均只有一个后继。
+\end{dsparagraphlist}
+\section[案例引入]{案\,例\,引\,入}\label{sec:linear-list-cases}
+\begin{dscase}{case:linear-polynomial}{一元多项式的运算}
+在数学上，一个一元多项式 $P_n(x)$ 可按升幂写成：
+\end{dscase}
+\end{dssourcepage}

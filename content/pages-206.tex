@@ -1,0 +1,27 @@
+% Physical page 206; printed page 198.
+\dsforestturn{198}{0}
+若用折半查找确定所在块，则分块查找的平均查找长度为
+\begin{equation}
+\mathrm{ASL}'_{bs}\approx \log_2\left(\frac ns+1\right)+\frac s2\tag{7-6}\label{eq:ds-search-block-binary}
+\end{equation}
+分块查找的优点是：在表中插入和删除数据元素时，只要找到该元素对应的块，就可以在该块内进行插入和删除运算。由于块内是无序的，故插入和删除比较容易，无需进行大量移动。如果线性表既要快速查找又经常动态变化，则可采用分块查找。其缺点是：要增加一个索引表的存储空间并对初始索引表进行排序运算。
+
+\section{树表的查找}\label{sec:ds-search-treetables}
+前面介绍的 3 种查找方法都是用线性表作为查找表的组织形式，其中折半查找效率较高。但由于折半查找要求表中记录按关键字有序排列，且不能用链表做存储结构，因此，当表的插入或删除操作频繁时，为维护表的有序性，需要移动表中很多记录。这种由移动记录引起的额外时间开销，就会抵消折半查找的优点。所以，线性表的查找更适用于静态查找表，若要对动态查找表进行高效率的查找，可采用几种特殊的二叉树作为查找表的组织形式，在此将它们统称为树表。本节将介绍在这些树表上进行查找和修改操作的方法。
+
+\subsection{二叉排序树}\label{sec:ds-search-bst}
+
+\textbf{二叉排序树}（Binary Sort Tree）又称\textbf{二叉查找树}，它是一种对排序和查找都很有用的特殊二叉树。
+\begin{dsminorhead}{二叉排序树的定义}\end{dsminorhead}
+二叉排序树或者是一棵空树，或者是具有下列性质的二叉树：
+\begin{dsforeststeps}
+\dsforeststep 若它的左子树不空，则左子树上所有结点的值均小于它的根结点的值；
+\dsforeststep 若它的右子树不空，则右子树上所有结点的值均大于它的根结点的值；
+\dsforeststep 它的左、右子树也分别为二叉排序树。
+\end{dsforeststeps}
+二叉排序树是递归定义的。由定义可以得出二叉排序树的一个重要性质：中序遍历一棵二叉树时可以得到一个结点值递增的有序序列。
+
+例如，图\,\ref{fig:ds-search-bst-samples} 所示为两棵二叉排序树。
+\begin{dsfigure}{二叉排序树示例}{fig:ds-search-bst-samples}
+\input{assets/search/fig-7-05}
+\end{dsfigure}

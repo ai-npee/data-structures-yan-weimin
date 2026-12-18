@@ -1,0 +1,23 @@
+% Physical page 268; printed page 260.
+\dsforestturn{260}{0}
+\begin{dsalgdetail}{算法特点}
+\begin{dsforeststeps}
+\dsforeststep 是稳定排序。
+\dsforeststep 可用于链式结构，也可用于顺序结构。
+\dsforeststep 时间复杂度可以突破基于关键字比较一类方法的下界 $O(n\log_2 n)$，达到 $O(n)$。
+\dsforeststep 基数排序使用条件有严格的要求：需要知道各级关键字的主次关系和各级关键字的取值范围。
+\end{dsforeststeps}
+\end{dsalgdetail}
+\end{dsalgorithm}
+\section[外部排序]{外\quad 部\quad 排\quad 序}\label{sec:ds-sort-external}
+前面讨论的都是内部排序的方法，即整个排序过程全部是在内存中完成的，并不涉及数据的内外存交换问题。但如果待排序的记录数目很大，无法一次性调入内存，整个排序过程就必须借用外存分批调入内存才能完成。
+\subsection{外部排序的基本方法}\label{sec:ds-sort-external-basic}
+外部排序基本上由两个相对独立的阶段组成。首先，按可用内存大小，将外存上含 $n$ 个记录的文件分成若干长度为 $l$ 的子文件或段（segment），依次读入内存并利用有效的内部排序方法对它们进行排序，并将排序后得到的有序子文件重新写入外存，通常称这些有序子文件为\textbf{归并段或顺串}（run）；然后，对这些归并段进行逐趟归并，使归并段（有序的子文件）逐渐由小至大，直至得到整个有序文件为止。显然，第一阶段所涉及的内部排序的工作在前几节已经讨论过。本节主要讨论第二阶段即归并的过程。先从一个具体例子来看外排序中的归并是如何进行的？
+
+假设有一个含 10\,000 个记录的文件，首先通过 10 次内部排序得到 10 个初始归并段 R1$\sim$R10，其中每一段都含 1\,000 个记录。然后对它们作如图\,\ref{fig:ds-sort-balanced-merge} 所示的两两归并，直至得到一个有序文件为止。
+\begin{dsfigure}{2-路平衡归并}{fig:ds-sort-balanced-merge}
+\input{assets/sort/fig-8-16}
+\end{dsfigure}
+从图\,\ref{fig:ds-sort-balanced-merge} 可以看出，由 10 个初始归并段到一个有序文件，共进行了 4 趟归并，每一趟从 $m$ 个归并段得到 $\lceil m/2\rceil$ 个归并段。这种归并方法称为\textbf{2-路平衡归并}。
+
+将两个有序段归并成一个有序段的过程，若在内存进行，则很简单，算法\,\ref{alg:ds-sort-merge-pair} 的 merge 过程便可实现此归并。但是，在外部排序中实现两两归并时，不仅要调用 merge 过程，而且要进行外存的读/写，这是由于我们不可能将两个有序段及归并结果段同时存放在内存中的缘故。我们知道，对外存上信息的读/写是以“物理块”为单位的。假设在上例中每个物理块可以容纳 200 个记录，则每一趟归并需进行 50 次“读”和 50 次“写”，4 趟归并加上内部排序时所需进行的读/写使得

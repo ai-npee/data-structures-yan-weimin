@@ -1,0 +1,15 @@
+\setlength{\tabcolsep}{4pt}
+\renewcommand\arraystretch{1.12}
+\begin{tabular}{c|c|c|c|c|c|c|c|c|c|c}
+\hline
+\begin{tikzpicture}[baseline=(current bounding box.center),font=\scriptsize]
+\draw (-1.01,.28)--(1.01,-.28);
+\node at (.69,.17) {$i$};\node at (-.44,-.18) {closedge[$i$]};
+\end{tikzpicture}&0&1&2&3&4&5&$U$&$V-U$&$k$&$(u_0,v_0)$\\\hline
+\dsgraphpairvalue{adjvex}{lowcost}&\dsgraphpairvalue{}{0}&\dsgraphpairvalue{$v_1$}{6}&\dsgraphpairvalue{$v_1$}{1}&\dsgraphpairvalue{$v_1$}{5}&\dsgraphpairvalue{$v_1$}{$\infty$}&\dsgraphpairvalue{$v_1$}{$\infty$}&$\{v_1\}$&$\{v_2,v_3,v_4,v_5,v_6\}$&2&$(v_1,v_3)$\\\hline
+\dsgraphpairvalue{adjvex}{lowcost}&\dsgraphpairvalue{}{0}&\dsgraphpairvalue{$v_3$}{5}&\dsgraphpairvalue{}{0}&\dsgraphpairvalue{$v_1$}{5}&\dsgraphpairvalue{$v_3$}{6}&\dsgraphpairvalue{$v_3$}{4}&$\{v_1,v_3\}$&$\{v_2,v_4,v_5,v_6\}$&5&$(v_3,v_6)$\\\hline
+\dsgraphpairvalue{adjvex}{lowcost}&\dsgraphpairvalue{}{0}&\dsgraphpairvalue{$v_3$}{5}&\dsgraphpairvalue{}{0}&\dsgraphpairvalue{$v_6$}{2}&\dsgraphpairvalue{$v_3$}{6}&\dsgraphpairvalue{}{0}&$\{v_1,v_3,v_6\}$&$\{v_2,v_4,v_5\}$&3&$(v_6,v_4)$\\\hline
+\dsgraphpairvalue{adjvex}{lowcost}&\dsgraphpairvalue{}{0}&\dsgraphpairvalue{$v_3$}{5}&\dsgraphpairvalue{}{0}&\dsgraphpairvalue{}{0}&\dsgraphpairvalue{$v_3$}{6}&\dsgraphpairvalue{}{0}&$\{v_1,v_3,v_6,v_4\}$&$\{v_2,v_5\}$&1&$(v_3,v_2)$\\\hline
+\dsgraphpairvalue{adjvex}{lowcost}&\dsgraphpairvalue{}{0}&\dsgraphpairvalue{}{0}&\dsgraphpairvalue{}{0}&\dsgraphpairvalue{}{0}&\dsgraphpairvalue{$v_2$}{3}&\dsgraphpairvalue{}{0}&$\{v_1,v_3,v_6,v_4,v_2\}$&$\{v_5\}$&4&$(v_2,v_5)$\\\hline
+\dsgraphpairvalue{adjvex}{lowcost}&\dsgraphpairvalue{}{0}&\dsgraphpairvalue{}{0}&\dsgraphpairvalue{}{0}&\dsgraphpairvalue{}{0}&\dsgraphpairvalue{}{0}&\dsgraphpairvalue{}{0}&$\{v_1,v_3,v_6,v_4,v_2,v_5\}$&$\{\}$&&\\\hline
+\end{tabular}

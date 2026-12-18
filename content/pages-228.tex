@@ -1,0 +1,28 @@
+% Physical page 228; printed page 220.
+\dsforestturn{220}{0}
+\noindent 在查找过程中只考虑各元素关键字之间的相对大小，记录在存储结构中的位置和其关键字无直接关系，其查找时间与表的长度有关，特别是当结点个数很多时，查找时要大量地与无效结点的关键字进行比较，致使查找速度很慢。如果能在元素的存储位置和其关键字之间建立某种直接关系，那么在进行查找时，就无需做比较或做很少次的比较，按照这种关系直接由关键字找到相应的记录。这就是\textbf{散列查找法}（Hash Search）的思想，它通过对元素的关键字值进行某种运算，直接求出元素的地址，即使用关键字到地址的直接转换方法，而不需要反复比较。因此，\textbf{散列查找法}又叫\textbf{杂凑法}或\textbf{散列法}。
+
+下面给出散列法中常用的几个术语。
+\begin{dsforeststeps}
+\dsforeststep \textbf{散列函数和散列地址}：在记录的存储位置 $p$ 和其关键字 key 之间建立一个确定的对应关系 $H$，使 $p=H(\mathrm{key})$，称这个对应关系 $H$ 为散列函数，$p$ 为散列地址。
+\dsforeststep \textbf{散列表}：一个有限连续的地址空间，用以存储按散列函数计算得到相应散列地址的数据记录。通常散列表的存储空间是一个一维数组，散列地址是数组的下标。
+\dsforeststep \textbf{冲突和同义词}：对不同的关键字可能得到同一散列地址，即 $\mathrm{key}_1\ne\mathrm{key}_2$，而 $H(\mathrm{key}_1)=H(\mathrm{key}_2)$，这种现象称为冲突。具有相同函数值的关键字对该散列函数来说称作同义词，$\mathrm{key}_1$ 与 $\mathrm{key}_2$ 互称为同义词。
+\end{dsforeststeps}
+例如，对 C 语言某些关键字集合建立一个散列表，关键字集合为
+\dssequence{$S_1=\{\text{main, int, float, while, return, break, switch, case, do}\}$}
+设定一个长度为 26 的散列表应该足够，散列表可定义为
+\dssequence{\texttt{char HT[26][8];}}
+假设散列函数的值取为关键字 key 中第一个字母在字母表 $\{\mathrm{a,b,\dotsc,z}\}$ 的序号（序号范围为 $0\sim25$），即
+\dssequence{$H(\mathrm{key})=\text{\texttt{key[0]}}-\text{\texttt{'a'}}$}
+其中，设 key 的类型是长度为 8 的字符数组，根据此散列函数构造的散列表如表\,\ref{tab:ds-hash-lexicon} 所示。
+\begin{dstable}{关键字集合 $S_1$ 对应的散列表}{tab:ds-hash-lexicon}
+\input{assets/hash/table-7-1}
+\end{dstable}
+假设关键字集合扩充为：
+\dssequence{$S_2=S_1+\{\text{short, default, double, static, for, struct}\}$}
+如果散列函数不变，新加入的七个关键字经过计算得到：$H(\mathrm{short})=H(\mathrm{static})=H(\mathrm{struct})=18$，$H(\mathrm{default})=H(\mathrm{double})=3$，$H(\mathrm{for})=5$，而 18、3 和 5 这几个位置均已存放相应的关键字，这就发生了冲突现象，其中，switch、short、static 和 struct 称为同义词；float 和 for 称为同义词，do、default 和 double 称为同义词。
+
+集合 $S_2$ 中的关键字仅有 15 个，仔细分析这 15 个关键字的特性，应该不难构造一个散列函数避免冲突。但在实际应用中，理想化的、不产生冲突的散列函数极少存在，这是因为通常散列表中关键字的取值集合远远大于表空间的地址集。例如，高级语言的编译程序要对源程序中的标识符建立一张符号表进行管理，多数都采取散列表。在设定散列函数时，考虑的查找关键字集合应包含所有可能产生的关键字，不同的源程序中使用的标识符一般也不相同，如果此语言规定标识符为长度不超过 8 的、字母开头的字母数字串，字母区分大小写，则标识符取值集合的大小为：
+\[
+C_{52}^{1}\times C_{62}^{7}\times7!=1.09\times10^{12}
+\]

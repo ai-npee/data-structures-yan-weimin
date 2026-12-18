@@ -1,0 +1,27 @@
+% Physical 137; printed 129.
+% The repeated lchild and 左孩子 in RTag below follow the original print.
+\begin{dssourcepage}{129}{odd}
+\begin{dsTreeTag}{RTag}
+0&\text{lchild域指示结点的左孩子}\\
+1&\text{lchild域指示结点的后继}
+\end{dsTreeTag}
+二叉树的二叉线索类型定义如下：
+\begin{dscode}[fontsize=\dsTreeCodeSize,vspace=3bp]
+//-----二叉树的二叉线索存储表示-----
+typedef struct BiThrNode
+{
+  TElemType data;
+  struct BiThrNode *lchild,*rchild;      //左右孩子指针
+  int LTag,RTag;                         //左右标志
+}BiThrNode,*BiThrTree;
+\end{dscode}
+以这种结点结构构成的二叉链表作为二叉树的存储结构，叫做\textbf{线索链表}，其中指向结点前驱和后继的指针，叫做\textbf{线索}。加上线索的二叉树称之为\textbf{线索二叉树}（Threaded Binary Tree）。对二叉树以某种次序遍历使其变为线索二叉树的过程叫做\textbf{线索化}。
+
+例如图\,\ref{fig:ds-tree-thread-storage}（a）所示为中序线索二叉树，与其对应的中序线索链表如图\,\ref{fig:ds-tree-thread-storage}（b）所示。其中实线为指针（指向左、右子树），虚线为线索（指向前驱和后继）。为了方便起见，仿照线性表的存储结构，在二叉树的线索链表上也添加一个头结点，并令其 lchild 域的指针指向二叉树的根结点，其 rchild 域的指针指向中序遍历时访问的最后一个结点；同时，令二叉树中序序列中第一个结点的 lchild 域指针和最后一个结点 rchild 域的指针均指向头结点。这好比为二叉树建立了一个双向线索链表，既可从第一个结点起顺后继进行遍历，也可从最后一个结点起顺前驱进行遍历。
+\begin{dsminorhead}{构造线索二叉树}
+由于线索二叉树构造的实质是将二叉链表中的空指针改为指向前驱或后继的线索，而前驱或后继的信息只有在遍历时才能得到，因此线索化的过程即为在遍历的过程中修改空指针的过程，可用递归算法。对二叉树按照不同的遍历次序进行线索化，可以得到不同的线索二叉树，包括先序线索二叉树、中序线索二叉树和后序线索二叉树。下面重点介绍中序线索化的算法。
+
+为了记下遍历过程中访问结点的先后关系，附设一个指针 pre 始终指向刚刚访问过的结点，而指针 p 指向当前访问的结点，由此记录下遍历过程中访问结点的先后关系。算法\,\ref{alg:ds-tree-thread-subtree} 是对树中任意一个结点 p 为根的子树中序线索化的过程，算法\,\ref{alg:ds-tree-thread-whole} 通过调用算法\,\ref{alg:ds-tree-thread-subtree} 来完成整个二叉树的中序线索化。
+\begin{dsfigure}{线索二叉树及其存储结构}{fig:ds-tree-thread-storage}\resizebox{.81\linewidth}{!}{\input{assets/treefirst/fig-5-16}}\end{dsfigure}
+\end{dsminorhead}
+\end{dssourcepage}

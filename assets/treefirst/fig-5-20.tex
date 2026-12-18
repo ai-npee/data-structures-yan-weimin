@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\scriptsize]
+\foreach \x/\y/\fields in {23/25/{data,child1,child2,\(\dots\),childd},0/0/{data,degree,child1,child2,\(\dots\),childd}} {
+\begin{scope}[shift={(\x,\y)}]
+\foreach \s[count=\i from 0] in \fields {
+\draw ({41*\i},0) rectangle ++(41,17);
+\node at ({41*(\i+.5)},8.5){\s};
+}
+\end{scope}
+}
+\end{tikzpicture}

@@ -1,0 +1,38 @@
+% Physical page 259; printed page 251.
+\dsforestturn{251}{1}
+\begin{dsfigure}{堆顶元素改变后调整堆的过程}{fig:ds-sort-heap-adjust}
+\input{assets/sort/fig-8-10}
+\end{dsfigure}
+上述过程就像过筛子一样，把较小的关键字逐层筛下去，而将较大的关键字逐层选上来。因此，称此方法为“筛选法”。
+
+假设 \texttt{r[s+1..m]} 已经是堆的情况下，按“筛选法”将 \texttt{r[s..m]} 调整为以 \texttt{r[s]} 为根的堆，算法实现如下。
+\begin{dsalgorithm}{筛选法调整堆}{alg:ds-sort-heap-adjust}
+\begin{dsalgdetail}{算法步骤}
+从 \texttt{r[2s]} 和 \texttt{r[2s+1]} 中选出关键字较大者，假设 \texttt{r[2s]} 的关键字较大，比较 \texttt{r[s]} 和 \texttt{r[2s]} 的关键字。
+\begin{dsforestcirc}
+\item 若 \texttt{r[s].key>=r[2s].key}，说明以 \texttt{r[s]} 为根的子树已经是堆，不必做任何调整。
+\item 若 \texttt{r[s].key<r[2s].key}，交换 \texttt{r[s]} 和 \texttt{r[2s]}。交换后，以 \texttt{r[2s+1]} 为根的子树仍是堆，如果以 \texttt{r[2s]} 为根的子树不是堆，则重复上述过程，将以 \texttt{r[2s]} 为根的子树调整为堆，直至进行到叶子结点为止。
+\end{dsforestcirc}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+void HeapAdjust(SqList &L,int s,int m)
+{//假设 r[s+1..m] 已经是堆，将 r[s..m] 调整为以 r[s] 为根的大根堆
+   rc=L.r[s];
+   for(j=2*s;j<=m;j*=2)               //沿 key 较大的孩子结点向下筛选
+   {
+      if(j<m&&L.r[j].key<L.r[j+1].key) ++j; //j 为 key 较大的记录的下标
+      if(rc.key>=L.r[j].key) break;     //rc 应插入在位置 s 上
+      L.r[s]=L.r[j];s=j;
+   }                                   //for
+   L.r[s]=rc;                          //插入
+}
+\end{dsforestcode}
+\end{dsalgdetail}
+\end{dsalgorithm}
+\begin{dsminorhead}{建初堆}\end{dsminorhead}
+要将一个无序序列调整为堆，就必须将其所对应的完全二叉树中以每一结点为根的子树都调整为堆。显然，只有一个结点的树必是堆，而在完全二叉树中，所有序号大于 $\lfloor n/2\rfloor$ 的结点都是叶子，因此以这些结点为根的子树均已是堆。这样，只需利用筛选法，从最后一个分支结点 $\lfloor n/2\rfloor$ 开始，依次将序号为 $\lfloor n/2\rfloor$、$\lfloor n/2\rfloor-1\cdots$、1 的结点作为根的子树都调整为堆即可。
+\begin{dsalgorithm}{建初堆}{alg:ds-sort-heap-create}
+\begin{dsalgdetail}{算法步骤}
+对于无序序列 \texttt{r[1}$\cdots$\texttt{n]}，从 $i=n/2$ 开始，反复调用筛选法 HeapAdjust（L,i,n），依次将以 \texttt{r[i]}，\texttt{r[i-1]}，$\cdots$，\texttt{r[1]} 为根的子树调整为堆。
+\end{dsalgdetail}

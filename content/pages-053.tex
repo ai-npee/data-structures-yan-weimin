@@ -1,0 +1,46 @@
+% Physical 053; printed 45.
+\begin{dssourcepage}{45}{odd}
+\begin{dsalgorithmcontinuation}{alg:ds-linear-merge-linked}
+\dsalgorithmstep 当指针 pa 和 pb 均未到达相应表尾时，则依次比较 pa 和 pb 所指向的元素值，从 LA 或 LB 中“摘取”元素值较小的结点插入到 LC 的最后。
+\dsalgorithmstep 将非空表的剩余段插入到 pc 所指结点之后。
+\dsalgorithmstep 释放 LB 的头结点。
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsLinkedCodeSize,vspace=2bp]
+void MergeList_L(LinkList &LA,LinkList &LB,LinkList &LC)
+{//已知单链表LA和LB的元素按值非递减排列
+ //归并LA和LB得到新的单链表LC，LC的元素也按值非递减排列
+   pa=LA->next;pb=LB->next;          //pa和pb的初值分别指向两个表的第一个结点
+   LC=LA;                           //用LA的头结点作为LC的头结点
+   pc=LC;                           //pc的初值指向LC的头结点
+   while(pa&&pb)
+   {//LA和LB均未到达表尾，依次“摘取”两表中值较小的结点插入到LC的最后
+      if(pa->data<=pb->data)         //“摘取”pa所指结点
+      {
+         pc->next=pa;               //将pa所指结点链接到pc所指结点之后
+         pc=pa;                     //pc指向pa
+         pa=pa->next;               //pa指向下一结点
+      }
+      else                          //“摘取”pb所指结点
+      {
+         pc->next=pb;               //将pb所指结点链接到pc所指结点之后
+         pc=pb;                     //pc指向pb
+         pb=pb->next;               //pb指向下一结点
+      }
+   }                               //while
+   pc->next=pa?pa:pb;               //将非空表的剩余段插入到pc所指结点之后
+   delete LB;                       //释放LB的头结点
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法分析}
+可以看出，算法\,\ref{alg:ds-linear-merge-linked} 的时间复杂度和算法\,\ref{alg:ds-linear-merge-sequential} 相同，但空间复杂度不同。在归并两个链表为一个链表时，不需要另建新表的结点空间，而只需将原来两个链表中结点之间的关系解除，重新按元素值非递减的关系将所有结点链接成一个链表即可，所以空间复杂度为 $O(1)$。
+\end{dsalgorithmphase}
+\end{dsalgorithmcontinuation}
+\section{案例分析与实现}\label{sec:linear-list-case-implementation}
+在\,\ref{sec:linear-list-cases} 节我们通过 3 个典型案例引入了线性表这种数据结构，本节结合线性表的基本操作对这 3 个案例作进一步的分析，然后给出案例中有关算法的具体实现。
+\begin{dscaserevisit}{case:linear-polynomial}{2.1}{一元多项式的运算}
+\begin{dsalgorithmphase}{案例分析}
+由\,\ref{sec:linear-list-cases} 节的讨论我们已知，一元多项式可以抽象成一个线性表。在计算机中，我们可以采用%
+\end{dsalgorithmphase}
+\end{dscaserevisit}
+\end{dssourcepage}

@@ -1,0 +1,39 @@
+% Physical page 233; printed page 225.
+\dsforestturn{225}{1}
+\noindent 成一个单链表，链表的头指针保存在 \texttt{HT[1]} 中，同理，可以构造其他几个单链表，整个散列表的结构如图\,\ref{fig:ds-hash-chaining} 所示。
+\begin{dsfigure}{用链地址法处理冲突时的散列表}{fig:ds-hash-chaining}
+\input{assets/hash/fig-7-30}
+\end{dsfigure}
+\end{dsexample}
+这种构造方法在具体实现时，依次计算各个关键字的散列地址，然后根据散列地址将关键字插入到相应的链表中。
+\subsection{散列表的查找}\label{sec:ds-hash-search}
+在散列表上进行查找的过程和创建散列表的过程基本一致。算法\,\ref{alg:ds-hash-search} 描述了开放地址法（线性探测法）处理冲突的散列表的查找过程。
+
+下面以开放地址法为例，给出散列表的存储表示。
+\begin{dsforestcode}
+//-----开放地址法散列表的存储表示-----
+#define m 20                       //散列表的表长
+typedef struct{
+   KeyType key;                    //关键字项
+   InfoType otherinfo;             //其他数据项
+}HashTable[m];
+\end{dsforestcode}
+\begin{dsalgorithm}{散列表的查找}{alg:ds-hash-search}
+\begin{dsalgdetail}{算法步骤}
+\begin{dsforestcirc}
+\item 给定待查找的关键字 key，根据造表时设定的散列函数计算 $H_0=H(\mathrm{key})$。
+\item 若单元 $H_0$ 为空，则所查元素不存在。
+\item 若单元 $H_0$ 中元素的关键字为 key，则查找成功。
+\item 否则重复下述解决冲突的过程：
+\begin{dsforestbullet}
+\item 按处理冲突的方法，计算下一个散列地址 $H_i$；
+\item 若单元 $H_i$ 为空，则所查元素不存在；
+\item 若单元 $H_i$ 中元素的关键字为 key，则查找成功。
+\end{dsforestbullet}
+\end{dsforestcirc}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+#define NULLKEY 0                  //单元为空的标记
+int SearchHash(HashTable HT,KeyType key)
+\end{dsforestcode}

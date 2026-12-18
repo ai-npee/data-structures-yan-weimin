@@ -1,0 +1,27 @@
+\begin{dsdiagram}[x=12.15bp,y=10.85bp,font=\fontsize{7.8bp}{9bp}\selectfont]{左图孩子链表、右图带双亲的孩子链表。数组索引零至九的结点依次是 A、B、C、D、R、E、F、G、H、K。右图的双亲索引依次为四、四、四、零、负一、零、二、六、六、六。根指针指向数组四。A 的孩子索引为三、五；C 的孩子索引为六；R 的孩子索引为零、一、二；F 的孩子索引为七、八、九。}
+\foreach \shift/\withparent in {0/0,15/1}{
+  \begin{scope}[xshift=\shift*12.15bp]
+  \foreach \i/\v/\p in {0/A/4,1/B/4,2/C/4,3/D/0,4/R/{-1},5/E/0,6/F/2,7/G/6,8/H/6,9/K/6}{
+    \node[anchor=east,inner sep=1bp] at (-1.55,-\i) {\i};
+    \ifnum\withparent=1 \dsforestarrayfield{-1}{-\i}{\p}\fi
+    \dsforestarrayfield{.04}{-\i}{\v}
+    \ifnum\i=0\def\headmark{}\else\ifnum\i=2\def\headmark{}\else\ifnum\i=4\def\headmark{}\else\ifnum\i=6\def\headmark{}\else\def\headmark{$\wedge$}\fi\fi\fi\fi
+    \dsforestarrayfield{1.08}{-\i}{\headmark}
+  }
+  \draw[ds/link] (-3.40,-4.15) -- (-2.1,-4.15);
+  \foreach \i/\links in {0/{3,5},2/{6},4/{0,1,2},6/{7,8,9}}{
+    \fill (1.08,-\i) circle[radius=1.25bp];
+    \foreach \v [count=\j] in \links{
+      \pgfmathsetmacro\dsfieldx{3.1+(\j-1)*2.74}
+      \dsforestfield{}{\dsfieldx}{-\i}{\v}
+      \edef\dsnextx{\dsfieldx+1.04}
+      \pgfmathtruncatemacro\islast{(\i==2)||(\i==0 && \j==2)||(\i>=4 && \j==3)}
+      \ifnum\islast=1 \dsforestfield{}{\dsnextx}{-\i}{$\wedge$}\else\dsforestfield{}{\dsnextx}{-\i}{}\fi
+      \ifnum\j=1\def\prevx{1.08}\else\edef\prevx{\dsfieldx-1.70}\fi
+      \draw[ds/link] (\prevx,-\i) -- ({\dsfieldx-.52},-\i);
+    }
+  }
+  \ifnum\withparent=0 \node at (3,-10.35) {（a）孩子链表};\else \node at (3,-10.35) {（b）带双亲的孩子链表};\fi
+  \end{scope}
+}
+\end{dsdiagram}

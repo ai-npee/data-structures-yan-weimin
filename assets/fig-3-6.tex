@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.55bp,>=latex,font=\fontsize{7.7bp}{9bp}\selectfont]
+\dsStackShortNode{20}{0}{e}{} \dsStackShortNode{20}{23}{}{} \dsStackShortNode{20}{70}{}{$\wedge$}
+\node at (3.5,4){S}; \node at (3.5,11){p}; \node at (3.5,29){S};
+\foreach \y in {4,11,29}{\draw[->] (7,\y)--(19.5,\y);}
+\draw (10,7)--(13,1) (12,7)--(15,1);
+\draw[->] (51,10)--(51,22.5); \draw[->] (51,32)--(51,43.5);
+\draw[densely dotted,line cap=round] (51,46)--(51,54);
+\draw[->] (51,57)--(51,69.5);
+\draw[->,densely dashed] (61,7) to[out=53,in=180] (85,22);
+\node[draw,rounded corners=6bp,rotate=-13,inner sep=2bp] at (102,25){存储池};
+\end{tikzpicture}

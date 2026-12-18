@@ -1,0 +1,44 @@
+% Physical 132; printed 124.
+\begin{dssourcepage}{124}{even}
+\noindent 栈顶记录）中指针所指的根结点；
+\begin{dsparagraphlist}
+\setcounter{dsparagraphitem}{2}
+\dssummaryitem 若是从右子树返回，则表明当前层的遍历结束，应继续退栈。从另一个角度看，这意味着遍历右子树时不再需要保存当前层的根指针，直接修改栈顶记录中的指针即可。
+\end{dsparagraphlist}
+\begin{dslinearalgorithm}{中序遍历的非递归算法}{alg:ds-tree-inorder-iter}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 初始化一个空栈 S，指针 p 指向根结点。
+\dsalgorithmstep 申请一个结点空间 q，用来存放栈顶弹出的元素。
+\dsalgorithmstep 当 p 非空或者栈 S 非空时，循环执行以下操作：
+\begin{dsTreeBullets}
+\item 如果 p 非空，则将 p 进栈，p 指向该结点的左孩子；
+\item 如果 p 为空，则弹出栈顶元素并访问，将 p 指向该结点的右孩子。
+\end{dsTreeBullets}
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsTreeCodeSize,vspace=2bp]
+void InOrderTraverse(BiTree T)
+{//中序遍历二叉树T的非递归算法
+  InitStack(S);p=T;
+  q=new BiTNode;
+  while(p||!StackEmpty(S))
+  {
+    if(p)                         //p非空
+    {
+      Push(S,p);                  //根指针进栈
+      p=p->lchild;                //根指针进栈，遍历左子树
+    }
+    else                          //p为空
+    {
+      Pop(S,q);                   //退栈
+      cout<<q->data;              //访问根结点
+      p=q->rchild;                //遍历右子树
+    }
+  }                               // while
+}
+\end{dscode}
+\end{dsalgorithmphase}
+按上述算法，图\,\ref{fig:ds-tree-traversal-process}（a）所示的二叉树的中序非递归遍历的栈 S 的变化过程如图\,\ref{fig:ds-tree-stack-stages} 所示。
+\begin{dsfigure}{非递归中序遍历时栈 S 的变化情况}{fig:ds-tree-stack-stages}\input{assets/treefirst/fig-5-12}\end{dsfigure}
+\end{dslinearalgorithm}
+\end{dssourcepage}

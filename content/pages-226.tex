@@ -1,0 +1,15 @@
+% Physical page 226; printed page 218.
+\dsforestturn{218}{0}
+\begin{dsfigure}{在 B-树中删除关键字的情形}{fig:ds-search-btree-deletion}
+\input{assets/search/fig-7-26}
+\end{dsfigure}
+在 B-树中删除结点的算法在此不再详述，读者可根据上述讨论自行写出此算法。
+\subsection{B+ 树}\label{sec:ds-search-bplus-tree}
+B+ 树是一种 B-树的变形树，更适合用于文件索引系统。严格来讲，它已不符合第\,\dscheckedref{ch:ds-tree-binary}{5}\,章中定义的树了。
+\begin{dsminorhead}{B+ 树和 B-树的差异}\end{dsminorhead}
+一棵 $m$ 阶的 B+ 树和 $m$ 阶的 B-树的差异在于：
+\begin{dsforeststeps}
+\dsforeststep 有 $n$ 棵子树的结点中含有 $n$ 个关键字；
+\dsforeststep 所有的叶子结点中包含了全部关键字的信息，以及指向含这些关键字记录的指针，且叶子结点本身依关键字的大小自小而大顺序链接；
+\dsforeststep 所有的非终端结点可以看成是索引部分，结点中仅含有其子树（根结点）中的最大（或
+\end{dsforeststeps}

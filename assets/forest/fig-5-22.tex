@@ -1,0 +1,5 @@
+\begin{dsdiagram}[font=\fontsize{8.2bp}{10bp}\selectfont]{三个存储域从左到右为 firstchild、data、nextsibling。}
+\node[ds/cell,text width=3.9em,align=center] (fc) {firstchild};
+\node[ds/cell,text width=3.1em,align=center,anchor=west] (dt) at (fc.east) {data};
+\node[ds/cell,text width=4.9em,align=center,anchor=west] at (dt.east) {nextsibling};
+\end{dsdiagram}

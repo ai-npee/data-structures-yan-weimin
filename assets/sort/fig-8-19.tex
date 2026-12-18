@@ -1,0 +1,49 @@
+\begin{dssortpicture}[x=11.6bp,y=12.3bp,font=\fontsize{6.65bp}{8bp}\selectfont]{置换选择过程的十二幅败者树，从各段号为零的初始化，逐个加入记录，直到输出当前归并段并选得下一段的 MINIMAX 记录。}
+\tikzset{runrec/.style={draw,rectangle split,rectangle split parts=2,fill=white,inner sep=.40bp,minimum width=9.5bp}}
+\def\showreplacement#1#2#3#4#5#6{%
+ \begin{scope}[shift={(#2,#3)}]%
+ \node[ds/cell,minimum width=10bp,minimum height=10bp,inner sep=.2bp] (#1q) at (0,0) {#4};
+ \ifnum#5=1\relax\node[anchor=east,inner sep=.9bp] at (#1q.west) {q=};\fi
+ \foreach \val [count=\j from 1] in {#6}{%
+  \ifcase\j\or\def\xx{0}\def\yy{-1.55}\or\def\xx{-2.01}\def\yy{-2.78}\or\def\xx{1.9}\def\yy{-2.78}\or\def\xx{-3.13}\def\yy{-4.16}\or\def\xx{-.91}\def\yy{-4.16}\fi
+  \dsnode[minimum size=10.2bp,inner sep=.25bp,fill=white]{#1b\j}{\xx,\yy}{\val}%
+ }%
+ \dsedge{#1q}{#1b1}\dsedge{#1b1}{#1b2}\dsedge{#1b1}{#1b3}\dsedge{#1b2}{#1b4}\dsedge{#1b2}{#1b5}
+ \node at (-.2,-7.05) {（#1）};%
+ \end{scope}%
+}%
+\def\replacementleaves#1#2{%
+ \foreach \value/\run [count=\i from 0] in {#2}{%
+  \ifcase\i\def\xx{1.34}\def\yy{1.61}\def\parent{3}\or\def\xx{2.47}\def\yy{1.61}\def\parent{3}\or\def\xx{-.60}\def\yy{1.67}\def\parent{4}\or\def\xx{.52}\def\yy{1.67}\def\parent{4}\or\def\xx{-.60}\def\yy{1.67}\def\parent{5}\or\def\xx{.52}\def\yy{1.67}\def\parent{5}\fi
+  \ifnum\i<2\relax\coordinate (#1pos\i) at ($ (#1b3.center)+({\xx-1.9},-\yy) $);%
+  \else\coordinate (#1pos\i) at ($ (#1b\parent.center)+(\xx,-\yy) $);\fi%
+  \node[runrec] (#1rec\i) at (#1pos\i) {\value\strut\nodepart{two}\run};%
+  \dsedge{#1b\parent}{#1rec\i}%
+  \node[fill=white,inner sep=0pt,anchor=south east] at (#1rec\i.north) {\i};%
+ }%
+}
+\showreplacement{a}{0}{0}{0}{0}{0,0,0,0,0}
+\showreplacement{b}{11}{0}{0}{0}{0,0,0,0,5}
+\showreplacement{c}{22}{0}{0}{0}{0,4,0,0,5}
+\showreplacement{d}{0}{-8.0}{0}{0}{0,4,0,3,5}
+\showreplacement{e}{11}{-8.0}{0}{0}{2,4,0,2,5}
+\showreplacement{f}{22}{-8.0}{0}{0}{3,4,1,2,5}
+\showreplacement{g}{0}{-16.2}{0}{1}{3,4,1,2,5}
+\showreplacement{h}{11}{-16.2}{1}{1}{3,4,0,2,5}
+\showreplacement{i}{22}{-16.2}{3}{1}{1,4,0,2,5}
+\showreplacement{j}{0}{-24.7}{1}{1}{4,3,0,2,5}
+\showreplacement{k}{11}{-24.7}{4}{1}{0,3,1,2,5}
+\showreplacement{l}{22}{-24.7}{4}{1}{0,3,1,2,5}
+\replacementleaves{a}{{}/0,{}/0,{}/0,{}/0,{}/0,{}/0}
+\replacementleaves{b}{{}/0,{}/0,{}/0,{}/0,{}/0,51/1}
+\replacementleaves{c}{{}/0,{}/0,{}/0,{}/0,49/1,51/1}
+\replacementleaves{d}{{}/0,{}/0,{}/0,39/1,49/1,51/1}
+\replacementleaves{e}{{}/0,{}/0,46/1,39/1,49/1,51/1}
+\replacementleaves{f}{{}/0,38/1,46/1,39/1,49/1,51/1}
+\replacementleaves{g}{29/1,38/1,46/1,39/1,49/1,51/1}
+\replacementleaves{h}{14/2,38/1,46/1,39/1,49/1,51/1}
+\replacementleaves{i}{14/2,61/1,46/1,39/1,49/1,51/1}
+\replacementleaves{j}{14/2,61/1,30/2,15/2,1/2,48/2}
+\replacementleaves{k}{14/2,52/2,30/2,15/2,1/2,48/2}
+\replacementleaves{l}{14/2,52/2,30/2,15/2,3/2,48/2}
+\end{dssortpicture}

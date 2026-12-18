@@ -1,0 +1,53 @@
+% Physical page 175; printed page 167.
+\dsforestturn{167}{1}
+\begin{dsforestcode}
+    struct
+    {
+       VerTexType adjvex;           //最小边在 U 中的那个顶点
+       ArcType    lowcost;          //最小边上的权值
+    }closedge[MVNum];
+\end{dsforestcode}
+\end{dsgraphlisting}
+\begin{dsalgorithm}{普里姆算法}{alg:ds-graph-prim}
+\begin{dsalgdetail}{算法步骤}
+\begin{dsforestcirc}
+\item 首先将初始顶点 $u$ 加入 $U$ 中，对其余的每一个顶点 $v_j$，将 closedge[j]均初始化为到 $u$ 的边信息。
+\item 循环 $n-1$ 次，做如下处理：
+\begin{dsforestbullet}
+\item 从各组边 closedge 中选出最小边 closedge[k]，输出此边；
+\item 将 $k$ 加入 $U$ 中；
+\item 更新剩余的每组最小边信息 closedge[j]，对于 $V-U$ 中的边，新增了一条从 $k$ 到 $j$ 的边，如果新边的权值比 closedge[j].lowcost 小，则将 closedge[j].lowcost 更新为新边的权值。
+\end{dsforestbullet}
+\end{dsforestcirc}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+    void MiniSpanTree_Prim(AMGraph G,VerTexType u)
+    {//无向网 G 以邻接矩阵形式存储，从顶点 u 出发构造 G 的最小生成树 T，输出 T 的各条边
+       k=LocateVex(G,u);                     //k 为顶点 u 的下标
+       for(j=0;j<G.vexnum;++j)               //对 V-U 的每一个顶点 vj，初始化 closedge[j]
+          if(j!=k) closedge[j]={u,G.arcs[k][j]}; //{adjvex, lowcost}
+       closedge[k].lowcost=0;                //初始，U={u}
+       for(i=1;i<G.vexnum;++i)
+       {//选择其余 n-1 个顶点，生成 n-1 条边 (n=G.vexnum)
+          k=Min(closedge);
+          //求出 T 的下一个结点：第 k 个顶点，closedge[k]中存有当前最小边
+          u0=closedge[k].adjvex;             //u0 为最小边的一个顶点，u0∈U
+          v0=G.vexs[k];                      //v0 为最小边的另一个顶点，v0∈V-U
+          cout<<u0<<v0;                      //输出当前的最小边 (u0, v0)
+          closedge[k].lowcost=0;             //第 k 个顶点并入 U 集
+          for(j=0;j<G.vexnum;++j)
+             if(G.arcs[k][j]<closedge[j].lowcost) //新顶点并入 U 后重新选择最小边
+                closedge[j]={G.vexs[k],G.arcs[k][j]};
+       }                                    //for
+    }
+\end{dsforestcode}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法分析}
+分析算法\,\ref{alg:ds-graph-prim}，假设网中有 $n$ 个顶点，则第一个进行初始化的循环语句的频度为 $n$，第二个循环语句的频度为 $n-1$。其中第二个有两个内循环：其一是在 closedge[v].lowcost 中求最小值，其频度为 $n-1$；其二是重新选择具有最小权值的边，其频度为 $n$。由此，普里姆算法的时间复杂度为 $O(n^2)$，与网中的边数无关，因此适用于求稠密网的最小生成树。
+\end{dsalgdetail}
+\end{dsalgorithm}
+\begin{dsexample}{ex:ds-graph-prim}
+利用算法\,\ref{alg:ds-graph-prim}，对图\,\ref{fig:ds-prim-stages}（a）所示的连通网 $G_5$ 从顶点 $v_1$ 开始构造最小生成树，给出算法中各参量的变化。
+
+各参量的变化如表\,\ref{tab:ds-graph-prim} 所示。

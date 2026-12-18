@@ -1,0 +1,48 @@
+% Physical 114; printed 106.
+\begin{dssourcepage}{106}{even}
+\noindent 为了线性取到每个可行的长度为 $m$ 的模式串，可将存储病毒 DNA 序列的字符串长度扩大为 $2m$，将病毒 DNA 序列连续存储两次。然后循环 $m$ 次，依次取得每个长度为 $m$ 的环状字符串，将此字符串作为模式串，将人的 DNA 序列作为主串，调用 BF 算法进行模式匹配。只要匹配成功，即可中止循环，表明该人感染了对应的病毒；否则，循环 $m$ 次结束循环时，可通过 BF 算法的返回值判断该人是否感染了对应的病毒。
+\begin{dslinearalgorithm}{病毒感染检测}{alg:ds-string-circular-toy}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 从文件中读取待检测的任务数 $num$。
+\dsalgorithmstep 根据 $num$ 个数依次检测每对病毒 DNA 和人的 DNA 是否匹配，循环 $num$ 次，执行以下操作：
+\begin{dsitems}
+\item 从文件中分别读取一对病毒 DNA 序列和人的 DNA 序列；
+\item 设置一个标志性变量 flag，用来标识是否匹配成功，初始为 0，表示未匹配；
+\item 病毒 DNA 序列的长度是 $m$，将存储病毒 DNA 序列的字符串长度扩大为 $2m$，将病毒 DNA 序列连续存储两次；
+\item 循环 $m$ 次，重复执行以下操作：
+\begin{dsPrecedenceCases}
+\item 依次取得每个长度为 $m$ 的病毒 DNA 环状字符串；
+\item 将此字符串作为模式串，将人的 DNA 序列作为主串，调用 BF 算法进行模式匹配，将匹配结果返回赋值给 flag；
+\item 若 flag 非 0，表示匹配成功，中止循环，表明该人感染了对应的病毒。
+\end{dsPrecedenceCases}
+\item 退出循环时，判断 flag 的值，若 flag 非 0，输出“YES”，否则，输出“NO”。
+\end{dsitems}
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsStringCodeSize,vspace=2bp]
+void Virus_detection()
+{//利用BF算法实现病毒检测
+  ifstream inFile("病毒感染检测输入数据.txt");
+  ofstream outFile("病毒感染检测输出结果.txt");
+  inFile>>num;                       //读取待检测的任务数
+  while(num--)                       //依次检测每对病毒DNA和人的DNA是否匹配
+  {
+    inFile>>Virus.ch+1;              //读取病毒DNA序列，字符串从下标1开始存放
+    inFile>>Person.ch+1;             //读取人的DNA序列
+    Vir=Virus.ch;                    //将病毒DNA临时暂存在Vir中，以备输出
+    flag=0;                          //用来标识是否匹配，初始为0，匹配后为非0
+    m=Virus.length;                  //病毒DNA序列的长度是m
+    for(i=m+1,j=1;j<=m;j++)
+      Virus.ch[i++]=Virus.ch[j];     //将病毒字符串的长度扩大2倍
+    Virus.ch[2*m+1]='\0';           //添加结束符号
+    for(i=0;i<m;i++)                 //依次取得每个长度为m的病毒DNA环状字符串temp
+    {
+      for(j=1;j<=m;j++) temp.ch[j]=Virus.ch[i+j];
+      temp.ch[m+1]='\0';            //添加结束符号
+      flag=Index_BF(Person,temp,1);   //模式匹配
+      if(flag) break;                 //匹配即可退出循环
+    }                                //for
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dssourcepage}

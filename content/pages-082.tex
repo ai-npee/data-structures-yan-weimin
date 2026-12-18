@@ -1,0 +1,35 @@
+% Physical 082; printed 74.
+\begin{dssourcepage}{74}{even}
+\begin{dsminorhead}{入队}
+和循环队列的入队操作不同的是，链队在入队前不需要判断队是否满，需要为入队元素动态分配一个结点空间，如图\,\ref{fig:ds-linked-queue-operations}（b）和（c）所示。
+\begin{dsfigure}{队列运算指针变化情况}{fig:ds-linked-queue-operations}\input{assets/fig-3-16}\end{dsfigure}
+\begin{dslinearalgorithm}{链队的入队}{alg:ds-linked-queue-enqueue}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 为入队元素分配结点空间，用指针 p 指向。
+\dsalgorithmstep 将新结点数据域置为 e。
+\dsalgorithmstep 将新结点插入到队尾。
+\dsalgorithmstep 修改队尾指针为 p。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+Status EnQueue(LinkQueue &Q,QElemType e)
+{//插入元素e为Q的新的队尾元素
+  p=new QNode;                      //为入队元素分配结点空间，用指针p指向
+  p->data=e;                        //将新结点数据域置为e
+  p->next=NULL; Q.rear->next=p;     //将新结点插入到队尾
+  Q.rear=p;                         //修改队尾指针
+  return OK;
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\begin{dsminorhead}{出队}
+和循环队列一样，链队在出队前也需要判断队列是否为空，不同的是，链队在出队后需要释放出队头元素的所占空间，如图\,\ref{fig:ds-linked-queue-operations}（d）所示。
+\begin{dslinearalgorithm}{链队的出队}{alg:ds-linked-queue-dequeue}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 判断队列是否为空，若空则返回 ERROR。
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\end{dssourcepage}

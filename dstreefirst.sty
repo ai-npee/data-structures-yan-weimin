@@ -1,0 +1,36 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dstreefirst}[2026/12/18 core trees and binary trees]
+\RequirePackage{dsstrings,dsforest}
+\newcommand\dsTreeCodeSize{\fontsize{8.28bp}{11.35bp}\selectfont}
+\tikzset{dstreecircle/.style={circle,draw,inner sep=0pt,minimum size=11bp,line width=.49bp},
+dstreesmall/.style={circle,draw,inner sep=0pt,minimum size=8.5bp,line width=.43bp}}
+\newcommand\dsTreeNode[4]{\node[dstreecircle] (#1) at (#2,#3){#4};}
+\newcommand\dsTreeEdge[2]{\draw (#1)--(#2);}
+\newcommand\dsTreeBlob[3]{\begin{scope}[shift={(#1,#2)},xscale=#3]
+ \draw (1,-2) .. controls (-5,-4) and (-12,1) .. (-14,9) .. controls (-18,21) and (-7,24) .. (-3,20)
+ .. controls (2,16) and (1,11) .. (-2,8) .. controls (-5,3) and (-2,1) .. (1,-2);
+\end{scope}}
+\newenvironment{dsTreeCodeTables}{\par\noindent\begin{minipage}[b]{.30\linewidth}\centering}{\end{minipage}\par}
+\newcommand\dsTreeNextCodeTable{\end{minipage}\hfill\begin{minipage}[b]{.30\linewidth}\centering}
+\NewDocumentEnvironment{dsTreeCodePanel}{m +b}{\par #1\par\smallskip\begin{tabularx}{\linewidth}{C|C}\hline 字符&编码\\\hline #2\hline\end{tabularx}\par}{}
+\newenvironment{dsTreeADT}{\begin{dsADTSpec}}{\end{dsADTSpec}}
+\newcounter{dsTreeProperty}[chapter]
+\newenvironment{dsTreeProperty}{\refstepcounter{dsTreeProperty}\par\textbf{性质\,\thedsTreeProperty}\quad\ignorespaces}{\par}
+\newenvironment{dsTreeProof}{\par\textbf{证明：}\ignorespaces}{\par}
+\newcommand\dsTreeMath[1]{\par\noindent\hfil\(\displaystyle #1\)\hfil\par}
+\newcommand\dsTreeRecord[4]{\begin{scope}[shift={(#2,#3)}]
+ \foreach \symbol[count=\idx from 0] in {#4}{
+  \draw ({9.1*\idx},-5.3) rectangle ++(9.1,10.6);
+  \node[inner sep=0pt] (#1\idx) at ({9.1*(\idx+.5)},0){\symbol};
+ }\end{scope}}
+\newenvironment{dsminorresume}{\par}{\par}
+\usetikzlibrary{shapes.geometric}
+\newenvironment{dsTreeBullets}{\begin{list}{\textbullet}{\setlength{\leftmargin}{3.6em}\setlength{\rightmargin}{0pt}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\labelsep}{.65em}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}}}{\end{list}}
+\NewDocumentEnvironment{dsTreeTag}{m +b}{\par\noindent\hspace*{2em}\(\mathrm{#1}=\begin{cases}#2\end{cases}\)\par}{}
+\newcounter{dsTreeCaseCount}
+\newenvironment{dsTreeCases}{\par\begingroup\setcounter{dsTreeCaseCount}{0}}{\par\endgroup}
+\newcommand\dsTreeCase{\par\stepcounter{dsTreeCaseCount}\indent\dscircled{\arabic{dsTreeCaseCount}}\enspace\ignorespaces}
+\DeclareRobustCommand\dsTreeFootSymbol{{\dsCircledFont ①}}
+\newenvironment{dsTreeTextSide}{\par\noindent\begin{minipage}[t]{.675\linewidth}\vspace{0pt}\setlength\parindent{2em}}{\end{minipage}\par}
+\newcommand\dsTreeTextAside[1]{\end{minipage}\hfill\begin{minipage}[t]{.305\linewidth}\vspace{0pt}#1}
+\endinput

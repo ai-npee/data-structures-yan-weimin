@@ -1,0 +1,32 @@
+% Physical 039; printed 31.
+\begin{dssourcepage}{31}{odd}
+\begin{dscode}[fontsize={\fontsize{8.6bp}{11.35bp}\selectfont},vspace=1bp]
+   struct LNode *next;            //结点的指针域
+}LNode,*LinkList;                 //LinkList为指向结构体LNode的指针类型
+\end{dscode}
+\begin{dsnote}
+\begin{dsparagraphlist}
+\dssummaryitem 这里定义的是单链表中每个结点的存储结构，它包括两部分：存储结点的数据域 data，其类型用通用类型标识符 ElemType 表示（例如，用链表表示案例\,\ref{case:linear-polynomial} 中的图书信息时，只需将 ElemType 替换为\dsref{sec:linear-seq-storage-subs}{2.4.1} 定义的 Book 数据类型即可）；存储后继结点位置的指针域 next，其类型为指向结点的指针类型 LNode *。
+\dssummaryitem 为了提高程序的可读性，在此对同一结构体指针类型起了两个名称，LinkList 与 LNode *，两者本质上是等价的。通常习惯上用 LinkList 定义单链表，强调定义的是某个单链表的头指针；用 LNode *定义指向单链表中任意结点的指针变量。例如，若定义 LinkList L，则 L 为单链表的头指针，若定义 LNode *p，则 p 为指向单链表中某个结点的指针，用 *p 代表该结点。当然也可以使用定义 LinkList p，这种定义形式完全等价于 LNode *p。
+\dssummaryitem 单链表是由表头指针唯一确定，因此单链表可以用头指针的名字来命名。若头指针名是 L，则简称该链表为表 L。
+\dssummaryitem 注意区分指针变量和结点变量两个不同的概念，若定义 LinkList p 或 LNode *p，则 p 为指向某结点的指针变量，表示该结点的地址；而 *p 为对应的结点变量，表示该结点的名称。
+\end{dsparagraphlist}
+\end{dsnote}
+一般情况下，为了处理方便，在单链表的第一个结点之前附设一个结点，称之为\textbf{头结点}。图\,\ref{fig:ds-linked-list-shape} 所示的单链表增加头结点后如图\,\ref{fig:ds-linked-list-head-shape} 所示。
+\begin{dsfigure}{增加头结点的单链表的逻辑状态}{fig:ds-linked-list-head-shape}\input{assets/fig-2-9}\end{dsfigure}
+下面对首元结点、头结点、头指针三个容易混淆的概念加以说明。
+\begin{dsnote}
+\begin{dsparagraphlist}
+\dssummaryitem 首元结点是指链表中存储第一个数据元素 $a_1$ 的结点。如图\,\ref{fig:ds-linked-list-shape} 或图\,\ref{fig:ds-linked-list-head-shape} 所示的结点“ZHAO”。
+\dssummaryitem 头结点是在首元结点之前附设的一个结点，其指针域指向首元结点。头结点的数据域可以不存储任何信息，也可存储与数据元素类型相同的其他附加信息。例如，当数据元素为整型时，头结点的数据域中可存放该线性表的长度。
+\dssummaryitem 头指针是指向链表中第一个结点的指针。若链表设有头结点，则头指针所指结点为线性表的头结点；若链表不设头结点，则头指针所指结点为该线性表的首元结点。
+\end{dsparagraphlist}
+\end{dsnote}
+链表增加头结点的作用如下。
+\begin{dsnameditem}{（1）便于首元结点的处理}
+增加了头结点后，首元结点的地址保存在头结点（即其“前驱”结点）的指针域中，则对链表的第一个数据元素的操作与其他数据元素相同，无需进行特殊处理。
+\end{dsnameditem}
+\begin{dsnameditem}{（2）便于空表和非空表的统一处理}
+当链表不设头结点时，假设 L 为单链表的头指针，它应该指向首元结点，则当单链表为长度 $n$ 为 0 的空表时，L 指针为空（判定空表的条件可记为：L==NULL）。
+\end{dsnameditem}
+\end{dssourcepage}

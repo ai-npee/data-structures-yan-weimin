@@ -1,0 +1,53 @@
+% Physical 071; printed 63.
+\begin{dssourcepage}{63}{odd}
+采取“分治法”进行递归求解的问题需要满足以下三个条件。
+\begin{dsparagraphlist}
+\dssummaryitem 能将一个问题转变成一个新问题，而新问题与原问题的解法相同或类同，不同的仅是处理的对象，并且这些处理对象更小且变化有规律。
+\dssummaryitem 可以通过上述转化而使问题简化。
+\dssummaryitem 必须有一个明确的递归出口，或称递归的边界。
+\end{dsparagraphlist}
+“分治法”求解递归问题算法的一般形式为：
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=3bp]
+void p(参数表)
+{
+  if(递归结束条件成立)可直接求解;           //递归终止的条件
+  else p(较小的参数);                       //递归步骤
+}
+\end{dscode}
+可见，上述阶乘函数和 Fibonacci 数列的递归过程均与此一般形式相对应。
+\begin{dsminorhead}{数据结构是递归的}
+某些数据结构本身具有递归的特性，则它们的操作可递归地描述。
+
+例如，对于链表，其结点 LNode 的定义由数据域 data 和指针域 next 组成，而指针域 next 是一种指向 LNode 类型的指针，即 LNode 的定义中又用到了其自身，所以链表是一种递归的数据结构。
+
+对于递归的数据结构，相应算法采用递归的方法来实现特别方便。链表的创建和链表结点的遍历输出都可以采用递归的方法。算法\,\ref{alg:ds-recur-traverse-list} 是从前向后遍历输出链表结点的递归算法，调用此递归函数前，参数 p 指向单链表的首元结点，在递归过程中，p 不断指向后继结点，直到 p 为 NULL 时递归结束。显然，这个问题满足上述给出的采用“分治法”进行递归求解的问题需要满足的三个条件。
+\begin{dslinearalgorithm}{遍历输出链表中各个结点的递归算法}{alg:ds-recur-traverse-list}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 如果 p 为 NULL，递归结束返回。
+\dsalgorithmstep 否则输出 p->data，p 指向后继结点继续递归。
+\end{dsalgorithmphase}
+\smallskip
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+void TraverseList(LinkList p)
+{
+  if(p==NULL) return;              //递归终止
+  else
+  {
+    cout<<p->data<<end;             //输出当前结点的数据域
+    TraverseList(p->next);          //p指向后继结点继续递归
+  }
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+在递归算法中，如果当递归结束条件成立，只执行 return 操作时，“分治法”求解递归问题算法的一般形式可以简化为：
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=3bp]
+void p(参数表)
+{
+  if(递归结束条件不成立)
+    p(较小的参数);
+}
+\end{dscode}
+\end{dsminorhead}
+\end{dssourcepage}

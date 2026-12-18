@@ -1,0 +1,42 @@
+% Physical page 182; printed page 174. Continuation of Example 6.2.
+\dsforestturn{174}{0}
+\noindent 反过来排列，得到路径 0、4、3、5，这就是源点 $v_0$ 到终点 $v_5$ 的最短路径。
+\ifdsgraphcontinuingexample\end{dsexample}\fi
+\fontsize{9.9bp}{13.45bp}\selectfont
+\begin{dsalgdetail}{算法分析}
+算法\,\dsgraphchecked{alg:ds-graph-dijkstra}{6.10} 求解最短路径的主循环共进行 $n-1$ 次，每次执行的时间是 $O(n)$，所以算法的时间复杂度是 $O(n^2)$。如果用带权的邻接表作为有向图的存储结构，则虽然修改 D 的时间可以减少，但由于在 D 向量中选择最小分量的时间不变，所以时间复杂度仍为 $O(n^2)$。
+\end{dsalgdetail}
+人们可能只希望找到从源点到某一个特定终点的最短路径，但是，这个问题和求源点到其他所有顶点的最短路径一样复杂，也需要利用迪杰斯特拉算法来解决，其时间复杂度仍为 $O(n^2)$。
+\begin{dsminorhead}{每一对顶点之间的最短路径}\end{dsminorhead}
+求解每一对顶点之间的最短路径有两种方法：其一是分别以图中的每个顶点为源点共调用 $n$ 次迪杰斯特拉算法；其二是采用下面介绍的弗洛伊德（Floyd）算法。两种算法的时间复杂度均为 $O(n^3)$，但后者形式上较简单。
+
+弗洛伊德算法仍然使用带权的邻接矩阵 arcs 来表示有向网 $G$，求从顶点 $v_i$ 到 $v_j$ 的最短路径。
+
+算法的实现要引入以下辅助的数据结构。
+\begin{dsforeststeps}
+\dsforeststep 二维数组 Path[i][j]：最短路径上顶点 $v_j$ 的前一顶点的序号。
+\dsforeststep 二维数组 D[i][j]：记录顶点 $v_i$ 和 $v_j$ 之间的最短路径长度。
+\end{dsforeststeps}
+\begin{dsalgorithm}{弗洛伊德算法}{alg:ds-graph-floyd}
+\begin{dsalgdetail}{算法步骤}
+将 $v_i$ 到 $v_j$ 的最短路径长度初始化，即 D[i][j] = G.arcs[i][j]，然后进行 $n$ 次比较和更新。
+\begin{dsforestcirc}
+\item 在 $v_i$ 和 $v_j$ 间加入顶点 $v_0$，比较 $(v_i,v_j)$ 和 $(v_i,v_0,v_j)$ 的路径长度，取其中较短者作为 $v_i$ 到 $v_j$ 的中间顶点序号不大于 0 的最短路径。
+\item 在 $v_i$ 和 $v_j$ 间加入顶点 $v_1$，得到 $(v_i,\cdots,v_1)$ 和 $(v_1,\cdots,v_j)$，其中 $(v_i,\cdots,v_1)$ 是 $v_i$ 到 $v_1$ 的且中间顶点的序号不大于 0 的最短路径，$(v_1,\cdots,v_j)$ 是 $v_1$ 到 $v_j$ 的且中间顶点的序号不大于 0 的最短路径，这两条路径已在上一步中求出。比较 $(v_i,\cdots,v_1,\cdots,v_j)$ 与上一步求出的 $v_i$ 到 $v_j$ 的中间顶点序号不大于 0 的最短路径，取其中较短者作为 $v_i$ 到 $v_j$ 的中间顶点序号不大于 1 的最短路径。
+\item 依次类推，在 $v_i$ 和 $v_j$ 间加入顶点 $v_k$，若 $(v_i,\cdots,v_k)$ 和 $(v_k,\cdots,v_j)$ 分别是从 $v_i$ 到 $v_k$ 和从 $v_k$ 到 $v_j$ 的中间顶点的序号不大于 $k-1$ 的最短路径，则将 $(v_i,\cdots,v_k,\cdots,v_j)$ 和已经得到的从 $v_i$ 到 $v_j$ 且中间顶点序号不大于 $k-1$ 的最短路径相比较，其长度较短者便是从 $v_i$ 到 $v_j$ 的中间顶点的序号不大于 $k$ 的最短路径。这样，经过 $n$ 次比较后，最后求得的必是从 $v_i$ 到 $v_j$ 的最短路径。按此方法，可以同时求得各对顶点间的最短路径。
+\end{dsforestcirc}
+根据上述求解过程，图中的所有顶点对 $v_i$ 和 $v_j$ 间的最短路径长度对应一个 $n$ 阶方阵 D。在上述 $n+1$ 步中，D 的值不断变化，对应一个 $n$ 阶方阵序列。
+
+$n$ 阶方阵序列可定义为：
+\dssequence{$D^{(-1)},D^{(0)},D^{(1)},\cdots,D^{(k)},\cdots,D^{(n-1)}$}
+其中，
+\begin{gather*}
+D^{(-1)}[i][j]=\text{G.arcs}[i][j]\\
+D^{(k)}[i][j]=\operatorname{Min}\{D^{(k-1)}[i][j],\,D^{(k-1)}[i][k]+D^{(k-1)}[k][j]\}\qquad 0\le k\le n-1
+\end{gather*}
+显然，$D^{(1)}[i][j]$ 是从 $v_i$ 到 $v_j$ 的中间顶点的序号不大于 1 的最短路径的长度；$D^{(k)}[i][j]$ 是从 $v_i$ 到 $v_j$ 的中间顶点的序号不大于 $k$ 的最短路径的长度；$D^{(n-1)}[i][j]$ 就是从 $v_i$ 到 $v_j$ 的最短路径的长度。
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+    void ShortestPath_Floyd(AMGraph G)
+\end{dsforestcode}

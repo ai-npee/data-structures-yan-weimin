@@ -1,0 +1,23 @@
+% Physical 096; printed 88.
+\begin{dssourcepage}{88}{even}
+\noindent 一个或多个空格组成的串“\quad”称为\textbf{空格串}（blank string，请注意：此处不是空串），其长度为串中空格字符的个数。为了清楚起见，以后我们用符号“$\varnothing$”来表示“空串”。
+\section[案例引入]{案\quad 例\quad 引\quad 入}\label{sec:ds-string-cases}
+字符串在实际中有极为广泛的应用，在文字编辑、信息检索、语言编译等软件系统中，字符串均是重要的操作对象；在网络入侵检测、计算机病毒特征码匹配以及 DNA 序列匹配等应用中，都需要进行串匹配，也称模式匹配。
+\begin{dscase}{case:ds-string-virus-toy}{病毒感染检测}
+医学研究者最近发现了某些新病毒，通过对这些病毒的分析，得知它们的 DNA 序列都是环状的。现在研究者已收集了大量的病毒 DNA 和人的 DNA 数据，想快速检测出这些人是否感染了相应的病毒。为了方便研究，研究者将人的 DNA 和病毒 DNA 均表示成由一些字母组成的字符串序列，然后检测某种病毒 DNA 序列是否在患者的 DNA 序列中出现过，如果出现过，则此人感染了该病毒，否则没有感染。例如，假设病毒的 DNA 序列为 baa，患者 1 的 DNA 序列为 aaabbba，则感染，患者 2 的 DNA 序列为 babbba，则未感染。（注意，人的 DNA 序列是线性的，而病毒的 DNA 序列是环状的）
+
+研究者将待检测的数据保存在一个文本文件中，文件格式和内容规定如下（图\,\ref{fig:ds-string-input-window} 截取了部分数据）。
+
+文件有 num+1 行，第一行有一个整数 num，表示有 num 个待检测的任务（num<=300）。
+
+接下来每行 i（2<=i<=num+1）对应一个任务，每行有两个数据，用空格分隔，第一个数据表示病毒的 DNA 序列（长度<=6000），第二个数据表示人的 DNA 序列（长度<=10000）。
+
+要求将检测结果输出到文件中，文件中包括 num 行，每行有三个数据，用空格分隔，前两个数据分别表示输入文件中对应病毒的 DNA 序列人的 DNA 序列，如果该人感染了对应的病毒，该行第三个数据则为“YES”，否则为“NO”。图\,\ref{fig:ds-string-input-window} 数据对应的输出结果如图\,\ref{fig:ds-string-output-window} 所示。
+\begin{dsComputerTextWindows}
+\begin{dsfigure}{病毒感染检测输入数据}{fig:ds-string-input-window}\dsStringSampleWindow{input}\end{dsfigure}
+\dsComputerNextWindow
+\begin{dsfigure}{病毒感染检测输出结果}{fig:ds-string-output-window}\dsStringSampleWindow{results}\end{dsfigure}
+\end{dsComputerTextWindows}
+这个案例中要处理的操作对象便是字符串，将病毒的 DNA 序列看作是子串，患者的 DNA 序列看作是主串，检测任务的实质就是看子串是否在主串中出现过，即\,\ref{sec:ds-string-pattern-match}\,小节讨论的字符串的模式匹配算法。但因为此案例中病毒的 DNA 序列是环状的，这样需要对传统模式匹配算法进行改进。案例的具体分析与实现在\,\dsref{sec:ds-string-case-revisit}{4.6}\,节给出。
+\end{dscase}
+\end{dssourcepage}

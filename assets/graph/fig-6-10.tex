@@ -1,0 +1,7 @@
+\begin{dsgraphpic}{网 N 的十条有向加权边：一到二为五，一到四为七，二到三为四，三到一为八，三到六为九，四到三为五，四到六为六，五到四为五，六到一为三，六到五为一。右侧为该网的六乘六邻接矩阵。}
+\dsgraphvertices{a/0/0/\dsgraphv1,b/6.1/0/\dsgraphv2,c/8.65/-2.86/\dsgraphv3,d/3.98/-6.55/\dsgraphv4,e/-.05/-4.88/\dsgraphv5,f/-.88/-2.86/\dsgraphv6}
+\foreach \source/\target/\weight/\side in {a/b/5/above,a/d/7/right,b/c/4/right,c/a/8/above,c/f/9/above,d/c/5/below,d/f/6/above,e/d/5/below,f/a/3/left,f/e/1/left}{\draw[ds/link] (\source) -- node[\side,inner sep=.8bp] {\weight} (\target);}
+\node at (3.7,-8.28) {（a）网 N};
+\node[anchor=west] at (10.8,-4.1) {$\dsgraphmatrix{\infty&5&\infty&7&\infty&\infty\\\infty&\infty&4&\infty&\infty&\infty\\8&\infty&\infty&\infty&\infty&9\\\infty&\infty&5&\infty&\infty&6\\\infty&\infty&\infty&5&\infty&\infty\\3&\infty&\infty&\infty&1&\infty}$};
+\node at (15.35,-8.28) {（b）邻接矩阵};
+\end{dsgraphpic}

@@ -1,0 +1,62 @@
+% Physical 080; printed 72.
+\begin{dssourcepage}{72}{even}
+\begin{dsminorhead}{求队列长度}
+对于非循环队列，尾指针和头指针的差值便是队列长度，而对于循环队列，差值可能为负数，所以需要将差值加上 MAXQSIZE，然后与 MAXQSIZE 求余。
+\begin{dslinearalgorithm}{求循环队列的长度}{alg:ds-circular-queue-length}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+int QueueLength(SqQueue Q)
+{//返回Q的元素个数，即队列的长度
+  return(Q.rear-Q.front+MAXQSIZE)%MAXQSIZE;
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\begin{dsminorhead}{入队}
+入队操作是指在队尾插入一个新的元素。
+\begin{dslinearalgorithm}{循环队列的入队}{alg:ds-circular-queue-enqueue}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 判断队列是否满，若满则返回 ERROR。
+\dsalgorithmstep 将新元素插入队尾。
+\dsalgorithmstep 队尾指针加 1。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+Status EnQueue(SqQueue &Q,QElemType e)
+{//插入元素e为Q的新的队尾元素
+  if((Q.rear+1)%MAXQSIZE==Q.front)     //尾指针在循环意义上加1后等于头指针，表明队满
+    return ERROR;
+  Q.base[Q.rear]=e;                   //新元素插入队尾
+  Q.rear=(Q.rear+1)%MAXQSIZE;          //队尾指针加1
+  return OK;
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\begin{dsminorhead}{出队}
+出队操作是将队头元素删除。
+\begin{dslinearalgorithm}{循环队列的出队}{alg:ds-circular-queue-dequeue}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 判断队列是否为空，若空则返回 ERROR。
+\dsalgorithmstep 保存队头元素。
+\dsalgorithmstep 队头指针加 1。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+Status DeQueue(SqQueue &Q,QElemType &e)
+{//删除Q的队头元素，用e返回其值
+  if(Q.front==Q.rear) return ERROR;   //队空
+  e=Q.base[Q.front];                  //保存队头元素
+  Q.front=(Q.front+1)%MAXQSIZE;        //队头指针加1
+  return OK;
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\begin{dsminorhead}{取队头元素}
+当队列非空时，此操作返回当前队头元素的值，队头指针保持不变。
+\end{dsminorhead}
+\end{dssourcepage}

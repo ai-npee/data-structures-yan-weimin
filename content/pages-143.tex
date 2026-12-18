@@ -1,0 +1,37 @@
+% Physical page 143; printed page 135.
+\dsforestturn{135}{1}
+\begin{dsfigure}{森林与二叉树的对应关系示例}{fig:ds-forest-binary}
+\input{assets/forest/fig-5-24}
+\end{dsfigure}
+
+这个一一对应的关系说明森林或树与二叉树可以相互转换。
+\begin{dsminorhead}{森林转换成二叉树}\end{dsminorhead}
+如果 $F=\{T_1,T_2,\dots,T_m\}$ 是森林，则可按如下规则转换成一棵二叉树 $B=(root,LB,RB)$。
+\begin{dsforeststeps}
+\dsforeststep 若 $F$ 为空，即 $m=0$，则 $B$ 为空树；
+\dsforeststep 若 $F$ 非空，即 $m\ne0$，则 $B$ 的根 root 即为森林中第一棵树的根 $\mathrm{ROOT}(T_1)$；$B$ 的左子树 $LB$ 是从 $T_1$ 中根结点的子树森林 $F_1=\{T_{11},T_{12},\dots,T_{1m}\}$ 转换而成的二叉树；其右子树 $RB$ 是从森林 $F'=\{T_2,T_3,\dots,T_m\}$ 转换而成的二叉树。
+\end{dsforeststeps}
+\begin{dsminorhead}{二叉树转换成森林}\end{dsminorhead}
+如果 $B=(root,LB,RB)$ 是一棵二叉树，则可按如下规则转换成森林 $F=\{T_1,T_2,\dots,T_m\}$：
+\begin{dsforeststeps}
+\dsforeststep 若 $B$ 为空，则 $F$ 为空；
+\dsforeststep 若 $B$ 非空，则 $F$ 中第一棵树 $T_1$ 的根 $\mathrm{ROOT}(T_1)$ 即为二叉树 $B$ 的根 $root$；$T_1$ 中根结点的子树森林 $F_1$ 是由 $B$ 的左子树 $LB$ 转换而成的森林；$F$ 中除 $T_1$ 之外其余树组成的森林 $F'=\{T_2,T_3,\dots,T_m\}$ 是由 $B$ 的右子树 $RB$ 转换而成的森林。
+\end{dsforeststeps}
+从上述递归定义容易写出相互转换的递归算法。同时，森林和树的操作亦可转换成二叉树的操作来实现。
+
+\subsection{树和森林的遍历}\label{sec:ds-traverse-forest}
+\begin{dsminorhead}{树的遍历}\end{dsminorhead}
+由树结构的定义可引出两种次序遍历树的方法：一种是\textbf{先根（次序）遍历}树，即：先访问树的根结点，然后依次先根遍历根的每棵子树；另一种是\textbf{后根（次序）遍历}，即先依次后根遍历每棵子树，然后访问根结点。
+
+例如，对图\,\dscheckedref{fig:ds-tree-parent-example}{5.19} 所示的树进行先根遍历，可得树的先根序列为：
+\dssequence{R A D E B C F G H K}
+若对此树进行后根遍历，则得树的后根序列为：
+\dssequence{D E A B G H K F C R}
+按照森林和树相互递归的定义，可以推出森林的两种遍历方法：先序遍历和中序遍历。
+\begin{dsminorhead}{森林的遍历}\end{dsminorhead}
+\begin{dsnameditem}{（1）先序遍历森林}
+若森林非空，则可按下述规则遍历：
+\end{dsnameditem}
+\begin{dsforestcirc}
+\item 访问森林中第一棵树的根结点；
+% Continue same enumeration on physical 144.

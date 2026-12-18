@@ -1,0 +1,21 @@
+% Reusable editable illustrations for the data structures reconstruction.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dsvector}[2026/12/18 editable textbook diagrams]
+\RequirePackage{tikz,accsupp,hyperref,xparse}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.multipart}
+% Drawings are source text, never raster crops. A linear reading for assistive
+% tools accompanies the diagram, without showing a duplicate caption on paper.
+\NewDocumentEnvironment{dsdiagram}{O{} m}{%
+ \BeginAccSupp{method=pdfstringdef,unicode,ActualText={#2}}%
+ \begin{tikzpicture}[x=1em,y=1em,draw=black,line width=.45pt,
+ font=\small,ds/node/.style={draw,circle,inner sep=.15em,minimum size=1.55em},
+ ds/cell/.style={draw,rectangle,inner sep=.25em,minimum width=1.8em,minimum height=1.45em},
+ ds/link/.style={-{Stealth[length=.48em,width=.34em]}},
+ ds/record/.style={draw,rectangle split,rectangle split parts=2,rectangle split horizontal,inner sep=.22em},#1]}{\end{tikzpicture}\EndAccSupp{}}
+% Individual nodes accept TikZ options for source-specific layout.
+\NewDocumentCommand\dsnode{O{} m m m}{\node[ds/node,#1] (#2) at (#3) {#4};}
+\NewDocumentCommand\dscell{O{} m m m}{\node[ds/cell,#1] (#2) at (#3) {#4};}
+\NewDocumentCommand\dsrecord{O{} m m m}{\node[ds/record,#1] (#2) at (#3) {#4\nodepart{two}\strut};}
+\NewDocumentCommand\dsedge{O{} m m}{\draw[#1] (#2) -- (#3);}
+\NewDocumentCommand\dsarrow{O{} m m}{\draw[ds/link,#1] (#2) -- (#3);}
+\endinput

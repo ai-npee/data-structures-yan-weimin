@@ -1,0 +1,38 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\scriptsize,>=stealth]
+\path[use as bounding box] (-9,-7) rectangle (352,177);
+\begin{pgfinterruptboundingbox}
+\begin{scope}[shift={(40,0)}]
+ \foreach \n/\x/\y/\ch in {r/0/106/{-},p/-20/86/{+},s/20/86/{/},a/-30/66/a,t/-10/66/{*},e/10/66/e,f/30/66/f,b/-20/46/b,u/0/46/{-},c/-10/26/c,d/10/26/d}{\dsTreeNode{\n}{\x}{\y}{\(\ch\)}}
+ \foreach \a/\b in {r/p,r/s,p/a,p/t,s/e,s/f,t/b,t/u,u/c,u/d}{\dsTreeEdge{\a}{\b}}
+ \node (Null1) at (-40,87){NULL};\node (Null2) at (40,87){NULL};
+ \draw[dashed,->] (a) to[out=-119,in=-90] (Null1);
+ \draw[dashed,->] (f) to[out=-61,in=-90] (Null2);
+ \foreach \a/\b in {a/p,b/p,b/t,c/t,c/u,d/u,d/r,e/r,e/s,f/s}{
+   \draw[dashed,->] (\a) to[out=-77,in=-90,looseness=1.48] (\b);
+ }
+ \node at (0,3){（a）中序线索二叉树};
+\end{scope}
+\begin{scope}[shift={(109,1)}]
+ \tikzset{tag/.style={inner sep=0pt,font=\scriptsize}}
+ \foreach \name/\x/\y/\v/\L/\R in {h/110/154/{\tikz[baseline=-1.2bp]\fill[pattern=north east lines,pattern color=black] (0,0) rectangle (8bp,5bp);}/0/1,r/110/126/{-}/0/0,p/56/101/{+}/0/0,s/170/101/{/}/0/0,a/29/76/a/1/1,t/86/76/{*}/0/0,e/145/76/e/1/1,f/205/76/f/1/1,b/59/51/b/1/1,u/112/51/{-}/0/0,c/87/26/c/1/1,d/143/26/d/1/1}{
+ \begin{scope}[shift={(\x,\y)}]
+ \draw (-21,-6) rectangle (21,6);
+ \foreach \n in {-15,-8,8,15}{\draw(\n,-6)--(\n,6);}
+ \node[tag] at (-11.5,0){\L};\node[tag] at (0,0){\v};\node[tag] at (11.5,0){\R};
+ \coordinate (\name L) at (-18,0);\coordinate (\name R) at (18,0);
+ \coordinate (\name I) at (-3,-6);\coordinate (\name J) at (3,-6);
+ \coordinate (\name N) at (0,6);
+ \end{scope}
+ }
+ \node[above] (head) at (101,164){thrt}; \draw[->] (head)--(hN);
+ \node[above] (bt) at (127,137){bt}; \draw[->] (bt)--(rN);
+ \foreach \a/\b in {hL/r,rL/p,rR/s,pL/a,pR/t,sL/e,sR/f,tL/b,tR/u,uL/c,uR/d}{
+  \draw[->] (\a)--(\b N);
+ }
+ \foreach \a/\b/\out/\in in {aL/hL/205/190,aR/pI/-68/-90,bL/pJ/-100/-90,bR/tI/-68/-90,cL/tJ/-100/-90,cR/uI/-68/-90,dL/uJ/-100/-90,dR/rJ/-70/-90,eL/rI/-105/-90,eR/sI/-60/-90,fL/sJ/-102/-90,fR/hR/-60/0,hR/fN/-10/0}{
+  \draw[dashed,->] (\a) to[out=\out,in=\in,looseness=1.7] (\b);
+ }
+ \node at (103,3){（b）中序线索链表};
+\end{scope}
+\end{pgfinterruptboundingbox}
+\end{tikzpicture}

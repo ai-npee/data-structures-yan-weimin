@@ -1,0 +1,26 @@
+% Physical page 145; printed page 137.
+\dsforestturn{137}{1}
+例如，图\,\ref{fig:ds-huffman-wpl} 中所示的 3 棵二叉树，都含 4 个叶子结点 a、b、c、d，分别带权 7、5、2、4，它们的带权路径长度分别为
+\begin{dsfigure}{具有不同带权路径长度的二叉树}{fig:ds-huffman-wpl}
+\input{assets/forest/fig-5-25}
+\end{dsfigure}
+\noindent 其中以（c）树的为最小。可以验证，它恰为哈夫曼树，即其带权路径长度在所有带权为 7、5、2、4 的 4 个叶子结点的二叉树中居最小。
+
+哈夫曼树中具有不同权值的叶子结点的分布有什么特点呢？从上面的例子中，可以直观地发现，在哈夫曼树中，权值越大的结点离根结点越近。根据这个特点，哈夫曼最早给出一个构造哈夫曼树的方法，称哈夫曼算法。
+\subsection{哈夫曼树的构造算法}\label{sec:ds-huffman-construction}
+\begin{dsminorhead}{哈夫曼树的构造过程}\end{dsminorhead}
+\begin{dsforeststeps}
+\dsforeststep 根据给定的 $n$ 个权值 $\{w_1,w_2,\dots,w_n\}$，构造 $n$ 棵只有根结点的二叉树，这 $n$ 棵二叉树构成一个森林 $F$。
+\begin{dsforestside}
+\dsforeststep 在森林 $F$ 中选取两棵根结点的权值最小的树作为左右子树构造一棵新的二叉树，且置新的二叉树的根结点的权值为其左、右子树上根结点的权值之和。
+\dsforeststep 在森林 $F$ 中删除这两棵树，同时将新得到的二叉树加入 $F$ 中。
+\dsforeststep 重复（2）和（3），直到 $F$ 只含一棵树为止。这棵树便是哈夫曼树。
+
+在构造哈夫曼树时，首先选择权小的，这样保证权大的离根较近，这样一来，在计算树的带权路径长度时，自然会得到最小带权路径长度，这种生成算法是一种典型的贪心法。
+
+例如，图\,\ref{fig:ds-huffman-build} 所示为图\,\ref{fig:ds-huffman-wpl}（c）所示的哈夫曼树的构造过程。其中，根结点上标注的数字是所赋的权。
+\dsforestaside{\begin{dsfigure}{哈夫曼树的构造过程}{fig:ds-huffman-build}
+\input{assets/forest/fig-5-26}
+\end{dsfigure}}
+\end{dsforestside}
+\end{dsforeststeps}

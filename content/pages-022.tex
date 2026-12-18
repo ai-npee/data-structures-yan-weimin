@@ -1,0 +1,44 @@
+% Physical 022; original printed page 14.
+\begin{dssourcepage}{14}{even}
+\begin{dsexample}{ex:ds-cubic-complexity}立方阶示例。
+\begin{dscode}[baselinestretch=.9]
+(1)  x=1;
+(2)  for(i=1;i<=n;i++)
+(3)     for(j=1;j<=i;j++)
+(4)        for(k=1;k<=j;k++)
+(5)           x++;
+\end{dscode}
+显见，该程序段中频度最大的语句是（5），这条最深层循环内的基本语句的频度，依赖于各层循环变量的取值，由内向外可分析出语句（5）的执行次数为：
+\begin{equation*}
+\sum_{i=1}^n\sum_{j=1}^i\sum_{k=1}^j 1
+=\sum_{i=1}^n\sum_{j=1}^i j
+=\sum_{i=1}^n i(i+1)/2=[n(n+1)(2n+1)/6+n(n+1)/2]/2
+\end{equation*}
+\noindent 则该算法的时间复杂度为 $T(n)=O(n^3)$，称为立方阶。
+\end{dsexample}
+\begin{dsexample}{ex:ds-log-complexity}对数阶示例。
+\begin{dscode}[baselinestretch=.9]
+for(i=1;i<=n;i=i*2){x++;s=0;}
+\end{dscode}
+\begin{dstextbesidefigure}
+设循环体内两条基本语句的频度为 $f(n)$，则有 $2^{f(n)}\leqslant n$，$f(n)\leqslant\log_2 n$，所以算法的时间复杂度为 $T(n)=O(\log_2 n)$，称为对数阶。
+
+常见的时间复杂度按数量级递增排列依次为：常量阶 $O(1)$、对数阶 $O(\log_2n)$、线性阶 $O(n)$、线性对数阶 $O(n\log_2 n)$、平方阶 $O(n^2)$、立方阶 $O(n^3)$、……、$k$ 次方阶 $O(n^k)$、指数阶 $O(2^n)$等。
+
+不同数量级的时间复杂度性状如图\,\ref{fig:ds-growth-comparison} 所示。一般情况下，随着 $n$ 的增大，$T(n)$ 的增长较慢的算法为较优的算法。显然，时间复杂度为指数阶 $O(2^n)$ 的算法效率极低，当 $n$ 值稍大时就无法应用。应该尽可能选择使用多项式阶 $O(n^k)$ 的算法，而避免使用指数阶的算法。
+\dsbesidefigure
+\begin{dsfigure}{常见函数的增长率}{fig:ds-growth-comparison}\resizebox{.98\linewidth}{!}{\input{assets/fig-1-7}}\end{dsfigure}
+\end{dstextbesidefigure}
+\end{dsexample}
+\begin{dsminorhead}{最好、最坏和平均时间复杂度}
+对于某些问题的算法，其基本语句的频度不仅与问题的规模相关，还依赖于其他因素。在此仅举一例说明之。
+\begin{dsexample}{ex:ds-search-complexity}在一维数组 $a$ 中顺序查找某个值等于 $e$ 的元素，并返回其所在位置。
+\begin{dscode}[baselinestretch=.9]
+(1)  for(i=0;i<n;i++)
+(2)     if(a[i]==e) return i+1;
+(3)  return 0;
+\end{dscode}
+容易看出，此算法中语句（2）的频度不仅与问题规模 $n$ 有关，还与输入实例中数组 $a[i]$ 的各元素值及 $e$ 的取值有关。假设在数组 $a[i]$ 中必定存在值等于 $e$ 的元素，则查找必定成功，且 for 循环内的语句的频度将随被找到的元素在数组中出现的位置不同而不同，最好情况是，每次要找的值与 $e$ 相同的元素恰好就是数组中的第一个元素，则不论数组的规模多大，语句（2）的频度 $f(n)=1$，最坏情况是，每次待查找的都是数组中最后一个元素，则语句（2）的频度 $f(n)=n$。而对于一个算法来说，需要考虑各种可能出现的情况，以及每一种情况出现的概率，一般情况下，可假设待%
+\end{dsexample}
+\end{dsminorhead}
+\end{dssourcepage}

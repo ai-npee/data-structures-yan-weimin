@@ -1,0 +1,27 @@
+% Physical page 159; printed page 151.
+\dsforestturn{151}{1}
+\dsgraphterm{强连通图和强连通分量}在有向图 $G$ 中，如果对于每一对 $v_i,v_j\in V$，$v_i\ne v_j$，从 $v_i$ 到 $v_j$ 和从 $v_j$ 到 $v_i$ 都存在路径，则称 $G$ 是强连通图。有向图中的极大强连通子图称作有向图的强连通分量。例如图\,\ref{fig:ds-directed-undirected}（a）中的 $G_1$ 不是强连通图，但它有两个强连通分量，如图\,\ref{fig:ds-strong-components} 所示。
+\begin{dsforestside}
+\dsgraphterm{连通图的生成树}一个极小连通子图，它含有图中全部顶点，但只有足以构成一棵树的 $n-1$ 条边，这样的连通子图称为\textbf{连通图的生成树}。图\,\ref{fig:ds-spanning-tree} 所示为 $G_3$ 中最大连通分量的一棵生成树。如果在一棵生成树上添加一条边，必定构成一个环，因为这条边使得它依附的那两个顶点之间有了第二条路径。
+\dsforestaside{\begin{dsfigure}{$G_1$ 的两个强连通分量}{fig:ds-strong-components}
+\input{assets/graph/fig-6-04}
+\end{dsfigure}}
+\end{dsforestside}
+一棵有 $n$ 个顶点的生成树有且仅有 $n-1$ 条边。如果一个图有 $n$ 个顶点和小于 $n-1$ 条边，则是非连通图。如果它多于 $n-1$ 条边，则一定有环。但是，有 $n-1$ 条边的图不一定是生成树。
+\dsgraphterm{有向树和生成森林}有一个顶点的入度为 0，其余顶点的入度均为 1 的有向图称为\textbf{有向树}。一个有向图的\textbf{生成森林}是由若干棵有向树组成，含有图中全部顶点，但只有足以构成若干棵不相交的有向树的弧。图\,\ref{fig:ds-spanning-forest} 所示为其一例。
+\end{dsgraphterms}
+\begin{dsfigurepair}
+\begin{dsfigure}{$G_3$ 的最大连通分量的一棵生成树}{fig:ds-spanning-tree}
+\input{assets/graph/fig-6-05}
+\end{dsfigure}
+\nextdsfigure
+\begin{dsfigure}{一个有向图及其生成森林}{fig:ds-spanning-forest}
+\input{assets/graph/fig-6-06}
+\end{dsfigure}
+\end{dsfigurepair}
+\section[案例引入]{案\,例\,引\,入}\label{sec:ds-graph-cases}
+SNS（Social Networking Services），即社会性网络服务，是指帮助人们建立社会性网络的互联网应用服务；也指社会现有的已成熟普及的信息载体，如短信 SMS 服务。SNS 的另一种常用解释是“社交网站”或“社交网”（Social Network Site）。SNS 的理论基础为“六度空间理论”。基于此理论，SNS 社区将用户关系梳理好后，可以将海量的内容灌入 SNS 社区。例如，喜欢电影的朋友，把内容传递给爱好相同的朋友；备战考研的同学，把研究生入学考试的相关信息和自己的复习经验传递给身边其他考研的同学。这种传递的形式非常简单，用户产生交互，内容即通过渠道传递到真实的关系网中，杂乱无章的内容与人群通过 SNS 社区变得有序，如图\,\dsgraphchecked{fig:ds-network-services}{6.7} 所示。
+\dsgraphcase{case:ds-six-degrees}{六度空间理论}
+六度空间理论是一个数学领域的猜想，又称为六度分割理论（Six Degrees of Separation）。六度空间理论是 20 世纪 60 年代由美国的心理学家米格兰姆（Stanley Milgram）提出的，理论指出：你和任何一个陌生人之间所间隔的人不会超过 6 个，也就是说，最多通过 6 个中间人你就能够认识任何一个陌生人，如图\,\dsgraphchecked{fig:ds-six-degrees}{6.8} 所示。
+
+随着新技术的发展，六度空间理论的应用价值受到了人们的广泛关注，除了前面提到的微软的人立方搜索，很多领域都运用了六度空间理论，例如 SNS 网站、BLOG 网站、电子游戏社区、直销网络等。

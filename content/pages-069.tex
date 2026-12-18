@@ -1,0 +1,52 @@
+% Physical 069; printed 61.
+\begin{dssourcepage}{61}{odd}
+\begin{dsstackbeside}{.64}
+\begin{dslinearalgorithm}{链栈的出栈}{alg:ds-linkstack-pop}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 判断栈是否为空，若空则返回 ERROR。
+\dsalgorithmstep 将栈顶元素赋给 e。
+\dsalgorithmstep 临时保存栈顶元素的空间，以备释放。
+\dsalgorithmstep 修改栈顶指针，指向新的栈顶元素。
+\dsalgorithmstep 释放原栈顶元素的空间。
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\dsstackbesidefig{.33}
+\begin{dsfigure}{链栈的出栈过程}{fig:ds-linkstack-pop}\input{assets/fig-3-6}\end{dsfigure}
+\end{dsstackbeside}
+\begin{dsalgorithmcontinuation}{alg:ds-linkstack-pop}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+Status Pop(LinkStack &S,SElemType &e)
+{//删除S的栈顶元素，用e返回其值
+  if(S==NULL) return ERROR;       //栈空
+  e=S->data;                      //将栈顶元素赋给e
+  p=S;                            //用p临时保存栈顶元素空间，以备释放
+  S=S->next;                      //修改栈顶指针
+  delete p;                       //释放原栈顶元素的空间
+  return OK;
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dsalgorithmcontinuation}
+\begin{dsminorhead}{取栈顶元素}
+与顺序栈一样，当栈非空时，此操作返回当前栈顶元素的值，栈顶指针 S 保持不变。
+\begin{dslinearalgorithm}{取链栈的栈顶元素}{alg:ds-linkstack-gettop}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+SElemType GetTop(LinkStack S)
+{//返回S的栈顶元素，不修改栈顶指针
+  if(S!=NULL)             //栈非空
+    return S->data;       //返回栈顶元素的值，栈顶指针不变
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\section[栈与递归]{栈\quad 与\quad 递\quad 归}\label{sec:ds-stack-recursion}
+栈有一个重要应用是在程序设计语言中实现递归。递归是算法设计中最常用的手段，它通常把一个大型复杂问题的描述和求解变得简洁和清晰。因此递归算法常常比非递归算法更易设计，尤其是当问题本身或所涉及的数据结构是递归定义的时候，使用递归方法更加合适。为使读者增强理解和设计递归算法的能力，本节将介绍栈在递归算法的内部实现中所起的作用。
+\subsection{采用递归算法解决的问题}\label{sec:ds-recursion-cases}
+所谓递归是指，若在一个函数、过程或者数据结构定义的内部又直接（或间接）出现定义本身的应用，则称它们是递归的，或者是递归定义的。在以下三种情况下，常常使用递归的方法。
+\begin{dsminorhead}{定义是递归的}
+有很多数学函数是递归定义的，如大家熟悉的阶乘函数
+\end{dsminorhead}
+\end{dssourcepage}

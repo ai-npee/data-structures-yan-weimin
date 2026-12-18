@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.52bp,font=\fontsize{7.65bp}{9bp}\selectfont]
+\node at (35,0){退栈的活动记录};
+\node[anchor=west,inner sep=0pt] at (100,-3){退栈后执行的计算};
+\foreach \y/\n/\ret/\expr/\retline in {
+ 12/0/2/{temp=1*1; //从 Fact (0)返回 1}/{return temp; // temp=1},
+ 50/1/2/{temp=2*1; //从 Fact (1)返回 1}/{return temp; // temp=2},
+ 90/2/2/{temp=3*2; //从 Fact (2)返回 2}/{return temp; // temp=6},
+ 130/3/2/{temp=4*6; //从 Fact (3)返回 6}/{return temp; // temp=24},
+ 163/4/1/{n=Fact (4) //从 Fact (4)返回 24}/{}}{
+ \draw (0,\y) rectangle (70,\y+13);
+ \draw (23,\y)--(23,\y+13);
+ \node at (10,\y+6.5){\n}; \node at (48,\y+6.5){RetLoc\ret};
+ \node[anchor=west,inner sep=0pt] at (100,\y-1){\expr};
+ \node[anchor=west,inner sep=0pt] at (100,\y+12){\retline};
+}
+\end{tikzpicture}

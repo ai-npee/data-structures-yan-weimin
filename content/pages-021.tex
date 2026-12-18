@@ -1,0 +1,52 @@
+% Physical 021; original printed page 13.
+\begin{dssourcepage}{13}{odd}
+\noindent 使得当 $n\geqslant n_0$ 时都满足 $0\leqslant T(n)\leqslant Cf(n)$。
+
+该定义说明了函数 $T(n)$ 和 $f(n)$ 具有相同的增长趋势，并且 $T(n)$ 的增长至多趋向于函数 $f(n)$ 的增长。符号“O”用来描述增长率的上限，它表示当问题规模 $n>n_0$ 时，算法的执行时间不会超过 $f(n)$，其直观的含义如图\,\ref{fig:ds-big-o} 所示。
+\begin{dstextbesidefigure}
+\begin{dsminorhead}{算法的时间复杂度分析举例}
+分析算法时间复杂度的基本方法为：找出所有语句中语句频度最大的那条语句作为基本语句，计算基本语句的频度得到问题规模 $n$ 的某个函数 $f(n)$，取其数量级用符号“O”表示即可。具体计算数量级时，可以遵循以下定理。
+
+\begin{dstheorem}{thm:ds-poly-big-o}
+若 $f(n)=a_mn^m+a_{m-1}n^{m-1}+\cdots+a_1n+a_0$ 是一个 $m$ 次多项式，则 $T(n)=O(n^m)$。
+\end{dstheorem}
+\end{dsminorhead}
+\dsbesidefigure
+\begin{dsfigure}{符号“O”的直观含义}{fig:ds-big-o}\input{assets/fig-1-6}\end{dsfigure}
+\end{dstextbesidefigure}
+定理\,\ref{thm:ds-poly-big-o} 说明，在计算算法时间复杂度时，可以忽略所有低次幂项和最高次幂的系数，这样可以简化算法分析，也体现出了增长率的含义。
+
+若算法可用递归方法描述，则算法的时间复杂度通常可使用递归方程表示，此时将涉及递归方程求解问题。有关递归算法的时间复杂度分析方法将在第 3 章给出。
+
+下面举例说明如何求非递归算法的时间复杂度。
+\begin{dsexample}{ex:ds-constant-complexity}常量阶示例。
+\begin{dscode}[baselinestretch=.9,vspace=1bp]
+{x++;s=0;}
+\end{dscode}
+两条语句频度均为 1，算法的执行时间是一个与问题规模 $n$ 无关的常数，所以算法的时间复杂度为 $T(n)=O(1)$，称为常量阶。
+
+实际上，如果算法的执行时间不随问题规模 $n$ 的增加而增长，算法中语句频度就是某个常数。即使这个常数再大，算法的时间复杂度都是 $O(1)$。例如，上面的程序作如下改动：
+\begin{dscode}[baselinestretch=.9,vspace=1bp]
+for(i=0;i<10000;i++){x++;s=0;}
+\end{dscode}
+算法的时间复杂度仍然为 $O(1)$。
+\end{dsexample}
+\begin{dsexample}{ex:ds-linear-complexity}线性阶示例。
+\begin{dscode}[baselinestretch=.9,vspace=1bp]
+for(i=0;i<n;i++){x++;s=0;}
+\end{dscode}
+循环体内两条基本语句的频度均为 $f(n)=n$，所以算法的时间复杂度为 $T(n)=O(n)$，称为线性阶。
+\end{dsexample}
+\begin{dsexample}{ex:ds-quadratic-complexity}平方阶示例。
+\begin{dscode}[baselinestretch=.9,vspace=1bp]
+(1)  x=0;y=0;
+(2)  for(k=1;k<=n;k++)
+(3)     x++;
+(4)  for(i=1;i<=n;i++)
+(5)     for(j=1;j<=n;j++)
+(6)        y++;
+\end{dscode}
+对循环语句只需考虑循环体中语句的执行次数，以上程序段中频度最大的语句是（6），其频度为 $f(n)=n^2$，所以该算法的时间复杂度为 $T(n)=O(n^2)$，称为平方阶。
+\end{dsexample}
+多数情况下，当有若干个循环语句时，算法的时间复杂度是由最深层循环内的基本语句的频度 $f(n)$ 决定的。
+\end{dssourcepage}

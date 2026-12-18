@@ -1,0 +1,19 @@
+% Physical page 176; printed page 168.
+\dsforestturn{168}{0}
+\begin{dstable}{图\,\ref{fig:ds-prim-stages} 构造最小生成树过程中辅助数组中各分量的值}{tab:ds-graph-prim}
+\input{assets/graph/table-6-1}
+\end{dstable}
+初始状态时，由于 $U=\{v_1\}$，则到 $V-U$ 中各顶点的最小边，即为从依附于顶点 $v_1$ 的各条边中，找到一条权值最小的边 $(v_1,v_3)$ 为生成树上的第一条边，同时将顶点 $v_3$ 并入集合 $U$ 中。然后修改辅助数组中的值，首先将 closedge[2].lowcost 改为 0，表明顶点 $v_3$ 已并入 $U$。由于边 $(v_3,v_2)$ 上的权值小于 closedge[1].lowcost，则需修改 closedge[1]为边 $(v_3,v_2)$ 及其权值。同理修改 closedge[4] 和 closedge[5]。依次类推，直到 $U=V$。
+\end{dsexample}
+\begin{dsminorhead}{克鲁斯卡尔算法}\end{dsminorhead}
+\begin{dsnameditem}{（1）克鲁斯卡尔算法的构造过程}\end{dsnameditem}
+假设连通网 $N=(V,E)$，将 $N$ 中的边按权值从小到大的顺序排列。
+\begin{dsforestcirc}
+\item 初始状态为只有 $n$ 个顶点而无边的非连通图 $T=(V,\{\})$，图中每个顶点自成一个连通分量。
+\item 在 $E$ 中选择权值最小的边，若该边依附的顶点落在 $T$ 中不同的连通分量上（即不形成回路），则将此边加入到 $T$ 中，否则舍去此边而选择下一条权值最小的边。
+\item 重复\dsforestcircleof{2}，直至 $T$ 中所有顶点都在同一连通分量上为止。
+\end{dsforestcirc}
+例如，对图\,\ref{fig:ds-prim-stages}（a）所示的连通网 $G_5$，图\,\ref{fig:ds-kruskal-stages} 所示为依照克鲁斯卡尔算法构造一棵最小生成树的过程。权值分别为 1、2、3、4 的 4 条边由于满足上述条件，则先后被加入到 $T$ 中，权值为 5 的两条边 $(v_1,v_4)$ 和 $(v_3,v_4)$ 被舍去。因为它们依附的两顶点在同一连通分量上，它们若加入 $T$ 中，则会使 $T$ 中产生回路，而下一条权值（$=5$）最小的边 $(v_2,v_3)$ 联结两个连通分量，则可加入 $T$。由此，构造成一棵最小生成树。
+\begin{dsfigure}{克鲁斯卡尔算法构造最小生成树的过程}{fig:ds-kruskal-stages}
+\input{assets/graph/fig-6-20}
+\end{dsfigure}

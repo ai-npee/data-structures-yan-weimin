@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\scriptsize,>=stealth]
+\foreach \x/\y/\items/\arr/\out in {
+111/102/{-}/{-}/{},
+160/102/{-,*}/{*}/{},
+209/102/{-,*,a}/{a}/{a 出栈},
+272/102/{-,*}/{NULL}/{* 出栈},
+336/102/{-}/{NULL}/{},
+82/0/{-,b}/{b}/{b 出栈},
+144/0/{-}/{NULL}/{- 出栈},
+206/0/{}/{NULL}/{},
+256/0/{c}/{c}/{c 出栈},
+319/0/{}/{NULL}/{栈空}
+}{
+ \begin{scope}[shift={(\x,\y)}]
+ \draw (0,66)--(0,0)--(16,0)--(16,66);
+ \foreach \ch[count=\k from 0] in \items {
+   \ifx\ch\empty\else \draw (0,{13*(\k+1)})--(16,{13*(\k+1)}); \node at (8,{13*(\k+.5)}){\ch};\fi
+ }
+ \draw[->](-36,33)--(-2,33);
+ \node at (-19,39){\(p\to\)“\arr”}; \node[anchor=west] at (18,9){\out};
+ \end{scope}
+}
+\draw[->] (343,33)--(371,33);\node at (357,39){\(p\to\)“NULL”};
+\end{tikzpicture}

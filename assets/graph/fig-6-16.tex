@@ -1,0 +1,25 @@
+\begin{dsgraphpic}[x=11.25bp,y=11bp]{顶点零至四各有一个边链入口。无向图 G2 的六个边记录各出现一次：零与一、零与三、二与一、二与三、四与一、二与四。引用分别指向相同端点的下一条边。}
+\foreach \i in {0,...,4}{
+ \pgfmathtruncatemacro\label{\i+1}
+ \dsgraphrecord{v\i}{0}{-\i}{\dsgraphv{\label},{}}
+ \node[anchor=east,inner sep=1bp] at (-.58,-\i) {\i};
+}
+\dsgraphrecord{q01}{3.75}{0}{{},0,{},1,{}}
+\dsgraphrecord{q03}{9.35}{0}{{},0,{$\wedge$},3,{$\wedge$}}
+\dsgraphrecord{q21}{3.75}{-2}{{},2,{},1,{}}
+\dsgraphrecord{q23}{9.35}{-2}{{},2,{},3,{}}
+\dsgraphrecord{q41}{3.75}{-4}{{},4,{},1,{$\wedge$}}
+\dsgraphrecord{q24}{9.35}{-4}{{},2,{$\wedge$},4,{$\wedge$}}
+\dsgraphrouted{(v0-1)--(q01-west)}
+\dsgraphrouted{(v1-1)--(2.15,-1) -- (2.15,1.17)-|(q01-n-4)}
+\dsgraphrouted{(v2-1)--(q21-west)}
+\dsgraphrouted{(v3-1)-|(q23-s-4)}
+\dsgraphrouted{(v4-1)--(q41-west)}
+\dsgraphrouted{(q01-2)--(5.75,1)-|(q03-n-2)}
+\dsgraphrouted{(q01-4)--(q21-n-4)}
+\dsgraphrouted{(q21-2)--(5.75,-1.43)-|(q23-n-2)}
+\dsgraphrouted{(q21-4)--(q41-n-4)}
+\dsgraphrouted{(q23-2)--(q24-n-2)}
+\dsgraphrouted{(q23-4)--(q03-s-4)}
+\dsgraphrouted{(q41-2)--(5.75,-5.0)-|(q24-s-4)}
+\end{dsgraphpic}

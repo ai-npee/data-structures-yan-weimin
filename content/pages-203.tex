@@ -1,0 +1,12 @@
+% Physical page 203; printed page 195.
+\dsforestturn{195}{1}
+\noindent 条从判定树的根到被查结点的路径，经历比较的关键字个数恰为该结点在树中的层次。例如，查找 27 的过程经过一条从根到结点\dsforestcircleof{4}的路径，需要比较 3 次，比较次数即为结点\dsforestcircleof{4}所在的层次。图\,\ref{fig:ds-search-tree} 中比较 1 次的只有一个根结点，比较 2 次的有两个结点，比较 3 次和 4 次的各有四个结点。假设每个记录的查找概率相同，根据此判定树可知，对长度为 11 的有序表进行折半查找的平均查找长度为
+\[
+\mathrm{ASL}=\frac{1}{11}(1+2\times2+3\times4+4\times4)=3
+\]
+\begin{dsfigure}{折半查找示意图}{fig:ds-search-steps}
+\input{assets/search/fig-7-01}
+\end{dsfigure}
+\begin{dsfigure}{折半查找过程的判定树及查找 27 的过程}{fig:ds-search-tree}
+\input{assets/search/fig-7-02}
+\end{dsfigure}

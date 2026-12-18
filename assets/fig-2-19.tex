@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,font=\fontsize{7.1bp}{8bp}\selectfont]
+\draw (0,0) rectangle (89,14);
+\draw (24,0)--(24,14) (64,0)--(64,14);
+\node at (12,7){prior};\node at (44,7){element};\node at (76,7){next};
+\node at (44,23){（a）结点结构};
+\dsdoublecell{29}{39}{}
+\draw[pattern=north east lines] (38,39) rectangle (55,53);
+\draw[dsop arrow] (33,44)--(16,44).. controls (4,44) and (4,30)..(16,30)--(37,30)..controls (41,30) and (43,36)..(44,39);
+\draw[dsop arrow] (60,44)--(69,44).. controls (82,44) and (82,30)..(69,30)--(56,30)..controls (52,30) and (51,36)..(50,39);
+\draw[dsop arrow] (15,49) node[left]{L}--(29,49);
+\node at (53,61){（b）空的双向循环链表};
+\begin{scope}[xshift=122bp,yshift=15bp]
+\dsdoublecell{0}{0}{}\dsdoublecell{50}{0}{A}\dsdoublecell{100}{0}{B}\dsdoublecell{150}{0}{C}
+\draw[pattern=north east lines] (9,0) rectangle (26,14);
+\draw[dsop arrow] (-13,10) node[left]{L}--(0,10);
+\foreach \x in {0,50,100}{\draw[dsop arrow] (\x+31,7)--(\x+50,7);}
+\draw[dsop arrow] (181,7)--(187,7).. controls (203,7) and (203,-8)..(187,-8)--(-6,-8).. controls (-21,-8) and (-21,4)..(-6,4)--(0,4);
+\foreach \x in {50,100,150}{\draw[dsop arrow] (\x+5,7)--(\x+5,22)--(\x-32,22)--(\x-32,14);}
+\draw[dsop arrow] (5,7)--(5,29)--(168,29)--(168,14);
+\node at (92,39){（c）非空的双向循环链表};
+\end{scope}
+\end{tikzpicture}

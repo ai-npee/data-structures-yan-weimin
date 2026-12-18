@@ -1,0 +1,25 @@
+% Physical page 147; printed page 139.
+\dsforestturn{139}{1}
+\begin{dsforestcode}
+       HT[s1].parent=i;HT[s2].parent=i;
+       //得到新结点 i，从森林中删除 s1，s2，将 s1 和 s2 的双亲域由 0 改为 i
+       HT[i].lchild=s1;HT[i].rchild=s2;       //s1,s2 分别作为 i 的左右孩子
+       HT[i].weight=HT[s1].weight+HT[s2].weight;  //i 的权值为左右孩子权值之和
+     }                                      //for
+   }
+\end{dsforestcode}
+\end{dsalgdetail}
+\end{dsalgorithm}
+\begin{dsexample}{ex:ds-huffman-construct}已知 $w=(5,29,7,8,14,23,3,11)$，利用算法\,\ref{alg:ds-huffman-tree} 试构造一棵哈夫曼树，计算树的带权路径长度，并给出其构造过程中存储结构 HT 的初始状态和终结状态。
+
+$n=8$，则 $m=15$，按算法\,\ref{alg:ds-huffman-tree} 可构造一棵哈夫曼树，如图\,\ref{fig:ds-huffman-example} 所示。
+\begin{dsfigure}{例\,\ref{ex:ds-huffman-construct} 的哈夫曼树}{fig:ds-huffman-example}
+\input{assets/forest/fig-5-28}
+\end{dsfigure}
+树的带权路径长度计算如下：
+\begin{equation*}WPL=\sum_{k=1}^n w_k l_k=23\times2+11\times3+5\times4+3\times4+29\times2+14\times3+7\times4+8\times4=271\end{equation*}
+其存储结构 HT 的初始状态如表\,\ref{tab:ds-huffman-states}（a）所示，其终结状态如表\,\ref{tab:ds-huffman-states}（b）所示。
+\begin{dstable}{例\,\ref{ex:ds-huffman-construct} 的存储结构}{tab:ds-huffman-states}
+\input{assets/forest/table-5-2}
+\end{dstable}
+\end{dsexample}

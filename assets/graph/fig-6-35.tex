@@ -1,0 +1,6 @@
+\begin{dsgraphpic}[x=10.5bp,y=10.5bp]{有向网：a 到 b 十五、到 c 二、到 d 十二；b 到 e 六；c 到 e 八、到 f 四；e 到 g 九；f 到 d 五、到 g 十；d 到 g 三；g 到 b 四。}
+\dsgraphvertices{a/0/-3.2/a,b/2.3/0/b,c/3.9/-3.63/c,d/2.34/-7.5/d,e/5.28/-1.15/e,f/5.48/-5.9/f,g/7.35/-3.52/g}
+\foreach \a/\b/\w/\side in {a/b/15/left,a/c/2/above,a/d/12/left,b/e/6/above,c/e/8/left,c/f/4/right,e/g/9/right,f/d/5/above,f/g/10/right}{\draw[ds/link](\a)--node[\side,inner sep=.78bp]{\w}(\b);}
+\draw[ds/link] (d) to[bend right=46] node[below]{3} (g);
+\draw[ds/link] (g) to[bend right=60] node[above right]{4} (b);
+\end{dsgraphpic}

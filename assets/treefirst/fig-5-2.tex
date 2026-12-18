@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,font=\fontsize{7.9bp}{9.2bp}\selectfont,line width=.46bp]
+\draw (65,45) circle (43);
+\node at (65,19){A};
+\draw (45,44) circle (18); \node at (56,37){B};
+\draw (40,42) circle (13); \node at (39,35){E};
+\draw (32,45) circle (5.5); \node at (32,45){K};
+\draw (44,47) circle (5.5); \node at (44,47){L};
+\draw (56,50) circle (5.5); \node at (56,50){F};
+\draw (88,44) circle (18); \node at (94,35){D};
+\draw (82,43) circle (9); \node at (82,39){H};
+\draw (81,46) circle (4.8); \node at (81,46){M};
+\draw (90,57) circle (5.4);\node at (90,57){I};
+\draw (99,49) circle (5.4);\node at (99,49){J};
+\draw (64,69) circle (13); \node at (64,62){C};
+\draw (64,74) circle (5.7); \node at (64,74){G};
+\node at (65,98){(a)};
+\node at (65,115){(A(B(E(K,L),F), C(G), D(H(M), I, J)))};
+\node at (65,135){(b)};
+\draw (146,0) rectangle (216,128);
+\foreach[count=\i from 0] \n/\depth in {A/0,B/1,E/2,K/3,L/3,F/2,C/1,G/2,D/1,H/2,M/3,I/2,J/2}{
+ \node[anchor=east,inner sep=1.4bp] at ({162+10*\depth},{8+9.4*\i}){\n};
+ \path[draw,pattern=north east lines] ({162+10*\depth},{5+9.4*\i}) rectangle (209,{11+9.4*\i});}
+\node at (181,135){(c)};
+\end{tikzpicture}

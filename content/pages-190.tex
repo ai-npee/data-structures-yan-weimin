@@ -1,0 +1,54 @@
+% Physical page 190; printed page 182.
+\dsforestturn{182}{0}
+\begin{dsfigurepair}
+\begin{dsminorhead}{关键路径算法的实现}\end{dsminorhead}
+\setlength{\parindent}{2em}
+由于每个事件的最早发生时间 $\mathrm{ve}(i)$ 和最迟发生时间 $\mathrm{vl}(i)$ 要在拓扑序列的基础上进行计算，所以关键路径算法的实现要基于拓扑排序算法，我们仍采用邻接表做有向图的存储结构。
+\nextdsfigure
+\begin{dsfigure}{图\,\ref{fig:ds-aoe-network} 所示网的关键路径}{fig:ds-aoe-critical}
+\input{assets/graph/fig-6-29}
+\end{dsfigure}
+\end{dsfigurepair}
+\end{dsexample}
+算法的实现要引入以下辅助的数据结构。
+\begin{dsforeststeps}
+\dsforeststep 一维数组 ve[i]：事件 $v_i$ 的最早发生时间。
+\dsforeststep 一维数组 vl[i]：事件 $v_i$ 的最迟发生时间。
+\dsforeststep 一维数组 topo[i]：记录拓扑序列的顶点序号。
+\end{dsforeststeps}
+\begin{dsalgorithm}{关键路径算法}{alg:ds-graph-critical}
+\begin{dsalgdetail}{算法步骤}
+\begin{dsforestcirc}
+\item 调用拓扑排序算法，使拓扑序列保存在 topo 中。
+\item 将每个事件的最早发生时间 ve[i]初始化为 0，ve[i] = 0。
+\item 根据 topo 中的值，按从前向后的拓扑次序，依次求每个事件的最早发生时间，循环几次，执行以下操作：
+\begin{dsforestbullet}
+\item 取得拓扑序列中的顶点序号 $k$，$k=\text{topo}[i]$；
+\item 用指针 p 依次指向 $k$ 的每个邻接顶点，取得每个邻接顶点的序号 $j=\text{p->adjvex}$，依次更新顶点 $j$ 的最早发生时间 ve[j]
+\dssequence{\texttt{if(ve[j]<ve[k]+p->weight)\quad ve[j]=ve[k]+p->weight;}}
+\end{dsforestbullet}
+\item 将每个事件的最迟发生时间 vl[i]初始化为汇点的最早发生时间，vl[i] = ve[n-1]。
+\item 根据 topo 中的值，按从后向前的逆拓扑次序，依次求每个事件的最迟发生时间，循环 $n$ 次，执行以下操作：
+\begin{dsforestbullet}
+\item 取得拓扑序列中的顶点序号 $k$，$k=\text{topo}[i]$；
+\item 用指针 p 依次指向 $k$ 的每个邻接顶点，取得每个邻接顶点的序号 $j=\text{p->adjvex}$，依次根据 $k$ 的邻接点，更新 $k$ 的最迟发生时间 vl[k]
+\dssequence{\texttt{if(vl[k]>vl[j]-p->weight)\quad vl[k]=vl[j]-p->weight;}}
+\end{dsforestbullet}
+\item 判断某一活动是否为关键活动，循环 $n$ 次，执行以下操作：对于每个顶点 $i$，用指针 p 依次指向 $i$ 的每个邻接顶点，取得每个邻接顶点的序号 $j=\text{p->adjvex}$，分别计算活动 $\langle v_i,v_j\rangle$ 的最早和最迟开始时间 $e$ 和 $l$，
+\dssequence{\texttt{e=ve[i]; l=vl[j]-p->weight;}}
+如果 $e$ 和 $l$ 相等，则活动 $\langle v_i,v_j\rangle$ 为关键活动，输出弧 $\langle v_i,v_j\rangle$。
+\end{dsforestcirc}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+    Status CriticalPath(ALGraph G)
+    {//G 为邻接表存储的有向网，输出 G 的各项关键活动
+       if(!TopologicalOrder(G,topo)) return ERROR;
+       //调用拓扑排序算法，使拓扑序列保存在 topo 中，若调用失败，则存在有向环，返回 ERROR
+       n=G.vexnum;                                //n 为顶点个数
+       for(i=0;i<n;i++)                            //给每个事件的最早发生时间置初值 0
+          ve[i]=0;
+    /*------------按拓扑次序求每个事件的最早发生时间------------*/
+       for(i=0;i<n;i++)
+       {
+\end{dsforestcode}

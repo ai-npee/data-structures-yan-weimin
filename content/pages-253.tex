@@ -1,0 +1,56 @@
+% Physical page 253; printed page 245.
+\dsforestturn{245}{1}
+\begin{dsforestside}
+\noindent 度大于 1（$\mathrm{low}<\mathrm{high}$），算法 QuickSort 调用 Partition 获取枢轴位置，然后递归执行分别对分割所得的两个子表进行排序。若待排序序列中只有一个记录，递归结束，排序完成。
+\dsforestaside{\begin{dsfigure}{快速排序的递归树}{fig:ds-sort-quick-tree}
+\input{assets/sort/fig-8-05}
+\end{dsfigure}}
+\end{dsforestside}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+int Partition(SqList &L, int low, int high)
+{//对顺序表 L 中的子表 r[low..high] 进行一趟排序，返回枢轴位置
+   L.r[0]=L.r[low];                      //用子表的第一个记录做枢轴记录
+   pivotkey=L.r[low].key;                //枢轴记录关键字保存在 pivotkey 中
+   while(low<high)                       //从表的两端交替地向中间扫描
+   {
+      while(low<high&&L.r[high].key>=pivotkey) --high;
+      L.r[low]=L.r[high];                //将比枢轴记录小的记录移到低端
+      while(low<high&&L.r[low].key<=pivotkey) ++low;
+      L.r[high]=L.r[low];                //将比枢轴记录大的记录移到高端
+   }                                     //while
+   L.r[low]=L.r[0];                      //枢轴记录到位
+   return low;                          //返回枢轴位置
+}
+
+void QSort(SqList &L,int low,int high)
+{//调用前置初值：low=1; high=L.length;
+ //对顺序表 L 中的子序列 L.r[low..high] 做快速排序
+   if(low<high){                         //长度大于 1
+      pivotloc=Partition(L, low, high);  //将 L.r[low..high] 一分为二，pivotloc 是枢轴位置
+      QSort(L, low, pivotloc-1);          //对左子表递归排序
+      QSort(L, pivotloc+1, high);         //对右子表递归排序
+   }
+}
+
+void QuickSort(SqList &L)
+{//对顺序表 L 做快速排序
+   QSort(L,1,L.length);
+}
+\end{dsforestcode}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法分析}
+\begin{dsforeststeps}
+\dsforeststep 时间复杂度
+
+从快速排序算法的递归树可知，快速排序的趟数取决于递归树的深度。
+
+最好情况：每一趟排序后都能将记录序列均匀地分割成两个长度大致相等的子表，类似折半查找。在 $n$ 个元素的序列中，对枢轴定位所需时间为 $O(n)$。若设 $T(n)$ 是对 $n$ 个元素的序列进行排序所需的时间，而且每次对枢轴正确定位后，正好把序列划分为长度相等的两个子表，此时，设 $Cn$ 是一个常数，表示 $n$ 个元素进行一趟快速排序的时间，则总的排序时间为
+\begin{align*}
+T(n)&=Cn+2T(n/2)\\
+&\leq n+2T(n/2)\\
+&\leq n+2(n/2+2T(n/4))=2n+4T(n/4)\\
+&\leq 2n+4(n/4+2T(n/8))=3n+8T(n/8)\\
+&\ \cdots\cdots
+\end{align*}
+\end{dsforeststeps}

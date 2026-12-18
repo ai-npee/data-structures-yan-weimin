@@ -1,0 +1,14 @@
+{\fontsize{7.9bp}{9.7bp}\selectfont
+\renewcommand\arraystretch{1.21}\setlength{\tabcolsep}{4.85bp}
+\unskip\makebox[\dimexpr\linewidth-3bp\relax][c]{\begin{tabular}{c|c|c|c|c|c}\hline
+ &\multicolumn{5}{c}{从 $v_0$ 到各终点的最短路径长度 $D$ 值和最短路径的求解过程}\\\cline{2-6}
+终点&$i=1$&$i=2$&$i=3$&$i=4$&$i=5$\\\hline
+$v_1$&$\infty$&$\infty$&$\infty$&$\infty$&$\infty$\\\hline
+$v_2$&$\underline{\mathbf{10}}(v_0,v_2)$&&&&\\\hline
+$v_3$&$\infty$&$60(v_0,v_2,v_3)$&$\underline{\mathbf{50}}(v_0,v_4,v_3)$&&\\\hline
+$v_4$&$30(v_0,v_4)$&$\underline{\mathbf{30}}(v_0,v_4)$&&&\\\hline
+$v_5$&$100(v_0,v_5)$&$100(v_0,v_5)$&$90(v_0,v_4,v_5)$&$\underline{\mathbf{60}}(v_0,v_4,v_3,v_5)$&\\\hline
+$v_k$&$v_2$&$v_4$&$v_3$&$v_5$&无\\\hline
+$Path$&&Path[3] = 2&\dsgraphpairvalue{Path[3] = 4}{Path[5] = 4}&Path[5] = 3&\\\hline
+$S$&\dsgraphpairvalue{S[2] = true}{$\{v_0,v_2\}$}&\dsgraphpairvalue{S[4] = true}{$\{v_0,v_2,v_4\}$}&\dsgraphpairvalue{S[3] = true}{$\{v_0,v_2,v_4,v_3\}$}&\dsgraphpairvalue{S[5] = true}{$\{v_0,v_2,v_4,v_3,v_5\}$}&\\
+\hline\end{tabular}}\par}

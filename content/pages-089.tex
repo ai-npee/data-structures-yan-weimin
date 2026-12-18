@@ -1,0 +1,55 @@
+% Physical 089; printed 81.
+\begin{dssourcepage}{81}{odd}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+{
+  char name[20];                  //姓名
+  char sex;                       //性别，'F'表示女性，'M'表示男性
+}Person;
+//-----队列的顺序存储结构-----
+#define MAXQSIZE 100              //队列可能达到的最大长度
+typedef struct
+{
+  Person *base;                   //队列中数据元素类型为Person
+  int front;                      //头指针
+  int rear;                       //尾指针
+}SqQueue;
+SqQueue Mdancers,Fdancers;        //分别存放男士和女士入队者队列
+\end{dscode}
+\begin{dslinearalgorithm}{舞伴问题}{alg:ds-dance-partners}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 初始化 Mdancers 队列和 Fdancers 队列。
+\dsalgorithmstep 反复循环，依次将跳舞者根据其性别插入 Mdancers 队列或 Fdancers 队列。
+\dsalgorithmstep 当 Mdancers 队列和 Fdancers 队列均为非空时，反复循环，依次输出男女舞伴的姓名。
+\dsalgorithmstep 如果 Mdancers 队列为空而 Fdancers 队列非空，则输出 Fdancers 队列的队头女士的姓名。
+\dsalgorithmstep 如果 Fdancers 队列为空而 Mdancers 队列非空，则输出 Mdancers 队列的队头男士的姓名。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+void DancePartner(Person dancer[],int num)
+{//结构数组dancer中存放跳舞的男女，num是跳舞的人数。
+  InitQueue(Mdancers);                 //男士队列初始化
+  InitQueue(Fdancers);                 //女士队列初始化
+  for(i=0;i<num;i++)                   //依次将跳舞者根据其性别入队
+  {
+    p=dancer[i];
+    if(p.sex=='F') EnQueue(Fdancers,p);  //插入女队
+    else EnQueue(Mdancers,p);          //插入男队
+  }
+  cout<<"The dancing partners are:\n";
+  while(!QueueEmpty(Fdancers)&&!QueueEmpty(Mdancers))
+  {//依次输出男女舞伴的姓名
+    DeQueue(Fdancers,p);               //女士出队
+    cout<<p.name<<"  ";                //输出出队女士姓名
+    DeQueue(Mdancers,p);               //男士出队
+    cout<<p.name<<endl;                //输出出队男士姓名
+  }
+  if(!QueueEmpty(Fdancers))            //女士队列非空，输出队头女士的姓名
+  {
+    p=GetHead(Fdancers)              //取女士队头
+    cout<<"The first woman to get a partner is: "<< p.name<<endl;
+  }
+  else if(!QueueEmpty(Mdancers))       //男士队列非空，输出队头男士的姓名
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dssourcepage}

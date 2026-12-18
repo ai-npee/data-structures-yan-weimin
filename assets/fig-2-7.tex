@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,font=\fontsize{8.1bp}{10bp}\selectfont]
+\node[anchor=north] at (113,0){(ZHAO, QIAN, SUN, LI, ZHOU, WU, ZHENG, WANG)};
+\node[anchor=north] at (90,13){存储地址};\node[anchor=north] at (141,13){数 据 域};\node[anchor=north] at (191,13){指 针 域};
+\foreach \loc/\datum/\pointer [count=\ri] in {1/LI/85,13/QIAN/25,25/SUN/1,37/WANG/NULL,49/WU/73,61/ZHAO/13,73/ZHENG/37,85/ZHOU/49}{
+ \node at (90,17+11*\ri){\loc};
+ \node[anchor=west] at (127,17+11*\ri){\datum};
+ \node at (191,17+11*\ri){\pointer};
+}
+\node at (47,50){头指针 $\mathrm L$};
+\draw (35,60) rectangle (59,71);
+\node at (47,65.5){61};
+\end{tikzpicture}

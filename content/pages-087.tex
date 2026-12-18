@@ -1,0 +1,52 @@
+% Physical 087; printed 79.
+\begin{dssourcepage}{79}{odd}
+\noindent 作 OPND，用以寄存操作数或运算结果。
+\begin{dslinearalgorithm}{表达式求值}{alg:ds-expression-evaluate}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 初始化 OPTR 栈和 OPND 栈，将表达式起始符“\#”压入 OPTR 栈。
+\dsalgorithmstep 扫描表达式，读入第一个字符 ch，如果表达式没有扫描完毕至“\#”或 OPTR 的栈顶元素不为“\#”时，则循环执行以下操作：
+\begin{dsitems}
+\item 若 ch 不是运算符，则压入 OPND 栈，读入下一字符 ch；
+\item 若 ch 是运算符，则根据 OPTR 的栈顶元素和 ch 的优先级比较结果，做不同的处理：
+\begin{dsPrecedenceCases}
+\item 若是小于，则 ch 压入 OPTR 栈，读入下一字符 ch；
+\item 若是大于，则弹出 OPTR 栈顶的运算符，从 OPND 栈弹出两个数，进行相应运算，结果压入 OPND 栈；
+\item 若是等于，则 OPTR 的栈顶元素是“(”且 ch 是“)”，这时弹出 OPTR 栈顶的“(”，相当于括号匹配成功，然后读入下一字符 ch。
+\end{dsPrecedenceCases}
+\end{dsitems}
+\dsalgorithmstep OPND 栈顶元素即为表达式求值结果，返回此元素。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+char EvaluateExpression()
+{//算术表达式求值的算符优先算法，设OPTR和OPND分别为运算符栈和操作数栈
+  InitStack(OPND);                    //初始化OPND栈
+  InitStack(OPTR);                    //初始化OPTR栈
+  Push(OPTR, '#');                    //将表达式起始符“#”压入OPTR栈
+  cin>>ch;
+  while(ch!='#'||GetTop(OPTR)!='#')   //表达式没有扫描完毕或OPTR的栈顶元素不为“#”
+  {
+    if(!In(ch)){Push(OPND,ch);cin>>ch;} //ch不是运算符则进OPND栈
+    else
+      switch(Precede(GetTop(OPTR),ch)) //比较OPTR的栈顶元素和ch的优先级
+      {
+        case '<':
+          Push(OPTR,ch);cin>>ch;      //当前字符ch压入OPTR栈，读入下一字符ch
+          break;
+        case '>':
+          Pop(OPTR,theta);            //弹出OPTR栈顶的运算符
+          Pop(OPND,b);Pop(OPND,a);    //弹出OPND栈顶的两个运算数
+          Push(OPND,Operate(a,theta,b)); //将运算结果压入OPND栈
+          break;
+        case '=':                     //OPTR的栈顶元素是“(”且ch是“)”
+          Pop(OPTR,x);cin>>ch;        //弹出OPTR栈顶的“(”，读入下一字符ch
+          break;
+      }                               //switch
+  }                                   //while
+  return GetTop(OPND);                //OPND栈顶元素即为表达式求值结果
+}
+\end{dscode}
+\end{dsalgorithmphase}
+算法调用的三个函数需要读者自行补充完成。其中函数 In 是判定读入的字符 ch 是否为运算符，Precede 是判定运算符栈的栈顶元素与读入的运算符之间优先关系的函数，Operate 为进行二元运算的函数。
+\end{dslinearalgorithm}
+\end{dssourcepage}

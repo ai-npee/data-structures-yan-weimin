@@ -1,0 +1,16 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dslinkedops}[2026/12/18 continuation of printed linked-list algorithms]
+% Preserved physical page breaks; carry list counter and original owner unchanged.
+\newenvironment{dsalgorithmcontinuation}[1]{\par\begingroup\def\dsContinuedAlgorithm{#1}\ignorespaces}{\par\endgroup}
+\newcommand\dsLinkedCodeSize{\fontsize{8.6bp}{11.35bp}\selectfont}
+\input{assets/fig-2-linksops}
+\input{assets/fig-2-build}
+% Use percent rather than ! so C logical-negation remains a literal.
+\DefineVerbatimEnvironment{dslinkedcode}{Verbatim}{fontsize=\small,tabsize=4,xleftmargin=2em,commandchars=\%\@\~}
+\newcommand\dsCodeRing[1]{\dscircled{#1}}
+\input{assets/fig-2-double}
+\newenvironment{dsLinkedFigurePair}{\par\noindent\begin{minipage}[b]{.49\textwidth}\centering}{\end{minipage}\par}
+\newcommand\dsLinkedNextFigure{\end{minipage}\hfill\begin{minipage}[b]{.49\textwidth}\centering}
+\newenvironment{dscaserevisit}[3]{\par\indent\textbf{案例\,\dsref{#1}{#2}：#3。}\par\nobreak\ignorespaces}{\par}
+\input{assets/fig-2-poly}
+\endinput

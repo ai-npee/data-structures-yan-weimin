@@ -1,0 +1,49 @@
+% Physical 085; printed 77.
+\begin{dssourcepage}{77}{odd}
+\begin{dsalgorithmcontinuation}{alg:ds-stack-bracket-match}
+\dsalgorithmstep 设置一标记性变量 flag，用来标记匹配结果以控制循环及返回结果，1 表示正确匹配，0 表示错误匹配，flag 初值为 1。
+\dsalgorithmstep 扫描表达式，依次读入字符 ch，如果表达式没有扫描完毕或 flag 非零，则循环执行以下操作：
+\begin{dsitems}
+\item 若 ch 是左括号“[”或“(”，则将其压入栈；
+\item 若 ch 是右括号“)”，则根据当前栈顶元素的值分情况考虑：若栈非空且栈顶元素是“(”，则正确匹配，否则错误匹配，flag 置为 0；
+\item 若 ch 是右括号“]”，则根据当前栈顶元素的值分情况考虑：若栈非空且栈顶元素是“[”，则正确匹配，否则错误匹配，flag 置为 0。
+\end{dsitems}
+\dsalgorithmstep 退出循环后，如果栈空且 flag 值为 1，则匹配成功，返回 true，否则返回 false。
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+Status Matching()
+{//检验表达式中所含括号是否正确匹配，如果匹配，则返回true，否则返回false
+ //表达式以“#”结束
+  InitStack(S);                       //初始化空栈
+  flag=1;                             //标记匹配结果以控制循环及返回结果
+  cin>>ch;                            //读入第一个字符
+  while(ch!='#'&&flag)                //假设表达式以“#”结尾
+  {
+    switch(ch)
+    {
+      case '['||'(':                  //若是左括号，则将其压入栈
+        Push(S,ch);
+        break;
+      case ')':                      //若是“)”，则根据当前栈顶元素的值分情况考虑
+        if(!StackEmpty(S)&&GetTop(S)=='(')
+          Pop(S,x);                   //若栈非空且栈顶元素是“(”，则正确匹配
+        else flag=0;                  //若栈空或栈顶元素不是“(”，则错误失败
+        break;
+      case ']':                      //若是“]”，则根据当前栈顶元素的值分情况考虑
+        if(!StackEmpty(S)&&GetTop(S)=='[')
+          Pop(S,x);                   //若栈非空且栈顶元素是“[”，则正确匹配
+        else flag=0;                  //若栈空或栈顶元素不是“[”，则错误匹配
+        break;
+    }                                 //switch
+    cin>>ch;                          //继续读入下一个字符
+  }                                   //while
+  if(StackEmpty(S)&&flag) return true; //匹配成功
+  else return false;                  //匹配失败
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法分析}
+此算法从头到尾扫描表达式中每个字符，若表达式的字符串长度为 $n$，则此算法的时间复杂度为 $O(n)$。算法在运行时所占用的辅助空间主要取决于 S 栈的大小，显然，S 栈的空间大小不会超过 $n$，所以此算法的空间复杂度也同样为 $O(n)$。
+\end{dsalgorithmphase}
+\end{dsalgorithmcontinuation}
+\end{dssourcepage}

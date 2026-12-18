@@ -1,0 +1,52 @@
+% Physical 041; printed 33.
+\begin{dssourcepage}{33}{odd}
+\begin{dsalgorithmcontinuation}{alg:ds-linked-get}
+\dsalgorithmstep 退出循环时，如果指针 p 为空，或者计数器 $j$ 大于 $i$，说明指定的序号 $i$ 值不合法（$i$ 大于表长 $n$ 或 $i$ 小于等于 0），取值失败返回 ERROR；否则取值成功，此时 $j=i$ 时，p 所指的结点就是要找的第 $i$ 个结点，用参数 e 保存当前结点的数据域，返回 OK。
+\begin{dsalgorithmphase}{算法描述}
+\begin{dslinkedcode}[fontsize=\dsLinkedCodeSize,vspace=2bp]
+Status GetElem(LinkList L,int i,ElemType &e)
+{//在带头结点的单链表L中根据序号i获取元素的值，用e返回L中第i个数据元素的值
+   p=L->next;j=1;                  //初始化，p指向首元结点，计数器j初值赋为1
+   while(p&&j<i)                   //顺链域向后扫描，直到p为空或p指向第i个元素
+   {
+      p=p->next;                   //p指向下一个结点
+      ++j;                         //计数器j相应加1
+   }
+   if(!p||j>i)return ERROR;        //i值不合法 i>n 或 i%dsLte@~0
+   e=p->data;                      //取第i个结点的数据域
+   return OK;
+}
+\end{dslinkedcode}
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法分析}
+该算法的基本操作是比较 $j$ 和 $i$ 并后移指针 p，while 循环体中的语句频度与位置 $i$ 有关。若 $1\leqslant i\leqslant n$，则频度为 $i-1$，一定能取值成功；若 $i>n$，则频度为 $n$，取值失败。因此算法\,\ref{alg:ds-linked-get} 的最坏时间复杂度为 $O(n)$。
+
+假设每个位置上元素的取值概率相等，即
+\begin{dscompactdisplays}
+\dsmathdisplay{p_i=1/n}
+\noindent 则
+\begin{equation}\label{eq:ds-linked-asl-position}
+ASL=\frac{1}{n}\sum_{i=1}^{n}(i-1)=\frac{n-1}{2}
+\end{equation}
+\end{dscompactdisplays}
+由此可见，单链表取值算法的平均时间复杂度为 $O(n)$。
+\end{dsalgorithmphase}
+\end{dsalgorithmcontinuation}
+\begin{dsminorhead}{查找}
+链表中按值查找的过程和顺序表类似，从链表的首元结点出发，依次将结点值和给定值 e 进行比较，返回查找结果。
+\begin{dslinearalgorithm}{单链表的按值查找}{alg:ds-linked-locate}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 用指针 p 指向首元结点。
+\dsalgorithmstep 从首元结点开始依次顺着链域 next 向下查找，只要指向当前结点的指针 p 不为空，并且 p 所指结点的数据域不等于给定值 e，则循环执行以下操作：p 指向下一个结点。
+\dsalgorithmstep 返回 p。若查找成功，p 此时即为结点的地址值，若查找失败，p 的值即为 NULL。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsLinkedCodeSize,vspace=2bp]
+LNode *LocateELem(LinkList L, Elemtype e)
+{//在带头结点的单链表L中查找值为e的元素
+   p=L->next;                      //初始化，p指向首元结点
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\end{dssourcepage}

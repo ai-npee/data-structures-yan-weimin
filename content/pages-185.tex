@@ -1,0 +1,32 @@
+% Physical page 185; printed page 177.
+\dsforestturn{177}{1}
+\noindent 谬的。若设计出这样的流程图，工程便无法进行。而对程序的数据流图来说，则表明存在一个死循环。因此，对给定的 AOV-网应首先判定网中是否存在环。检测的办法是对有向图的顶点进行拓扑排序，若网中所有顶点都在它的拓扑有序序列中，则该 AOV-网中必定不存在环。
+
+所谓\textbf{拓扑排序}就是将 AOV-网中所有顶点排成一个线性序列，该序列满足：若在 AOV-网中由顶点 $v_i$ 到顶点 $v_j$ 有一条路径，则在该线性序列中的顶点 $v_i$ 必定在顶点 $v_j$ 之前。
+
+例如，图\,\ref{fig:ds-aov-course-graph} 所示的有向图有如下两个拓扑有序序列（当然，对此图也可构造出其他的拓扑有序序列）：
+\dssequence{$C_1,C_2,C_3,C_4,C_5,C_7,C_9,C_{10},C_{11},C_6,C_{12},C_8$}
+\noindent 和
+\dssequence{$C_9,C_{10},C_{11},C_6,C_1,C_{12},C_4,C_2,C_3,C_5,C_7,C_8$}
+学生必须按照拓扑有序的顺序来安排学习计划，这样才能保证学习任一门课程时其先修课程已经学过。那么如何进行拓扑排序呢？
+\begin{dsminorhead}{拓扑排序的过程}\end{dsminorhead}
+\begin{dsforeststeps}
+\dsforeststep 在有向图中选一个无前驱的顶点且输出它。
+\dsforeststep 从图中删除该顶点和所有以它为尾的弧。
+\dsforeststep 重复（1）和（2），直至不存在无前驱的顶点。
+\dsforeststep 若此时输出的顶点数小于有向图中的顶点数，则说明有向图中存在环，否则输出的顶点序列即为一个拓扑序列。
+\end{dsforeststeps}
+以图\,\ref{fig:ds-aov-sort}（a）中所示的有向图为例，$v_1$ 和 $v_6$ 没有前驱，则可任选一个。假设先输出 $v_6$，在删除 $v_6$ 及弧 $\langle v_6,v_4\rangle$、$\langle v_6,v_5\rangle$ 之后，只有顶点 $v_1$ 没有前驱，则输出 $v_1$ 且删去 $v_1$ 及弧 $\langle v_1,v_2\rangle$、$\langle v_1,v_3\rangle$ 和 $\langle v_1,v_4\rangle$，之后 $v_3$ 和 $v_4$ 都没有前驱。依次类推，可从中任选一个继续进行。整个拓扑排序的过程如图\,\ref{fig:ds-aov-sort} 所示。最后得到该有向图的拓扑有序序列为
+\dssequence{$v_6,v_1,v_4,v_3,v_2,v_5$}
+\begin{dsfigure}{AOV-网及其拓扑有序序列产生的过程}{fig:ds-aov-sort}
+\input{assets/graph/fig-6-27}
+\end{dsfigure}
+\begin{dsminorhead}{拓扑排序的实现}\end{dsminorhead}
+针对上述拓扑排序的过程，可采用邻接表做有向图的存储结构。
+
+算法的实现要引入以下辅助的数据结构。
+\begin{dsforeststeps}
+\dsforeststep 一维数组 indegree[i]：存放各顶点入度，没有前驱的顶点就是入度为零的顶点。删除顶点及以它为尾的弧的操作，可不必真正对图的存储结构进行改变，可用弧头顶点的入度减 1 的办法来实现。
+\dsforeststep 栈 S：暂存所有入度为零的顶点，这样可以避免重复扫描数组 indegree 检测入度为 0 的顶点，提高算法的效率。
+\dsforeststep 一维数组 topo[i]：记录拓扑序列的顶点序号。
+\end{dsforeststeps}

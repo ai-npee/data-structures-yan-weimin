@@ -1,0 +1,22 @@
+% Physical page 157; printed page 149.
+\dsforestturn{149}{1}
+\chapter{图}\label{ch:ds-graph}
+\gdef\dsforesttitle{第\,\thechapter\,章\quad 图}
+图是一种比线性表和树更为复杂的数据结构。在线性表中，数据元素之间仅有线性关系，每个数据元素只有一个直接前驱和一个直接后继；在树形结构中，数据元素之间有着明显的层次关系，并且每一层中的数据元素可能和下一层中的多个元素（即其孩子结点）相关，但只能和上一层中一个元素（即其双亲结点）相关；而在图结构中，结点之间的关系可以是任意的，图中任意两个数据元素之间都可能相关。由此，图的应用极为广泛，已渗入到诸如物理、化学、电信工程、计算机科学，以及数学等其他分支中。在离散数学中，图论是专门研究图的性质的数学分支，而在数据结构中，则应用图论的知识讨论如何在计算机上实现图的操作，因此主要学习图的存储结构，以及若干图的操作的实现。
+\section{图的定义和基本术语}\label{sec:ds-graph-basics}
+\subsection{图的定义}\label{sec:ds-graph-definition}
+\textbf{图}（Graph）$G$ 由两个集合 $V$ 和 $E$ 组成，记为 $G=(V,E)$，其中 $V$ 是顶点的有穷非空集合，$E$ 是 $V$ 中顶点偶对的有穷集合，这些顶点偶对称为边。$V(G)$ 和 $E(G)$ 通常分别表示图 $G$ 的顶点集合和边集合，$E(G)$ 可以为空集。若 $E(G)$ 为空，则图 $G$ 只有顶点而没有边。
+
+对于图 $G$，若边集 $E(G)$ 为有向边的集合，则称该图为有向图；若边集 $E(G)$ 为无向边的集合，则称该图为无向图。
+
+在有向图中，顶点对 $\langle x,y\rangle$ 是有序的，它称为从顶点 $x$ 到顶点 $y$ 的一条有向边。因此，$\langle x,y\rangle$ 与 $\langle y,x\rangle$ 是不同的两条边。顶点对用一对尖括号括起来，$x$ 是有向边的始点，$y$ 是有向边的终点。$\langle x,y\rangle$ 也称作一条\textbf{弧}，则 $x$ 为\textbf{弧尾}，$y$ 为\textbf{弧头}。
+\begin{dsforestside}
+在无向图中，顶点对 $(x,y)$ 是无序的，它称为与顶点 $x$ 和顶点 $y$ 相关联的一条边。这条边没有特定的方向，$(x,y)$ 与 $(y,x)$ 是同一条边。为了有别于有向图，无向图的顶点对用一对圆括号括起来。
+
+图\,\ref{fig:ds-directed-undirected} 分别给出了有向图和无向图的示例。
+\dsforestaside{\begin{dsfigure}{图的示例}{fig:ds-directed-undirected}
+\input{assets/graph/fig-6-01}
+\end{dsfigure}}
+\end{dsforestside}
+\subsection{图的基本术语}\label{sec:ds-graph-terms}
+用 $n$ 表示图中顶点数目，用 $e$ 表示边的数目，下面介绍图结构中的一些基本术语。

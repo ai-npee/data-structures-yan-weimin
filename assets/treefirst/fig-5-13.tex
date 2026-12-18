@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=1bp,y=1bp,baseline=(current bounding box.south),font=\scriptsize,
+wide/.style={dstreecircle,minimum size=19bp}]
+\foreach \n/\x/\y in {A/63/107,B/30/77,F/98/78,C/52/44,G/117/45,D/30/14,E/65/12,H/101/12}{\node[wide] (\n) at (\x,\y){\n};}
+\foreach \a/\b in {A/B,A/F,B/C,C/D,C/E,F/G,G/H}{\dsTreeEdge{\a}{\b}}
+\end{tikzpicture}

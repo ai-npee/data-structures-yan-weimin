@@ -1,0 +1,45 @@
+% Physical 134; printed 126.
+\begin{dssourcepage}{126}{even}
+\begin{dsLinkedFigurePair}
+\begin{dsfigure}{由中序序列和后序序列确定的二叉树}{fig:ds-tree-unique-traversals}\input{assets/treefirst/fig-5-13}\end{dsfigure}
+\dsLinkedNextFigure
+\begin{dsfigure}{两棵不同的二叉树}{fig:ds-tree-inconclusive-traversals}\input{assets/treefirst/fig-5-14}\end{dsfigure}
+\end{dsLinkedFigurePair}
+\begin{dsminorhead}{二叉树遍历算法的应用}
+“遍历”是二叉树各种操作的基础，假设访问结点的具体操作不仅仅局限于输出结点数据域的值，而把“访问”延伸到对结点的判别、计数等其他操作，可以解决一些关于二叉树的其他实际问题。如果在遍历过程中生成结点，这样便可建立二叉树的存储结构。
+\begin{dsparagraphlist}
+\dssummaryitem 创建二叉树的存储结构——二叉链表
+
+为简化问题，设二叉树中结点的元素均为一个单字符。假设按先序遍历的顺序建立二叉链表，T 为指向根结点的指针，对于给定的一个字符序列，依次读入字符，从根结点开始，递归创建二叉树。
+\end{dsparagraphlist}
+\begin{dslinearalgorithm}{先序遍历的顺序建立二叉链表}{alg:ds-tree-create-list}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 扫描字符序列，读入字符 ch。
+\dsalgorithmstep 如果 ch 是一个“\#”字符，则表明该二叉树为空树，即 T 为 NULL；否则执行以下操作：
+\begin{dsTreeBullets}
+\item 申请一个结点空间 T；
+\item 将 ch 赋给 \texttt{T->data}；
+\item 递归创建 T 的左子树；
+\item 递归创建 T 的右子树；
+\end{dsTreeBullets}
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsTreeCodeSize,vspace=3bp]
+void CreateBiTree(BiTree &T)
+{//按先序次序输入二叉树中结点的值（一个字符），创建二叉链表表示的二叉树T
+  cin>>ch;
+  if(ch=='#') T=NULL;            //递归结束，建空树
+  else                           //递归创建二叉树
+  {
+    T=new BiTNode;               //生成根结点
+    T->data=ch;                  //根结点数据域置为ch
+    CreateBiTree(T->lchild);     //递归创建左子树
+    CreateBiTree(T->rchild);     //递归创建右子树
+    }                            //else
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+例如，对图\,\ref{fig:ds-tree-linked-storage}（b）所示的二叉树，读入字符的顺序为：ABC\#\#DE\#G\#\#F\#\#\#（其中\#表示空树），可建立相应的二叉链表。
+\end{dsminorhead}
+\end{dssourcepage}

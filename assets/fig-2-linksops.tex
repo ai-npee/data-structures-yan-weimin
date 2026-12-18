@@ -1,0 +1,10 @@
+% Reusable source conventions for all the operation diagrams.
+\tikzset{dsop arrow/.style={-{Stealth[length=4bp,width=3bp]}},dsop arrow change/.style={dsop arrow,dashed},dsop mark/.style={circle,draw,line width=.35bp,inner sep=.7bp,font=\fontsize{6.3bp}{7bp}\selectfont}}
+\newcommand\dsopnode[3]{%
+ \draw (#1,#2) rectangle ++(28,13);
+ \draw (#1+18,#2)--(#1+18,#2+13);
+ \node at (#1+9,#2+6.5){#3};}
+\newcommand\dsophead[2]{%
+ \draw[pattern=north east lines] (#1,#2) rectangle ++(18,13);
+ \draw (#1+18,#2) rectangle ++(10,13);}
+\endinput

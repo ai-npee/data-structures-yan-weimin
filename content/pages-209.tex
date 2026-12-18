@@ -1,0 +1,52 @@
+% Physical page 209; printed page 201.
+\dsforestturn{201}{1}
+\noindent 树中，则需要从根结点向下查找，当树中不存在关键字等于 key 的结点时才进行插入。新插入的结点一定是一个新添加的叶子结点，并且是查找不成功时查找路径上访问的最后一个结点的左孩子或右孩子结点。
+\begin{dsalgorithm}{二叉排序树的插入}{alg:ds-search-bst-insert}
+\begin{dsalgdetail}{算法步骤}
+\begin{dsforestcirc}
+\item 若二叉排序树为空，则待插入结点 \texttt{*S} 作为根结点插入到空树中。
+\item 若二叉排序树非空，则将 key 与根结点的关键字 \texttt{T->data.key} 进行比较：
+\begin{dsforestbullet}
+\item 若 key 小于 \texttt{T->data.key}，则将 \texttt{*S} 插入左子树；
+\item 若 key 大于 \texttt{T->data.key}，则将 \texttt{*S} 插入右子树。
+\end{dsforestbullet}
+\end{dsforestcirc}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+void InsertBST(BSTree &T,ElemType e)
+{//当二叉排序树 T 中不存在关键字等于 e.key 的数据元素时，则插入该元素
+   if(!T)
+   {                                    //找到插入位置，递归结束
+      S=new BSTNode;                    //生成新结点*S
+      S->data=e;                        //新结点*S 的数据域置为 e
+      S->lchild=S->rchild=NULL;          //新结点*S 作为叶子结点
+      T=S;                              //把新结点*S 链接到已找到的插入位置
+   }
+   else if(e.key<T->data.key)
+      InsertBST(T->lchild, e);            //将*S 插入左子树
+   else if(e.key>T->data.key)
+      InsertBST(T->rchild, e);           //将*S 插入右子树
+}
+\end{dsforestcode}
+\end{dsalgdetail}
+\begin{dsforestside}
+例如，在图\,\ref{fig:ds-search-bst-samples}（a）所示的二叉排序树上插入关键字为 55 的结点，由于插入前二叉排序树非空，故将 55 和根结点 45 进行比较，因 $55>45$，则应将 55 插入到 45 的右子树上；又和 45 的右子树的根 53 比较，因 $55>53$，则应将 55 插入到 53 的右子树上；依次类推，直至最后 $55<61$，且 61 的左子树为空，将 55 作为 61 的左孩子插入到树中。结果如图\,\ref{fig:ds-search-bst-insert} 所示。
+\begin{dsalgdetail}{算法分析}
+二叉排序树插入的基本过程是查找，所以时间复杂度同查找一样，是 $O(\log_2 n)$。
+\end{dsalgdetail}
+\begin{dsminorhead}{二叉排序树的创建}\end{dsminorhead}
+二叉排序树的创建是从空的二叉排序树开始的，每输入一个结点，经过查找操作，将新结点插入到当前二叉排序树的合适位置。
+\dsforestaside{\begin{dsfigure}{二叉排序树的插入}{fig:ds-search-bst-insert}
+\input{assets/search/fig-7-07}
+\end{dsfigure}}
+\end{dsforestside}
+\end{dsalgorithm}
+\begin{dsalgorithm}{二叉排序树的创建}{alg:ds-search-bst-create}
+\begin{dsalgdetail}{算法步骤}
+\begin{dsforestcirc}
+\item 将二叉排序树 T 初始化为空树。
+\item 读入一个关键字为 key 的结点。
+\item 如果读入的关键字 key 不是输入结束标志，则循环执行以下操作：
+\begin{dsforestbullet}
+\item 将此结点插入二叉排序树 T 中；

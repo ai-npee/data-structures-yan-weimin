@@ -1,0 +1,21 @@
+% Physical page 158; printed page 150.
+\dsforestturn{150}{0}
+\begin{dsgraphterms}
+\dsgraphterm{子图}假设有两个图 $G=(V,E)$ 和 $G'=(V',E')$，如果 $V'\subseteq V$ 且 $E'\subseteq E$，则称 $G'$ 为 $G$ 的子图。例如，图\,\ref{fig:ds-subgraphs} 所示为图\,\ref{fig:ds-directed-undirected} 中 $G_1$ 和 $G_2$ 子图的一些例子。
+\begin{dsfigure}{子图示例}{fig:ds-subgraphs}
+\input{assets/graph/fig-6-02}
+\end{dsfigure}
+\dsgraphterm{无向完全图和有向完全图}对于无向图，若具有 $n(n-1)/2$ 条边，则称为\textbf{无向完全图}。对于有向图，若具有 $n(n-1)$ 条弧，则称为\textbf{有向完全图}。
+\dsgraphterm{稀疏图和稠密图}有很少条边或弧（如 $e<n\log_2 n$）的图称为\textbf{稀疏图}，反之称为\textbf{稠密图}。
+\dsgraphterm{权和网}在实际应用中，每条边可以标上具有某种含义的数值，该数值称为该边上的\textbf{权}。这些权可以表示从一个顶点到另一个顶点的距离或耗费。这种带权的图通常称为\textbf{网}。
+\dsgraphterm{邻接点}对于无向图 $G$，如果图的边 $(v,v')\in E$，则称顶点 $v$ 和 $v'$ 互为\textbf{邻接点}，即 $v$ 和 $v'$ \textbf{相邻接}。边 $(v,v')$ \textbf{依附}于顶点 $v$ 和 $v'$，或者说边 $(v,v')$ 与顶点 $v$ 和 $v'$ \textbf{相关联}。
+\dsgraphterm{度、入度和出度}顶点 $v$ 的\textbf{度}是指和 $v$ 相关联的边的数目，记为 $TD(v)$。例如，图\,\ref{fig:ds-directed-undirected}（b）中 $G_2$ 的顶点 $v_3$ 的度是 3。对于有向图，顶点 $v$ 的度分为入度和出度。\textbf{入度}是以顶点 $v$ 为头的弧的数目，记为 $ID(v)$；\textbf{出度}是以顶点 $v$ 为尾的弧的数目，记为 $OD(v)$。顶点 $v$ 的度为 $TD(v)=ID(v)+OD(v)$。例如，图\,\ref{fig:ds-directed-undirected} 中 $G_1$ 的顶点 $v_1$ 的入度 $ID(v_1)=1$，出度 $OD(v_1)=2$，度 $TD(v_1)=ID(v_1)+OD(v_1)=3$。一般地，如果顶点 $v_i$ 的度记为 $TD(v_i)$，那么一个有 $n$ 个顶点，$e$ 条边的图，满足如下关系
+\begin{equation*}e=\frac12\sum_{i=1}^{n}TD(v_i)\end{equation*}
+\dsgraphterm{路径和路径长度}在无向图 $G$ 中，从顶点 $v$ 到顶点 $v'$ 的\textbf{路径}是一个顶点序列 $(v=v_{i,0},v_{i,1},\dots,v_{i,m}=v')$，其中 $(v_{i,j-1},v_{i,j})\in E$，$1\le j\le m$。如果 $G$ 是有向图，则路径也是有向的，顶点序列应满足 $\langle v_{i,j-1},v_{i,j}\rangle\in E$，$1\le j\le m$。\textbf{路径长度}是一条路径上经过的边或弧的数目。
+\dsgraphterm{回路或环}第一个顶点和最后一个顶点相同的路径称为\textbf{回路}或\textbf{环}。
+\dsgraphterm{简单路径、简单回路或简单环}序列中顶点不重复出现的路径称为\textbf{简单路径}。除了第一个顶点和最后一个顶点之外，其余顶点不重复出现的回路，称为\textbf{简单回路}或\textbf{简单环}。
+\dsgraphterm{连通、连通图和连通分量}在无向图 $G$ 中，如果从顶点 $v$ 到顶点 $v'$ 有路径，则称 $v$ 和 $v'$ 是\textbf{连通的}。如果对于图中任意两个顶点 $v_i$、$v_j\in V$，$v_i$ 和 $v_j$ 都是连通的，则称 $G$ 是\textbf{连通图}。图\,\ref{fig:ds-directed-undirected}（b）中的 $G_2$ 就是一个连通图，而图\,\ref{fig:ds-components}（a）中的 $G_3$ 则是非连通图，但 $G_3$ 有 3 个连通分量，如图\,\ref{fig:ds-components}（b）所示。所谓\textbf{连通分量}，指的是无向图中的极大连通子图。
+\begin{dsfigure}{无向图及其连通分量}{fig:ds-components}
+\input{assets/graph/fig-6-03}
+\end{dsfigure}
+% Continue the same terminology list in physical page 159.

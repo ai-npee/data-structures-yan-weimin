@@ -1,0 +1,22 @@
+% Physical 094; printed 86.
+\begin{dssourcepage}{86}{even}
+\begin{dsDesignedExercise}{ex:ds-ack}{已知 Ackermann 函数定义如下：}
+\dsmathdisplay{\operatorname{Ack}(m,n)=
+\begin{cases}
+n+1 & \text{当 }m=0\text{ 时}\\[13bp]
+\operatorname{Ack}(m-1,1) & \text{当 }m\ne0,n=0\text{ 时}\\[13bp]
+\operatorname{Ack}(m-1,\operatorname{Ack}(m,n-1)) & \text{当 }m\ne0,n\ne0\text{ 时}
+\end{cases}}
+\begin{dsSubExerciseSteps}
+\item 写出计算 Ack($m,n$)的递归算法，并根据此算法给出 Ack(2,\,1)的计算过程。
+\item 写出计算 Ack($m,n$)的非递归算法。
+\end{dsSubExerciseSteps}
+\end{dsDesignedExercise}
+\begin{dsDesignedExercise}{ex:ds-list-integers}{已知 f 为单链表的表头指针，链表中存储的都是整型数据，试写出实现下列运算的递归算法：}
+\begin{dsSubExerciseSteps}
+\item 求链表中的最大整数；
+\item 求链表的结点个数；
+\item 求所有整数的平均值。
+\end{dsSubExerciseSteps}
+\end{dsDesignedExercise}
+\end{dssourcepage}

@@ -1,0 +1,43 @@
+\noindent\begin{minipage}[t]{.53\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.52bp,>=latex,font=\fontsize{7.9bp}{9.3bp}\selectfont]
+\foreach \y/\slot/\sub in {0/40/a,125/65/b}{
+ \begin{scope}[shift={(0,\y)}]
+ \draw (0,0)--(185,0)--(185,71)--(0,71);
+ \foreach \x in {65,89,113}{\draw (\x,0)--(\x,71);}
+ \foreach \yy/\e in {9/1,23/m,35/n,48/i}{\node at (77,\yy){\e};}
+ \node at (101,23){$\vdots$}; \node at (101,48){m}; \node at (101,60){n};
+ \node at (150,35){$\cdots$};
+ \draw[->,line width=.7bp] (\slot+12,86)--(\slot+12,75);
+ \node[align=center,inner sep=0bp,anchor=north] at (\slot+12,82){栈\\顶};
+ \node at (93,108){(\sub)};
+ \end{scope}
+}
+\draw (40,0)--(40,71);
+\foreach \yy/\e in {9/2,23/i,48/x,60/y}{\node at (52,\yy){\e};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{.42\linewidth}\vspace{0pt}
+\begin{dscode}[fontsize=\dsStackCodeSize,xleftmargin=0bp,vspace=0bp]
+void first(int s,   int t);
+void second(int d);
+void main( ){
+    int m, n;
+    ...
+    first(m, n);
+    1: ...
+}
+
+int first(int s,   int t){
+    int i;
+    ...
+    second(i);
+    2: ...
+}
+
+int second(int d){
+    int x, y;
+    ...
+}
+\end{dscode}
+\centering\small (c)
+\end{minipage}

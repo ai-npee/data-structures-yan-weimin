@@ -1,0 +1,29 @@
+% Physical 101; printed 93.
+\begin{dssourcepage}{93}{odd}
+\begin{dsStringDisplay}
+\begin{dsfigure}{BF 算法的匹配过程}{fig:ds-string-bf}\input{assets/fig-4-4}\end{dsfigure}
+\begin{dsalgorithmcontinuation}{alg:ds-string-bf}
+设主串的长度为 $n$，子串的长度为 $m$，假设从主串的第 $i$ 个位置开始与模式串匹配成功，则在前 $i-1$ 趟匹配中字符总共比较了 $i-1$ 次；若第 $i$ 趟成功的字符比较次数为 $m$，则总比较次数为 $i-1+m$。对于成功匹配的主串，其起始位置由 1 到 $n-m+1$，假定这 $n-m+1$ 个起始位置上的匹配成功概率相等，则最好的情况下匹配成功的平均比较次数为
+\dsmathdisplay{\sum_{i=1}^{n-m+1}p_i(i-1+m)=\frac{1}{n-m+1}\sum_{i=1}^{n-m+1}i-1+m=\frac12(n+m)}
+\noindent 即最好情况下的平均时间复杂度是 $O(n+m)$。
+\begin{dsparagraphlist}
+\setcounter{dsparagraphitem}{1}
+\dssummaryitem 最坏情况下，每趟不成功的匹配都发生在模式串的最后一个字符与主串中相应字符的比较。
+
+例如：
+
+$S=$\dsLiteralString{aaaaaab}
+
+$T=$\dsLiteralString{aab}
+\end{dsparagraphlist}
+假设从主串的第 $i$ 个位置开始与模式串匹配成功，则在前 $i-1$ 趟匹配中字符总共比较了 $(i-1)\times m$ 次；若第 $i$ 趟成功的字符比较次数为 $m$，则总比较次数 $i\times m$。因此最坏情况下匹配成功的平均比较次数为
+\dsmathdisplay{\sum_{i=1}^{n-m+1}p_i(i\times m)=\frac{1}{n-m+1}\sum_{i=1}^{n-m+1}i\times m=\frac12m\times(n-m+2)}
+\noindent 即最坏情况下的平均时间复杂度是 $O(n\times m)$。
+
+BF 算法思路直观简明。但当匹配失败时，主串的指针 $i$ 总是回溯到 $i-j+2$ 位置，模式串的指针总是恢复到首字符位置 $j=1$，因此，算法时间复杂度高。下面将介绍另一种改进的模式匹配算法。
+\end{dsalgorithmcontinuation}
+\begin{dsminorhead}{KMP 算法}
+这种改进算法是由 Knuth、Morris 和 Pratt 同时设计实现的，因此简称 KMP 算法。此算
+\end{dsminorhead}
+\end{dsStringDisplay}
+\end{dssourcepage}

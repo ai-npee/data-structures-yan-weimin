@@ -1,0 +1,53 @@
+% Physical 055; printed 47.
+\begin{dssourcepage}{47}{odd}
+\begin{dsalgorithmphase}{案例实现}
+用链表表示多项式时，每个链表结点存储多项式中的一个非零项，包括系数（coef）和指数（expn）两个数据域以及一个指针域（next）。对应的数据结构定义为：
+\begin{dscode}[fontsize=\dsLinkedCodeSize,vspace=2bp]
+typedef struct PNode
+{
+   float coef;                     //系数
+   int expn;                       //指数
+   struct PNode *next;             //指针域
+}PNode,*Polynomial;
+\end{dscode}
+一个多项式可以表示成由这些结点链接起来的单链表，要实现多项式的相加运算，首先需要创建多项式链表。
+\end{dsalgorithmphase}
+\begin{dsminorhead}{多项式的创建}
+多项式的创建方法类似于链表的创建方法，区别在于多项式链表是一个有序表，每项的位置要经过比较才能确定。首先初始化一个空链表用来表示多项式，然后逐个输入各项，通过比较，找到第一个大于该输入项指数的项，将输入项插到此项的前面，这样即可保证多项式链表的有序性。
+\begin{dslinearalgorithm}{多项式的创建}{alg:ds-polynomial-create}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 创建一个只有头结点的空链表。
+\dsalgorithmstep 根据多项式的项的个数 $n$，循环 $n$ 次执行以下操作：
+\begin{dsitems}
+\item 生成一个新结点*s；
+\item 输入多项式当前项的系数和指数赋给新结点*s 的数据域；
+\item 设置一前驱指针 pre，用于指向待找到的第一个大于输入项指数的结点的前驱，pre 初值指向头结点；
+\item 指针 q 初始化，指向首元结点；
+\item 循链向下逐个比较链表中当前结点与输入项指数，找到第一个大于输入项指数的结点*q；
+\item 将输入项结点*s 插入到结点*q 之前。
+\end{dsitems}
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsLinkedCodeSize,vspace=2bp]
+void CreatePolyn(Polynomial &P,int n)
+{//输入m项的系数和指数，建立表示多项式的有序链表P
+   P=new PNode;
+   P->next=NULL;                  //先建立一个带头结点的单链表
+   for(i=1;i<=n;++i)               //依次输入n个非零项
+   {
+      s=new PNode;                //生成新结点
+      cin>>s->coef>>s->expn;       //输入系数和指数
+      pre=P;                      //pre用于保存q的前驱，初值为头结点
+      q=P->next;                  //q初始化，指向首元结点
+      while(q&&q->expn<s->expn)    //通过比较指数找到第一个大于输入项指数的项*q
+      {
+         pre=q;
+         q=q->next;
+      }                          //while
+      s->next=q;                  //将输入项s插入到q和其前驱结点pre之间
+      pre->next=s;
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\end{dssourcepage}

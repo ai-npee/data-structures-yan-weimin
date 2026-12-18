@@ -1,0 +1,28 @@
+% Physical 110; printed 102.
+\begin{dssourcepage}{102}{even}
+\begin{equation}\label{eq:ds-array-lower-triangular}
+k=\begin{cases}
+\dfrac{i(i-1)}2+j-1 &\text{当 }i\geqslant j\\[4bp]
+\dfrac{n(n+1)}2 &\text{当 }i<j
+\end{cases}
+\end{equation}
+\begin{dsminorhead}{对角矩阵}
+对角矩阵所有的非零元都集中在以主对角线为中心的带状区域中，即除了主对角线上和直接在对角线上、下方若干条对角线上的元之外，所有其他的元皆为零，如图\,\ref{fig:ds-array-banded} 所示。对这种矩阵，也可按某个原则（或以行为主，或以对角线的顺序）将其压缩存储到一维数组上。
+\begin{dsfigure}{对角矩阵}{fig:ds-array-banded}\input{assets/fig-4-13}\end{dsfigure}
+\end{dsminorhead}
+在上述这些特殊矩阵中，非零元的分布都有一个明显的规律，从而可将其压缩存储到一维数组中，并找到每个非零元在一维数组中的对应关系。
+
+然而，在实际应用中还经常会遇到另一类矩阵，其非零元较零元少，且分布没有一定规律，称之为\textbf{稀疏矩阵}。这类矩阵的压缩存储就要比特殊矩阵复杂，在此不做讨论。
+\section[广义表]{广\quad 义\quad 表}\label{sec:ds-generalized-lists}
+\dsStringOpeningPostTitle
+\subsection{广义表的定义}\label{sec:ds-glist-definition}
+顾名思义，广义表是线性表的推广，也称为列表。广泛地用于人工智能等领域的表处理语言 LISP 语言，把广义表作为基本的数据结构，就连程序也表示为一系列的广义表。
+
+广义表一般记作
+\begin{dsStringDisplay}
+\dsmathdisplay{LS=(a_1,a_2,\ldots,a_n)}
+\end{dsStringDisplay}
+\noindent 其中，$LS$ 是广义表 $(a_1,a_2,\ldots,a_n)$ 的名称，$n$ 是其长度。在线性表的定义中，$a_i$（$1\leqslant i\leqslant n$）只限于是单个元素。而在广义表的定义中，$a_i$ 可以是单个元素，也可以是广义表，分别称为广义表 $LS$ 的原子和子表。习惯上，用大写字母表示广义表的名称，用小写字母表示原子。
+
+显然，广义表的定义是一个递归的定义，因为在描述广义表时又用到了广义表的概念。下面列举一些广义表的例子。
+\end{dssourcepage}

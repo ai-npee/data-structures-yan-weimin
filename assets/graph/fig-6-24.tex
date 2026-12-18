@@ -1,0 +1,7 @@
+\begin{dsgraphpic}[x=10.5bp,y=10.3bp]{有向网 G7，顶点 0 到 1 权 1、到 3 权 4；1 到 2 权 9、到 3 权 2；2 到 0 权 3、到 1 权 5、到 3 权 8；3 到 2 权 6。}
+\dsgraphvertices{a/0/0/2,b/6.3/0/3,c/0/-4.9/0,d/6.3/-4.9/1}
+\foreach \a/\b/\w/\side in {a/b/8/above,a/c/3/left,c/d/1/below,d/b/2/right,c/b/4/below right}{\draw[ds/link] (\a)--node[\side,inner sep=1bp]{\w}(\b);}
+\draw[ds/link] (b) to[bend right=32] node[above]{6} (a);
+\draw[ds/link] (a) to[bend left=29] node[above right]{5} (d);
+\draw[ds/link] (d) to[bend left=29] node[below left]{9} (a);
+\end{dsgraphpic}

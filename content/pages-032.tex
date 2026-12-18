@@ -1,0 +1,32 @@
+% Physical 032; printed 24.
+\begin{dssourcepage}{24}{even}
+\begin{dscode}[baselinestretch=.9,vspace=1bp]
+   ElemType *elem;             //存储空间的基地址
+   int length;                 //当前长度
+}SqList;                       //顺序表的结构类型为SqList
+\end{dscode}
+\begin{dsnote}
+\begin{dsparagraphlist}
+\dssummaryitem 数组空间通过后面算法\,\dsref{alg:ds-seq-init}{2.1} 初始化动态分配得到，初始化完成后，数组指针 elem 指示顺序表的基地址，数组空间大小为 MAXSIZE。
+\dssummaryitem 元素类型定义中的 ElemType 数据类型是为了描述统一而自定的，在实际应用中，用户可根据实际需要具体定义表中数据元素的数据类型，既可以是基本数据类型，如 int、float、char 等，也可以是构造数据类型，如 struct 结构体类型。
+\dssummaryitem length 表示顺序表中当前数据元素的个数。因为 C 语言数组的下标是从 0 开始的，而位置序号是从 1 开始的，所以要注意区分元素的位置序号和该元素在数组中的下标位置之间的对应关系，数据元素 $a_1$、$a_2$、…、$a_n$ 依次存放在数组 elem[0]、elem[1]、…、elem[length-1]中。
+\end{dsparagraphlist}
+\end{dsnote}
+用顺序表存储案例\,\ref{case:linear-sparse-polynomial} 的稀疏多项式数据时，其顺序存储分配情况如图\,\ref{fig:ds-seq-polynomial} 所示。多项式的顺序存储结构的类型定义如下：
+\begin{dsfigure}{一元多项式的顺序存储结构示意图}{fig:ds-seq-polynomial}\input{assets/fig-2-3}\end{dsfigure}
+\begin{dscode}[baselinestretch=.9,vspace=2bp]
+#define MAXSIZE 100            //多项式可能达到的最大长度
+typedef struct                 //多项式非零项的定义
+{
+   float coef;                 //系数
+   int expn;                   //指数
+}Polynomial;
+typedef struct
+{
+   Polynomial *elem;           //存储空间的基地址
+   int length;                 //多项式中当前项的个数
+}SqList;                       //多项式的顺序存储结构类型为SqList
+\end{dscode}
+用顺序表存储案例\,\ref{case:linear-catalog} 的图书数据时，其顺序存储分配情况如图\,\ref{fig:ds-seq-catalog} 所示。图书表的顺序存储结构的类型定义如下：
+\begin{dsfigure}{图书数据的顺序存储结构示意图}{fig:ds-seq-catalog}\input{assets/fig-2-4}\end{dsfigure}
+\end{dssourcepage}

@@ -1,0 +1,33 @@
+% Physical 058; printed 50.
+\begin{dssourcepage}{50}{even}
+\noindent 完成；如果图书数目较多，对排序算法的时间效率要求较高，在学完第 8 章的内部排序算法后，可以选取一种较高效的排序算法来实现，例如，快速排序。
+\begin{dsparagraphlist}
+\setcounter{dsparagraphitem}{3}
+\dssummaryitem 对于计数功能，如果采取顺序存储结构，线性表的长度是它的属性，可以直接通过返回 length 的值实现图书个数的统计功能，时间复杂度是 $O(1)$；如果采取链式存储结构，则需要通过从首元结点开始，附设一个计数器进行计数，一直“数”到最后一个结点，时间复杂度是 $O(n)$。
+\end{dsparagraphlist}
+在实现图书信息管理系统时，具体采取哪种存储结构，可以根据实际情况而定。如果图书数据较多，需要频繁地进行插入和删除操作，则宜采取链表表示；反之，如果图书数据个数变化不大，很少进行插入和删除操作，则宜采取顺序表表示。
+
+此案例中所涉及的算法比较基础，但非常重要，读者可以分别采用顺序表和链表实现此案例的相应功能，作为本章内容的实验题目来完成。
+\section[小结]{小\quad 结}\label{sec:ds-linear-summary}
+线性表是整个数据结构课程的重要基础，本章主要内容如下。
+\begin{dsparagraphlist}
+\dssummaryitem 线性表的逻辑结构特性是指数据元素之间存在着线性关系，在计算机中表示这种关系的两类不同的存储结构是顺序存储结构（顺序表）和链式存储结构（链表）。
+\dssummaryitem 对于顺序表，元素存储的相邻位置反映出其逻辑上的线性关系，可借助数组来表示。给定数组的下标，便可以存取相应的元素，可称为随机存取结构。而对于链表，是依靠指针来反映其线性逻辑关系的，链表结点的存取都要从头指针开始，顺链而行，所以不属于随机存取结构，可称之为顺序存取结构。不同的特点使得顺序表和链表有不同的适用情况，表\,\ref{tab:ds-ordered-linked-comparison} 分别从空间、时间和适用情况 3 方面对二者进行了比较。
+\begin{dstable}{顺序表和链表的比较}{tab:ds-ordered-linked-comparison}
+\begin{dscomparegrid}
+\fontsize{9.15bp}{12.25bp}\selectfont
+\begin{tabularx}{.994\linewidth}{@{}>{\centering\arraybackslash}p{.066\linewidth}|>{\centering\arraybackslash}p{.119\linewidth}|X|X@{}}
+\hline
+\multicolumn{2}{@{}l|}{\dsdiagonalcell{.201\linewidth}{存储结构}{比较项目}} & \multicolumn{1}{c|}{顺序表} & \multicolumn{1}{c@{}}{链表} \\
+\hline
+\multirow{2}{*}{空间} & 存储空间 & 预先分配，会导致空间闲置或溢出现象 & 动态分配，不会出现存储空间闲置或溢出现象 \\ \cline{2-4}
+ & 存储密度 & 不用为表示结点间的逻辑关系而增加额外的存储开销，存储密度等于 1 & 需要借助指针来体现元素间的逻辑关系，存储密度小于 1 \\ \hline
+\multirow{2}{*}{时间} & 存取元素 & 随机存取，按位置访问元素的时间复杂度为 $O(1)$ & 顺序存取，按位置访问元素时间复杂度为 $O(n)$ \\ \cline{2-4}
+ & 插入、删除 & 平均移动约表中一半元素，时间复杂度为 $O(n)$ & 不需移动元素，确定插入、删除位置后，时间复杂度为 $O(1)$ \\ \hline
+\multicolumn{2}{c|}{适用情况} & \dscircled{1} 长度变化不大，且能事先确定变化的范围\par\dscircled{2} 很少进行插入或删除操作，经常按元素位置序号访问数据元素 & \dscircled{1} 长度变化较大\par\dscircled{2} 频繁进行插入或删除操作 \\ \hline
+\end{tabularx}
+\end{dscomparegrid}
+\end{dstable}
+\dssummaryitem 对于链表，除了常用的单链表外，在本章还讨论了两种不同形式的链表，即循环链表和%
+\end{dsparagraphlist}
+\end{dssourcepage}

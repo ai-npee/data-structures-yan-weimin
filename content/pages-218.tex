@@ -1,0 +1,33 @@
+% Physical page 218; printed page 210.
+\dsforestturn{210}{0}
+\begin{dsminorhead}{平衡二叉树的插入}\end{dsminorhead}
+在平衡的二叉排序树 BBST 上插入一个新的数据元素 e 的递归算法可描述如下。
+\begin{dsforestcirc}
+\item 若 BBST 为空树，则插入一个数据元素为 e 的新结点作为 BBST 的根结点，树的深度增 1。
+\item 若 e 的关键字和 BBST 的根结点的关键字相等，则不进行插入。
+\item 若 e 的关键字小于 BBST 的根结点的关键字，而且在 BBST 的左子树中不存在和 e 有相同关键字的结点，则将 e 插入在 BBST 的左子树上，并且当插入之后的左子树深度增加（+1）时，分别就下列不同情况处理之：
+\begin{dsforestbullet}
+\item BBST 的根结点的平衡因子为 $-1$（右子树的深度大于左子树的深度）：则将根结点的平衡因子更改为 0，BBST 的深度不变；
+\item BBST 的根结点的平衡因子为 0（左、右子树的深度相等）：则将根结点的平衡因子更改为 1，BBST 的深度增 1；
+\item BBST 的根结点的平衡因子为 1（左子树的深度大于右子树的深度）：若 BBST 的左子树根结点的平衡因子为 1，则需进行单向右旋平衡处理，并且在右旋处理之后，将根结点和其左子树根结点的平衡因子更改为 0，树的深度不变；
+\item 若 BBST 的左子树根结点的平衡因子为 $-1$，则需进行先向左、后向右的双向旋转平衡处理，并且在旋转处理之后。修改根结点和其左、右子树根结点的平衡因子，树的深度不变。
+\end{dsforestbullet}
+\item 若 e 的关键字大于 BBST 的根结点的关键字，而且在 BBST 的右子树中不存在和 e 有相同关键字的结点，则将 e 插入在 BBST 的右子树上，并且当插入之后的右子树深度增加（+1）时，分别就不同情况处理之。其处理操作和\dsforestcircleof{3}中所述相对称，读者可自行补充。
+\end{dsforestcirc}
+
+\subsection{B-树}\label{sec:ds-search-btree}
+
+前面介绍的查找方法均适用于存储在计算机内存中较小的文件，统称为内查找法。若文件很大且存放于外存进行查找时，这些查找方法就不适用了。内查找法都以结点为单位进行查找，这样需要反复地进行内、外存的交换，是很费时的。1970 年，R.Bayer 和 E.Mccreight 提出了一种适用于外查找的平衡多叉树——B-树，磁盘管理系统中的目录管理，以及数据库系统中的索引组织多数都采用 B-树这种数据结构。
+\begin{dsminorhead}{B-树的定义}\end{dsminorhead}
+一棵 $m$ 阶的 \textbf{B-树}，或为空树，或为满足下列特性的 $m$ 叉树：
+\begin{dsforeststeps}
+\dsforeststep 树中每个结点至多有 $m$ 棵子树；
+\dsforeststep 若根结点不是叶子结点，则至少有两棵子树；
+\dsforeststep 除根之外的所有非终端结点至少有 $\lceil m/2\rceil$ 棵子树；
+\dsforeststep 所有的叶子结点都出现在同一层次上，并且不带信息，通常称为失败结点（失败结点并不存在，指向这些结点的指针为空。引入失败结点是为了便于分析 B-树的查找性能）；
+\dsforeststep 所有的非终端结点最多有 $m-1$ 个关键字，结点的结构如图\,\ref{fig:ds-search-btree-node} 所示。
+\end{dsforeststeps}
+\begin{dsfigure}{B-树的结点结构}{fig:ds-search-btree-node}
+\input{assets/search/fig-7-21}
+\end{dsfigure}
+其中，$K_i$（$i=1,\cdots,n$）为关键字，且 $K_i<K_{i+1}$（$i=1,\cdots,n-1$）；$P_i$（$i=0,\cdots,n$）为指向子树根结点的指针，且指针 $P_{i-1}$ 所指子树中所有结点的关键字均小于 $K_i$（$i=1,\cdots,n$），$P_n$ 所指子树中所有结点的关键字均大于 $K_n$，$n$（$\lceil m/2\rceil-1\leq n\leq m-1$）为关键字的个数（或 $n+1$ 为子树

@@ -1,0 +1,13 @@
+% Physical 062; printed 54.
+\begin{dssourcepage}{54}{opening}
+\chapter{栈和队列}\label{ch:ds-stack-queue}
+栈和队列是两种重要的线性结构。从数据结构角度看，栈和队列也是线性表，其特殊性在于栈和队列的基本操作是线性表操作的子集，它们是操作受限的线性表，因此，可称为限定性的数据结构。但从数据类型角度看，它们是和线性表不相同的两类重要的抽象数据类型。本章除了讨论栈和队列的定义、表示方法和实现外，还将给出一些应用的例子。
+\section{栈和队列的定义和特点}\label{sec:ds-stack-queue-definition}
+\dsChapterOpeningSubsectionGap
+\subsection{栈的定义和特点}\label{sec:ds-stack-definition}
+\textbf{栈}（stack）是限定仅在表尾进行插入或删除操作的线性表。因此，对栈来说，表尾端有其特殊含义，称为\textbf{栈顶}（top），相应地，表头端称为\textbf{栈底}（bottom）。不含元素的空表称为\textbf{空栈}。
+
+假设 $S=(a_1,a_2,\cdots,a_n)$，则称 $a_1$ 为栈底元素，$a_n$ 为栈顶元素。栈中元素按 $a_1,a_2,\cdots,a_n$ 的次序进栈，退栈的第一个元素应为栈顶元素。换句话说，栈的修改是按后进先出的原则进行的，如图\,\ref{fig:ds-stack}（a）所示。因此，栈又称为\textbf{后进先出}（Last In First Out，LIFO）的线性表，它的这个特点可用图\,\ref{fig:ds-stack}（b）所示的铁路调度站形象地表示。
+\begin{dsfigure}{栈}{fig:ds-stack}\input{assets/fig-3-1}\end{dsfigure}
+在日常生活中，还有很多类似栈的例子。例如，洗干净的盘子总是逐个往上叠放在已经洗好的盘子上面，而用时从上往下逐个取用。栈的操作特点正是上述实际应用的抽象。在程序设计中，
+\end{dssourcepage}

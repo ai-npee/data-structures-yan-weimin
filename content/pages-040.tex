@@ -1,0 +1,39 @@
+% Physical 040; printed 32.
+\begin{dssourcepage}{32}{even}
+增加头结点后，无论链表是否为空，头指针都是指向头结点的非空指针。如图\,\ref{fig:ds-linked-list-empty}（a）所示的非空单链表，头指针指向头结点。若为空表，则头结点的指针域为空（判定空表的条件可记为：L$\to$next==NULL），如图\,\ref{fig:ds-linked-list-empty}（b）所示。
+\begin{dsfigure}{带头结点的单链表}{fig:ds-linked-list-empty}\input{assets/fig-2-10}\end{dsfigure}
+在顺序表中，由于逻辑上相邻的两个元素在物理位置上紧邻，则每个元素的存储位置都可从线性表的起始位置计算得到。而在单链表中，各个元素的存储位置都是随意的。然而，每个元素的存储位置都包含在其直接前驱结点的信息之中。假设 p 是指向单链表中第 $i$ 个数据元素（结点 $a_i$，即数据域为 $a_i$ 的结点）的指针，则 p$\to$next 是指向第 $i+1$ 个数据元素（结点 $a_{i+1}$）的指针。换句话说，若 p$\to$data$=a_i$，则 p$\to$next$\to$data$=a_{i+1}$。由此，单链表是非随机存取的存储结构，要取得第 $i$ 个数据元素必须从头指针出发顺链进行寻找，也称为\textbf{顺序存取}的存取结构。因此，其基本操作的实现不同于顺序表。
+\subsection{单链表基本操作的实现}\label{sec:linear-singly-linked-operations}
+\begin{dsminorhead}{初始化}
+单链表的初始化操作就是构造一个如图\,\ref{fig:ds-linked-list-empty}（b）所示的空表。
+\begin{dslinearalgorithm}{单链表的初始化}{alg:ds-linked-init}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 生成新结点作为头结点，用头指针 L 指向头结点。
+\dsalgorithmstep 头结点的指针域置空。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize={\fontsize{8.6bp}{11.35bp}\selectfont},vspace=2bp]
+Status InitList(LinkList &L)
+{//构造一个空的单链表L
+   L=new LNode;                     //生成新结点作为头结点，用头指针L指向头结点
+   L->next=NULL;                    //头结点的指针域置空
+   return OK;
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\begin{dsminorhead}{取值}
+和顺序表不同，链表中逻辑相邻的结点并没有存储在物理相邻的单元中，这样，根据给定的结点位置序号 $i$，在链表中获取该结点的值不能像顺序表那样随机访问，而只能从链表的首元结点出发，顺着链域 next 逐个结点向下访问。
+\begin{dslinearalgorithm}{单链表的取值}{alg:ds-linked-get}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 用指针 p 指向首元结点，用 $j$ 做计数器初值赋为 1。
+\dsalgorithmstep 从首元结点开始依次顺着链域 next 向下访问，只要指向当前结点的指针 p 不为空\linebreak{}（NULL），并且没有到达序号为 $i$ 的结点，则循环执行以下操作：
+\begin{dsitems}
+\item p 指向下一个结点；
+\item 计数器 $j$ 相应加 1。
+\end{dsitems}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\end{dssourcepage}

@@ -1,0 +1,11 @@
+{\fontsize{8.1bp}{10.2bp}\selectfont\renewcommand\arraystretch{1.15}\setlength{\tabcolsep}{3bp}
+\unskip\makebox[\dimexpr\linewidth-3bp\relax][c]{\begin{tabular}{>{\centering\arraybackslash}m{.041\linewidth}|>{\centering\arraybackslash}m{.137\linewidth}|>{\centering\arraybackslash}m{.167\linewidth}|>{\centering\arraybackslash}m{.167\linewidth}|>{\centering\arraybackslash}m{.177\linewidth}|>{\centering\arraybackslash}m{.192\linewidth}}
+\hline
+\multicolumn{2}{c|}{\dsgraphpairvalue{存储结构}{比较项目}}&\multicolumn{2}{c|}{邻接矩阵}&\multicolumn{2}{c}{邻接表}\\\cline{3-6}
+\multicolumn{2}{c|}{}&无向图&有向图&无向图&有向图\\\hline
+\multicolumn{2}{c|}{空间}&邻接矩阵对称，可压缩至 $n(n-1)/2$ 个单元&邻接矩阵不对称，存储 $n^2$ 个单元&存储 $n+2e$ 个单元&存储 $n+e$ 个单元\\\hline
+&求某个顶点 $v_i$ 的度&扫描邻接矩阵中序号 $i$ 对应的一行，$O(1)$&求出度：扫描矩阵的一行，$O(n)$；求入度：扫描矩阵的一列，$O(n)$&扫描 $v_i$ 的边表，最坏情况 $O(n)$&求出度：扫描 $v_i$ 的边表，最坏情况 $O(n)$；求入度：按顶点表顺序扫描所有边表，$O(n+e)$\\\cline{2-6}
+时间&求边的数目&\multicolumn{2}{c|}{扫描邻接矩阵，$O(n^2)$}&按顶点表顺序扫描所有边表，$O(n+2e)$&按顶点表顺序扫描所有边表，$O(n+e)$\\\cline{2-6}
+&判定边 $(v_i,v_j)$ 是否存在&\multicolumn{2}{>{\centering\arraybackslash}m{.343\linewidth}|}{直接检查邻接矩阵 $A[i][j]$ 元素的值，$O(1)$}&\multicolumn{2}{>{\centering\arraybackslash}m{.365\linewidth}}{扫描 $v_i$ 的边表，最坏情况 $O(n)$}\\\hline
+\multicolumn{2}{c|}{适用情况}&\multicolumn{2}{c|}{稠密图}&\multicolumn{2}{c}{稀疏图}\\\hline
+\end{tabular}}\par}

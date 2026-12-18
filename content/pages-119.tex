@@ -1,0 +1,15 @@
+% Physical 119; printed 111.
+\begin{dssourcepage}{111}{opening}
+\chapter{树和二叉树}\label{ch:ds-tree-binary}
+树结构是一类重要的非线性数据结构。直观来看，树是以分支关系定义的层次结构。树结构在客观世界中广泛存在，如人类社会的族谱和各种社会组织机构都可用树来形象表示。树在计算机领域中也得到广泛应用，尤以二叉树最为常用。如在操作系统中，用树来表示文件目录的组织结构，在编译系统中，用树来表示源程序的语法结构，在数据库系统中，树结构也是信息的重要组织形式之一。本章重点讨论二叉树的存储结构及其各种操作，并研究树和森林与二叉树的转换关系，最后介绍树的应用。
+\section{树和二叉树的定义}\label{sec:ds-tree-definition}
+\dsStringOpeningPostTitle
+\subsection{树的定义}\label{sec:ds-rooted-tree-definition}
+\textbf{树}（Tree）是 $n$（$n\geqslant0$）个结点的有限集，它或为空树（$n=0$）；或为非空树，对于非空树 $T$：
+\begin{dsparagraphlist}
+\dssummaryitem 有且仅有一个称之为根的结点；
+\dssummaryitem 除根结点以外的其余结点可分为 $m$（$m>0$）个互不相交的有限集 $T_1,T_2,\cdots,T_m$，其中每一个集合本身又是一棵树，并且称为根的子树（SubTree）。
+\end{dsparagraphlist}
+例如，在图\,\ref{fig:ds-tree-example} 中，（a）是只有一个根结点的树；（b）是有 13 个结点的树，其中 A 是根，其余结点分成 3 个互不相交的子集：$T_1=\{\mathrm{B,E,F,K,L}\}$，$T_2=\{\mathrm{C,G}\}$，$T_3=\{\mathrm{D,H,I,J,M}\}$。$T_1$、$T_2$ 和 $T_3$ 都是根 A 的子树，且本身也是一棵树。例如 $T_1$，其根为 B，其余结点分为两个互不相交的子集：$T_{11}=\{\mathrm{E,K,L}\}$，$T_{12}=\{\mathrm F\}$。$T_{11}$ 和 $T_{12}$ 都是 B 的子树。而 $T_{11}$ 中 E 是根，\{K\}和\{L\}是 E 的两棵互不相交的子树，其本身又是只有一个根结点的树。
+\begin{dsfigure}{树的示例}{fig:ds-tree-example}\input{assets/treefirst/fig-5-1}\end{dsfigure}
+\end{dssourcepage}

@@ -1,0 +1,8 @@
+\begin{dsdiagram}[x=10.5bp,y=11bp,font=\fontsize{7.8bp}{9.8bp}\selectfont,ds/node/.append style={minimum size=9.2bp,inner sep=0pt}]{三棵二叉树均有叶子 a、b、c、d，权分别为七、五、二、四。图 a：a、b 为左子树叶子，c、d 为右子树叶子，带权路径长度三十六。图 b：根的右孩子为 c，左孩子的左孩子为 d，其右孩子的两个叶子为 a 和 b，带权路径长度四十六。图 c：从根沿右孩子向下，左孩子依次为 a、b、c，最后一个右孩子为 d，带权路径长度三十五。}
+\foreach \name/\x/\y/\label in {ar/0/0/{},al/-1.7/-1.85/{},arr/1.7/-1.85/{},aa/-2.55/-3.7/a,ab/-.88/-3.7/b,ac/.88/-3.7/c,ad/2.55/-3.7/d,br/17/2/{},bl/15.7/.1/{},bc/18/.1/c,bd/14.6/-1.8/d,brr/16.5/-1.8/{},ba/15.7/-3.7/a,bb/17.4/-3.7/b,cr/7.35/-6.4/{},ca/6.05/-8.2/a,cl/8.3/-8.2/{},cb/7.1/-10.05/b,crr/9.32/-10.05/{},cc/8.24/-11.9/c,cd/10.25/-11.9/d}{\dsnode{\name}{\x,\y}{\label}}
+\foreach \a/\b in {ar/al,ar/arr,al/aa,al/ab,arr/ac,arr/ad,br/bl,br/bc,bl/bd,bl/brr,brr/ba,brr/bb,cr/ca,cr/cl,cl/cb,cl/crr,crr/cc,crr/cd}{\dsedge{\a}{\b}}
+\foreach \x/\y/\w in {-1.8/-2.88/7,-.65/-2.88/5,1.45/-2.88/2,2.8/-2.88/4,18.3/.78/2,15.35/-1.36/4,16.35/-2.96/7,17.7/-2.96/5,6.88/-7.77/7,7.93/-9.54/5,8.95/-11.37/2,10.42/-11.09/4}{\node[inner sep=0pt] at (\x,\y) {\w};}
+\node[font=\fontsize{7.3bp}{9.5bp}\selectfont] at (-.6,-5.1) {（a）$WPL=7\times2+5\times2+2\times2+4\times2=36$};
+\node[font=\fontsize{7.3bp}{9.5bp}\selectfont] at (17.55,-5.1) {（b）$WPL=7\times3+5\times3+2\times1+4\times2=46$};
+\node at (8,-13.45) {（c）$WPL=7\times1+5\times2+2\times3+4\times3=35$};
+\end{dsdiagram}

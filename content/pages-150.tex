@@ -1,0 +1,35 @@
+% Physical page 150; printed page 142.
+\dsforestturn{142}{0}
+\begin{dsforestcode}
+       {
+          start=n-1;                               //start 开始时指向最后，即编码结束符位置
+          c=i;f=HT[i].parent;                      //f 指向结点 c 的双亲结点
+          while(f!=0)                              //从叶子结点开始向上回溯，直到根结点
+          {
+             --start;                              //回溯一次 start 向前指一个位置
+             if(HT[f].lchild==c) cd[start]='0';     //结点 c 是 f 的左孩子，则生成代码 0
+             else cd[start]='1';                   //结点 c 是 f 的右孩子，则生成代码 1
+             c=f;f=HT[f].parent;                   //继续向上回溯
+          }                                        //求出第 i 个字符的编码
+          HC[i]=new char[n-start];                 //为第 i 个字符编码分配空间
+          strcpy(HC[i],&cd[start]);                //将求得的编码从临时空间 cd 复制到 HC 的当前行中
+       }                                           //for
+       delete cd;                                  //释放临时空间
+    }
+\end{dsforestcode}
+\end{dsalgdetail}
+\end{dsalgorithm}
+\begin{dsexample}{ex:ds-huffman-code}已知某系统在通信联络中只可能出现 8 种字符，其概率分别为 0.05，0.29，0.07，0.08，0.14，0.23，0.03，0.11，试设计哈夫曼编码。
+
+根据其出现的概率可设 8 个字符的权值为：$w=(5,29,7,8,14,23,3,11)$，其对应的哈夫曼树如图\,\ref{fig:ds-huffman-example} 所示。将树的左分支标记为 0，右分支标记为 1，便得到其哈夫曼编码表如图\,\ref{fig:ds-huffman-prefix} 所示。
+\begin{dsfigure}{前缀编码表}{fig:ds-huffman-prefix}
+\input{assets/forest/fig-5-29}
+\end{dsfigure}
+\end{dsexample}
+\begin{dsminorhead}{文件的编码和译码}\end{dsminorhead}
+\begin{dsnameditem}{（1）编码}\end{dsnameditem}
+有了字符集的哈夫曼编码表之后，对数据文件的编码过程是：依次读入文件中的字符 c，在哈夫曼编码表 HC 中找到此字符，将字符 c 转换为编码表中存放的编码串。
+\begin{dsnameditem}{（2）译码}\end{dsnameditem}
+对编码后的文件进行译码的过程必须借助于哈夫曼树。具体过程是：依次读入文件的二进制码，从哈夫曼树的根结点（即 HT[$m$]）出发，若当前读入 0，则走向左孩子，否则走向右孩子。一旦到达某一叶子 HT[$i$]时便译出相应的字符编码 HC[$i$]。然后重新从根出发继续译码，直至文件结束。
+
+具体编码和译码的算法留给读者去完成。

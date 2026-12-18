@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,>=latex,line width=.5bp,font=\fontsize{7.4bp}{8.8bp}\selectfont]
+\newcommand\glnull{$\wedge$}
+\node[anchor=east] at (5,-8){A=NULL};
+\node[anchor=east] at (-18,7){B}; \draw[->] (-18,7)--(0,7);
+\dsGListCell{0}{0}{1}{}{\glnull} \dsGListAtom{7}{24}{e}
+\draw[->] (19.5,7)--(19.5,24);
+\node[anchor=east] at (80,1){C}; \draw[->] (80,1)--(98,1);
+\dsGListCell{98}{-6}{1}{}{} \dsGListCell{154}{-6}{1}{}{\glnull}
+\dsGListAtom{105}{20}{a}
+\draw[->] (117.5,1)--(117.5,20);
+\dsGListHeadTailArrow{98}{-6}{154}{-6}
+\dsGListCell{154}{17}{1}{}{} \dsGListCell{210}{17}{1}{}{} \dsGListCell{266}{17}{1}{}{\glnull}
+\draw[->] (173.5,1)--(173.5,17);
+\dsGListHeadTailArrow{154}{17}{210}{17} \dsGListHeadTailArrow{210}{17}{266}{17}
+\dsGListAtom{161}{42}{b} \dsGListAtom{217}{42}{c} \dsGListAtom{273}{42}{d}
+\foreach \x in {173.5,229.5,285.5}{\draw[->] (\x,25)--(\x,42);}
+\node[anchor=east] at (-18,52){D}; \draw[->] (-18,52)--(0,52);
+\dsGListCell{0}{45}{1}{\glnull}{} \dsGListCell{56}{45}{1}{}{} \dsGListCell{112}{45}{1}{}{\glnull}
+\dsGListHeadTailArrow{0}{45}{56}{45} \dsGListHeadTailArrow{56}{45}{112}{45}
+\draw[->] (75.5,52)--(75.5,41)--(-10,41)--(-10,7)--(0,7);
+\draw[->] (131.5,52)--(131.5,39)--(86,39)--(86,1)--(98,1);
+\node[anchor=east] at (-18,76){E}; \draw[->] (-18,76)--(0,76);
+\dsGListCell{0}{69}{1}{}{} \dsGListCell{56}{69}{1}{}{\glnull}
+\dsGListHeadTailArrow{0}{69}{56}{69}
+\dsGListAtom{7}{94}{a} \draw[->] (19.5,76)--(19.5,94);
+\draw[->] (75.5,76)--(75.5,64)--(-10,64)--(-10,76)--(0,76);
+\end{tikzpicture}

@@ -1,0 +1,4 @@
+\begin{dsgraphpic}[x=10.7bp,y=10.1bp]{六顶点 AOE-网，弧为一到二权二、一到三权十五、三到二权四、二到四权十、二到五权十九、三到五权十一、四到六权六、五到六权五。}
+\dsgraphvertices{a/0/-2.65/1,b/5.54/0/2,c/5.54/-5.3/3,d/12.75/0/4,e/12.75/-5.3/5,f/18.1/-2.65/6}
+\foreach \a/\b/\w/\side in {a/b/2/above,a/c/15/below,c/b/4/left,b/d/10/above,b/e/19/above,c/e/11/above,d/f/6/above,e/f/5/below}{\draw[ds/link](\a)--node[\side,inner sep=1bp]{\w}(\b);}
+\end{dsgraphpic}

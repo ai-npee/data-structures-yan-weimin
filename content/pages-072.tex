@@ -1,0 +1,50 @@
+% Physical 072; printed 64.
+\begin{dssourcepage}{64}{even}
+因此，算法\,\ref{alg:ds-recur-traverse-list} 可以简化为：
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+void TraverseList(LinkList p)
+{
+  if(p)
+  {
+    cout<<p->data<<end;
+    TraverseList(p->next);
+  }
+}
+\end{dscode}
+\begin{dsstackbeside}{.53}
+后面章节要介绍的广义表、二叉树等也是典型的具有递归特性的数据结构，其相应算法也可采用递归的方法来实现。
+\begin{dsminorhead}{问题的解法是递归的}
+还有一类问题，虽然问题本身没有明显的递归结构，但用递归求解比迭代求解更简单，如 Hanoi 塔问题、八皇后问题、迷宫问题等。
+\begin{dsexample}{ex:ds-hanoi}$n$ 阶 Hanoi 塔问题。
+\begin{dsalgorithmphase}{问题描述}
+假设有 3 个分别命名为 A、B 和 C 的塔座，在塔座 A 上插有 $n$ 个直径大小各不相同，依小到大编号为 $1,2,\cdots,n$ 的圆盘（如图\,\ref{fig:ds-hanoi} 所示）。现要求将塔座 A 上的 $n$ 个圆盘移至塔座 C 上，并仍按同样顺序叠排，圆盘移动时必须遵循下列规则：
+\begin{dsparagraphlist}
+\dssummaryitem 每次只能移动一个圆盘；
+\dssummaryitem 圆盘可以插在 A、B 和 C 中的任一塔座上；
+\dssummaryitem 任何时刻都不能将一个较大的圆盘压在较小的圆盘之上。
+\end{dsparagraphlist}
+\end{dsalgorithmphase}
+\end{dsexample}
+\end{dsminorhead}
+\dsstackbesidefig{.45}
+\begin{dsfigure}{Hanoi 塔问题}{fig:ds-hanoi}\input{assets/fig-3-8}\end{dsfigure}
+\end{dsstackbeside}
+\begin{dsalgorithmphase}{问题分析}
+如何实现移动圆盘的操作呢？可以用分治求解的递归方法来解决这个问题。设 A 柱上最初的盘子总数为 $n$，则当 $n=1$ 时，只要将编号为 1 的圆盘从塔座 A 直接移至塔座 C 上即可；否则，执行以下三步：
+\begin{dsparagraphlist}
+\dssummaryitem 用 C 柱做过渡，将 A 柱上的（$n-1$）个盘子移到 B 柱上；
+\dssummaryitem 将 A 柱上最后一个盘子直接移到 C 柱上；
+\dssummaryitem 用 A 柱做过渡，将 B 柱上的（$n-1$）个盘子移到 C 柱上。
+\end{dsparagraphlist}
+具体移动过程如图\,\ref{fig:ds-hanoi} 所示，图中 $n=4$。
+
+根据这种解法，如何将 $n-1$ 个圆盘从一个塔座移至另一个塔座的问题是一个和原问题具有相同特征属性的问题，只是问题的规模小 1，因此可以用同样的方法求解。
+
+为了便于描述算法，将搬动操作定义为 move(A,n,C)，是指将编号为 n 的圆盘从 A 移到 C，同时设一个初值为 0 的全局变量 m，对搬动进行计数：
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=3bp]
+int m=0;
+void move(char A,int n,char C)
+{  cout<<++m<<","<<n<<","<<A<<","<<C<<endl;}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dssourcepage}

@@ -1,0 +1,55 @@
+% Physical page 263; printed page 255.
+\dsforestturn{255}{1}
+\begin{dsalgorithm}{相邻两个有序子序列的归并}{alg:ds-sort-merge-pair}
+\begin{dsalgdetail}{算法步骤}
+设两个有序表存放在同一数组中相邻的位置上：\texttt{R[low..mid]} 和 \texttt{R[mid+1..high]}，每次分别从两个表中取出一个记录进行关键字的比较，将较小者放入 \texttt{T[low..high]} 中，重复此过程，直至其中一个表为空，最后将另一非空表中余下的部分直接复制到 \texttt{T} 中。
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dssortcompactcode}
+void Merge(RedType R[],RedType &T[],int low,int mid,int high)
+{//将有序表 R[low..mid] 和 R[mid+1..high] 归并为有序表 T[low..high]
+   i=low;j=mid+1;k=low;
+   while(i<=mid&&j<=high)                  //将 R 中记录由小到大地并入 T 中
+   {
+      if(R[i].key<=R[j].key) T[k]=R[i++];
+      else T[k]=R[j++];
+   }                                      //while
+   while(i<=mid) T[k++]=R[i++];            //将剩余的 R[low..mid] 复制到 T 中
+   while(j<=high) T[k++]=R[j++];           //将剩余的 R[j..high] 复制到 T 中
+}
+\end{dssortcompactcode}
+\end{dsalgdetail}
+\end{dsalgorithm}
+假设每个子序列的长度为 $h$，则一趟归并排序需调用 $\lceil n/2h\rceil$ 次算法 merge 进行两两归并，得到前后相邻、长度为 $2h$ 的有序段，整个归并排序需进行 $\lceil\log_2 n\rceil$ 趟。
+
+与快速排序类似，2-路归并排序也可以利用划分为子序列的方法递归实现。首先把整个待排序序列划分为两个长度大致相等的子序列，对这两个子序列分别递归地进行排序，然后再把它们归并。
+\begin{dsalgorithm}{归并排序}{alg:ds-sort-merge}
+\begin{dsalgdetail}{算法步骤}
+2-路归并排序将 \texttt{R[low..high]} 中的记录归并排序后放入 \texttt{T[low..high]} 中。当序列长度等于 1 时，递归结束，否则：
+\begin{dsforestcirc}
+\item 将当前序列一分为二，求出分裂点 $\mathrm{mid}=\lfloor(\mathrm{low}+\mathrm{high})/2\rfloor$；
+\item 对子序列 \texttt{R[low..mid]} 递归，进行归并排序，结果放入 \texttt{S[low..mid]} 中；
+\item 对子序列 \texttt{R[mid+1..high]} 递归，进行归并排序，结果放入 \texttt{S[mid+1..high]} 中；
+\item 调用算法 \texttt{Merge}，将有序的两个子序列 \texttt{S[low..mid]} 和 \texttt{S[mid+1..high]} 归并为一个有序的序列 \texttt{T[low..high]}。
+\end{dsforestcirc}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dssortcompactcode}
+void MSort(RedType R[],RedType &T[],int low,int high)
+{//R[low..high] 归并排序后放入 T[low..high] 中
+   if(low==high) T[low]=R[low];
+   else
+   {
+      mid=(low+high)/2;    //将当前序列一分为二，求出分裂点 mid
+      MSort(R,S,low,mid);  //对子序列 R[low..mid] 递归归并排序，结果放入 S[low..mid]
+      MSort(R,S,mid+1,high);//对子序列 R[mid+1..high] 递归归并排序，结果放入 S[mid+1..high]
+      Merge(S,T,low,mid,high);//将 S[low..mid] 和 S[mid+1..high] 归并到 T[low..high]
+   }                      //else
+}
+
+void MergeSort(SqList &L)
+{//对顺序表 L 做归并排序
+   MSort(L.r,L.r,1,L.length);
+}
+\end{dssortcompactcode}
+\end{dsalgdetail}

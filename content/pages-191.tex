@@ -1,0 +1,50 @@
+% Physical page 191; printed page 183.
+\dsforestturn{183}{1}
+\begin{dsforestcode}
+          k=topo[i];                            //取得拓扑序列中的顶点序号 k
+          p=G.vertices[k].firstarc;             //p 指向 k 的第一个邻接顶点
+          while(p!=NULL)
+          {                                     //依次更新 k 的所有邻接顶点的最早发生时间
+             j=p->adjvex;                       //j 为邻接顶点的序号
+             if(ve[j]<ve[k]+p->weight)          //更新顶点 j 的最早发生时间 ve[j]
+                ve[j]=ve[k]+p->weight;
+             p=p->nextarc;                      //p 指向 k 的下一个邻接顶点
+          }                                     //while
+       }                                        //for
+       for(i=0;i<n;i++)                          //给每个事件的最迟发生时间置初值 ve[n-1]
+          vl[i]=ve[n-1];
+    /*------------按逆拓扑次序求每个事件的最迟发生时间------------*/
+       for(i=n-1;i>=0;i--)
+       {
+          k=topo[i];                            //取得拓扑序列中的顶点序号 k
+          p=G.vertices[k].firstarc;             //p 指向 k 的第一个邻接顶点
+          while(p!=NULL)                        //根据 k 的邻接点，更新 k 的最迟发生时间
+          {
+             j=p->adjvex;                       //j 为邻接顶点的序号
+             if(vl[k]>vl[j]-p->weight)          //更新顶点 k 的最迟发生时间 vl[k]
+                vl[k]=vl[j]-p->weight;
+             p=p->nextarc;                      //p 指向 k 的下一个邻接顶点
+          }                                     //while
+       }                                        //for
+    /*--------------判断每一活动是否为关键活动--------------*/
+       for(i=0;i<n;i++)//每次循环针对 vi 为活动开始点的所有活动
+       {
+          p=G.vertices[i].firstarc;             //p 指向 i 的第一个邻接顶点
+          while(p!=NULL)
+          {
+             j=p->adjvex;                       //j 为 i 的邻接顶点的序号
+             e=ve[i];                           //计算活动<vi, vj>的最早开始时间
+             l=vl[j]-p->weight;                 //计算活动<vi, vj>的最迟开始时间
+             if(e==l)                           //若为关键活动，则输出<vi, vj>
+                cout<<G.vertices[i].data <<G.vertices[j].data;
+             p=p->nextarc;                      //p 指向 i 的下一个邻接顶点
+          } //while
+       }                                        //for
+    }
+\end{dsforestcode}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法分析}
+在算法\,\ref{alg:ds-graph-critical} 中，在求每个事件的最早和最迟发生时间，以及活动的最早和最迟开始时间时，都要对所有顶点及每个顶点边表中所有的边结点进行检查，由此，求关键路径算法的时间复杂度为 $O(n+e)$。
+\end{dsalgdetail}
+\end{dsalgorithm}
+实践已经证明：用 AOE-网来估算某些工程完成的时间是非常有用的。实际上，求关键路径的方法本身最初就是与维修和建造工程一起发展的。但是，由于网中各项活动是互相牵涉的，因此，影响关键活动的因素亦是多方面的，任何一项活动持续时间的改变都可能引起关键路径的改变。所以，当子工程在进行过程中持续时间有所调整时，就要重新计算关键路径。另外，若网中有几条关键路径，那么，单是提高一条关键路径上关键活动的速度，还不能导致整个工程缩短工%

@@ -1,0 +1,29 @@
+% Physical 078; printed 70.
+\begin{dssourcepage}{70}{even}
+和顺序栈相类似，在队列的顺序存储结构中，除了用一组地址连续的存储单元依次存放从队列头到队列尾的元素之外，尚需附设两个整型变量 front 和 rear 分别指示队列头元素及队列尾元素的位置（后面分别称为头指针和尾指针）。队列的顺序存储结构表示如下：
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=3bp]
+//-----队列的顺序存储结构-----
+#define MAXQSIZE 100      //队列可能达到的最大长度
+typedef struct
+{
+  QElemType *base;        //存储空间的基地址
+  int front;              //头指针
+  int rear;               //尾指针
+}SqQueue;
+\end{dscode}
+为了在 C 语言中描述方便起见，在此约定：初始化创建空队列时，令 $\mathrm{front}=\mathrm{rear}=0$，每当插入新的队列尾元素时，尾指针 rear 增 1；每当删除队列头元素时，头指针 front 增 1。因此，在非空队列中，头指针始终指向队列头元素，而尾指针始终指向队列尾元素的下一个位置，如图\,\ref{fig:ds-seqqueue-pointers} 所示。
+\begin{dsfigure}{顺序分配的队列中头、尾指针和元素之间的关系}{fig:ds-seqqueue-pointers}\input{assets/fig-3-12}\end{dsfigure}
+假设当前队列分配的最大空间为 6，则当队列处于图\,\ref{fig:ds-seqqueue-pointers}（d）所示的状态时不可再继续插入新的队尾元素，否则会出现溢出现象，即因数组越界而导致程序的非法操作错误。事实
+\begin{dsstackbeside}{.64}
+\noindent 上，此时队列的实际可用空间并未占满，所以这种现象称为“假溢出”。这是由“队尾入队，队头出队”这种受限制的操作造成的。
+
+怎样解决这种“假溢出”问题呢？一个较巧妙的办法是将顺序队列变为一个环状的空间，如图\,\ref{fig:ds-circular-queue} 所示，称之为\textbf{循环队列}。
+
+头、尾指针以及队列元素之间的关系不变，只是在循环队列中，头、尾指针“依环状增 1”的操作可用“模”运算
+\dsstackbesidefig{.35}
+\begin{dsfigure}{循环队列示意图}{fig:ds-circular-queue}\input{assets/fig-3-13}\end{dsfigure}
+\end{dsstackbeside}
+\noindent 来实现。通过取模，头指针和尾指针就可以在顺序表空间内以头尾衔接的方式“循环”移动。
+
+在图\,\ref{fig:ds-circular-queue-states}（a）中，队头元素是 $J_5$，在元素 $J_6$ 入队之前，在 Q.rear 的值为 5，当元素 $J_6$ 入队之后，通过“模”运算，$\mathrm{Q.rear}=(\mathrm{Q.rear}+1)\%6$，得到 Q.rear 的值为 0，而不会出现图\,\ref{fig:ds-seqqueue-pointers}（d）的“假溢出”状态。
+\end{dssourcepage}

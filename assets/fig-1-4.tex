@@ -1,0 +1,28 @@
+\begin{dsdiagram}[x=1bp,y=-1bp,branch/.style={draw=black,line width=.48bp},lab/.style={inner sep=2.75bp,draw,outer sep=0pt,minimum height=14.5bp,font=\heiti\fontsize{7bp}{8bp}\selectfont}]{数据的逻辑结构分线性结构和非线性结构。}
+\node[lab](root) at (205,0){数据的逻辑结构};
+\node[lab](linear) at (128,28){线性结构};
+\node[lab](nonlinear) at (295,28){非线性结构};
+\node[lab](list) at (128,52){线性表};
+\node[lab](tree) at (262,52){树结构};
+\node[lab](graph) at (329,52){图结构};
+\node[lab](general) at (89,84){一般线性表};
+\node[lab](special) at (136,84){特殊线性表};
+\node[lab](advanced) at (193,84){线性表的推广};
+\node[lab](treea) at (245,84){树};
+\node[lab](treeb) at (273,84){二叉树};
+\node[lab](grapha) at (307,84){有向图};
+\node[lab](graphb) at (340,84){无向图};
+\node[lab](g1) at (89,123){线性表};
+\node[lab](s1) at (120,123){栈与队列};
+\node[lab](s2) at (154,123){字符串};
+\node[lab](a1) at (185,123){数组};
+\node[lab](a2) at (215,123){广义表};
+\draw[branch] (root.south)--(205,28) (linear.east)--(nonlinear.west)
+ (linear.south)--(list.north) (general.north)|-(128,68)--(list.south)
+ (general.north)|-(193,68)--(advanced.north) (136,68)--(special.north)
+ (general.south)--(g1.north) (s1.north)|-(136,103)--(special.south) (136,103)-|(s2.north)
+ (a1.north)|-(193,103)--(advanced.south) (193,103)-|(a2.north)
+ (tree.north)|-(295,40)--(nonlinear.south) (295,40)-|(graph.north)
+ (treea.north)|-(262,68)--(tree.south) (262,68)-|(treeb.north)
+ (grapha.north)|-(329,68)--(graph.south) (329,68)-|(graphb.north);
+\end{dsdiagram}

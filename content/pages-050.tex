@@ -1,0 +1,49 @@
+% Physical 050; printed 42.
+\begin{dssourcepage}{42}{even}
+\section{线性表的应用}\label{sec:ds-linear-applications}
+\subsection{线性表的合并}
+\begin{dsexample}{ex:ds-linear-union}求解一般集合的并集问题。
+\begin{dsalgorithmphase}{问题描述}
+已知两个集合 $A$ 和 $B$，现要求一个新的集合 $A=A\cup B$。例如，设
+\begin{dscompactdisplays}
+\dsmathdisplay{\begin{aligned}A&=(7,\ 5,\ 3,\ 11)\\ B&=(2,\ 6,\ 3)\end{aligned}}
+\noindent 合并后
+\dsmathdisplay{A=(7,\ 5,\ 3,\ 11,\ 2,\ 6)}
+\end{dscompactdisplays}
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{问题分析}
+可以利用两个线性表 LA 和 LB 分别表示集合 $A$ 和 $B$（即线性表中的数据元素为集合中的成员），这样只需扩大线性表 LA，将存在于 LB 中而不存在于 LA 中的数据元素插入到 LA 中去。只要从 LB 中依次取得每个数据元素，并依值在 LA 中进行查访，若不存在，则插入之。
+
+上述操作过程可用算法\,\ref{alg:ds-linear-union} 来描述。具体实现时既可采用顺序形式，也可采用链表形式。
+\end{dsalgorithmphase}
+\begin{dslinearalgorithm}{线性表的合并}{alg:ds-linear-union}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 分别获取 LA 表长 $m$ 和 LB 表长 $n$。
+\dsalgorithmstep 从 LB 中第 1 个数据元素开始，循环 $n$ 次执行以下操作：
+\begin{dsitems}
+\item 从 LB 中查找第 $i$（$1\leqslant i\leqslant n$）个数据元素赋给 e；
+\item 在 LA 中查找元素 e，如果不存在，则将 e 插在表 LA 的最后。
+\end{dsitems}
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsLinkedCodeSize,vspace=2bp]
+void MergeList(List &LA,List LB)
+{//将所有在线性表LB中但不在LA中的数据元素插入到LA中
+   m=ListLength(LA); n=ListLength(LB);      //求线性表的长度
+   for(i=1;i<=n;i++)
+   {
+      GetElem(LB,i,e);                     //取LB中第i个数据元素赋给e
+      if(!LocateElem(LA,e))                //LA中不存在和e相同的数据元素
+         ListInsert(LA,++m,e);             //将e插在LA的最后
+   }
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法分析}
+上述算法的时间复杂度取决于抽象数据类型 List 定义中基本操作的执行时间，假设 LA 和 LB 的表长分别为 $m$ 和 $n$，循环执行 $n$ 次，则：
+
+当采用顺序存储结构时，在每次循环中，GetElem 和 ListInsert 这两个操作的执行时间和表长无关，LocateElem 的执行时间和表长 $m$ 成正比，因此，算法\,\ref{alg:ds-linear-union} 的时间复杂度为 $O(m\times n)$。
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsexample}
+\end{dssourcepage}

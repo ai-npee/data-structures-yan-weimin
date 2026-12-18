@@ -1,0 +1,35 @@
+% Physical 127; printed 119.
+\begin{dssourcepage}{119}{odd}
+\renewcommand{\thefootnote}{\dsTreeFootSymbol}
+由式（\ref{eq:ds-tree-node-count}）和式（\ref{eq:ds-tree-edge-count}）得
+\dsTreeMath{n_0=n_2+1}
+现在介绍两种特殊形态的二叉树，它们是满二叉树和完全二叉树。
+
+\textbf{满二叉树：} 深度为 $k$ 且含有 $2^k-1$ 个结点的二叉树。图\,\ref{fig:ds-tree-special-shaped}（a）所示是一棵深度为 4 的满二叉树。
+\begin{dsfigure}{特殊形态的二叉树}{fig:ds-tree-special-shaped}
+\input{assets/treefirst/fig-5-6}
+\end{dsfigure}
+满二叉树的特点是：每一层上的结点数都是最大结点数，即每一层 $i$ 的结点数都具有最大值 $2^{i-1}$。
+
+可以对满二叉树的结点进行连续编号，约定编号从根结点起，自上而下，自左至右。由此可引出完全二叉树的定义。
+
+\textbf{完全二叉树：} 深度为 $k$ 的，有 $n$ 个结点的二叉树，当且仅当其每一个结点都与深度为 $k$ 的满二叉树中编号从 1 至 $n$ 的结点一一对应时，称之为完全二叉树。图\,\ref{fig:ds-tree-special-shaped}（b）所示为一棵深度为 4 的完全二叉树。
+
+完全二叉树的特点是：
+\begin{dsparagraphlist}
+\dssummaryitem 叶子结点只可能在层次最大的两层上出现；
+\dssummaryitem 对任一结点，若其右分支下的子孙的最大层次为 $l$，则其左分支下的子孙的最大层次必为 $l$ 或 $l+1$。图\,\ref{fig:ds-tree-special-shaped} 中（c）和（d）不是完全二叉树。
+\end{dsparagraphlist}
+完全二叉树在很多场合下出现，下面的性质 4 和性质 5 是完全二叉树的两个重要特性。
+\begin{dsTreeProperty}
+具有 $n$ 个结点的完全二叉树的深度为 $\lfloor\log_2 n\rfloor+1$\footnote{符号 $\lfloor x\rfloor$ 表示不大于 $x$ 的最大整数，反之，$\lceil x\rceil$ 表示不小于 $x$ 的最小整数。}。
+\end{dsTreeProperty}
+\begin{dsTreeProof}
+假设深度为 $k$，则根据性质 2 和完全二叉树的定义有
+\dsTreeMath{2^{k-1}-1<n\leqslant2^k-1\quad\text{或}\quad 2^{k-1}\leqslant n<2^k}
+\noindent 于是 $k-1\leqslant\log_2 n<k$，因为 $k$ 是整数，所以 $k=\lfloor\log_2 n\rfloor+1$。
+\end{dsTreeProof}
+\begin{dsTreeProperty}
+如果对一棵有 $n$ 个结点的完全二叉树（其深度为 $\lfloor\log_2 n\rfloor+1$）的结点按层序编号（从第 1 层到第 $\lfloor\log_2 n\rfloor+1$ 层，每层从左到右），则对任一结点 $i$（$1\leqslant i\leqslant n$），有
+\end{dsTreeProperty}
+\end{dssourcepage}

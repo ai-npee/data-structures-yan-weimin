@@ -1,0 +1,25 @@
+\begin{dssearchpic}[x=19bp,y=13.5bp]{RL 型调整：先围绕 B 右旋使 C 上移，再围绕 A 左旋。新根 C 左接 A、右接 B；C 的左右子树分别改接到 A 和 B。}
+\dssearchnamedavl{A}{3.3,0}{-2}
+\dssearchnamedavl{B}{5.65,-1.12}{1}
+\dssearchnamedavl{C}{3.75,-2.08}{1}
+\dsedge{A}{B}\dsedge{B}{C}
+\dssearchblock{AL}{.65,-1.43}{25}{A_L}{A}{0}
+\dssearchblock{CL}{2.66,-3.13}{25}{C_L}{C}{1}
+\dssearchblock{CR}{4.62,-3.13}{19}{C_R}{C}{0}
+\dssearchblock{BR}{6.55,-2.27}{25}{B_R}{B}{0}
+\dssearchheight{-.16}{-1.43}{-3.51}{h-1}
+\dssearchheight{1.70}{-3.13}{-5.22}{h-1}
+\dssearchheight{5.58}{-3.13}{-4.71}{h-2}
+\dssearchheight{7.44}{-2.27}{-4.36}{h-1}
+\draw[densely dashed] (CR.south west) -- ++(0,-.42) -- ([yshift=-5.04bp]CR.south east) -- (CR.south east);
+\dssearchrotarrow{8.95,-2.7}{RL}
+\dsnode[minimum size=13bp,align=center,font=\fontsize{7bp}{7.5bp}\selectfont]{RC}{13.5,0}{0\\C}
+\dsnode[minimum size=13bp,align=center,font=\fontsize{7bp}{7.5bp}\selectfont]{RA}{11.65,-1.25}{0\\A}
+\dsnode[minimum size=13bp,align=center,font=\fontsize{7bp}{7.5bp}\selectfont]{RB}{15.35,-1.25}{$-1$\\B}
+\dsedge{RC}{RA}\dsedge{RC}{RB}
+\dssearchblock{RAL}{10.6,-2.52}{24}{A_L}{RA}{0}
+\dssearchblock{RCL}{12.55,-2.52}{24}{C_L}{RA}{0}
+\dssearchblock{RCR}{14.45,-2.52}{19}{C_R}{RB}{0}
+\dssearchblock{RBR}{16.38,-2.52}{24}{B_R}{RB}{0}
+\draw[densely dashed] (RCR.south west) -- ++(0,-.42) -- ([yshift=-5.04bp]RCR.south east) -- (RCR.south east);
+\end{dssearchpic}

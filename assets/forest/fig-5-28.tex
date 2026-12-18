@@ -1,0 +1,4 @@
+\begin{dsdiagram}[x=11.5bp,y=11.2bp,font=\fontsize{8.4bp}{9.6bp}\selectfont,ds/node/.append style={minimum size=10bp,inner sep=0pt}]{根的左右孩子均为内部结点。左支叶子是二十三、十一、五、三，右支叶子是二十九、十四、七、八。从左侧内部结点沿右链依次分出左侧叶子二十三、十一，末端分出五和三；从右侧内部结点沿右链依次分出左侧叶子二十九、十四，末端分出七和八。}
+\foreach \name/\x/\y/\label in {r/0/0/{},pa/-2.96/-2.11/{},pb/2.96/-2.11/{},a/-4.2/-4.13/23,la/-1.62/-4.13/{},b/-2.92/-6.17/11,lb/-.32/-6.17/{},c/-1.64/-8.26/5,d/1.02/-8.26/3,e/1.67/-4.13/29,ra/4.3/-4.13/{},f/2.96/-6.17/14,rb/5.63/-6.17/{},g/4.28/-8.26/7,h/6.98/-8.26/8}{\dsnode{\name}{\x,\y}{\label}}
+\foreach \a/\b in {r/pa,r/pb,pa/a,pa/la,la/b,la/lb,lb/c,lb/d,pb/e,pb/ra,ra/f,ra/rb,rb/g,rb/h}{\dsedge{\a}{\b}}
+\end{dsdiagram}

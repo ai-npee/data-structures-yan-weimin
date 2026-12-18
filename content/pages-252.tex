@@ -1,0 +1,19 @@
+% Physical page 252; printed page 244.
+\dsforestturn{244}{0}
+\begin{dsforestcirc}
+\item 选择待排序表中的第一个记录作为枢轴，将枢轴记录暂存在 \texttt{r[0]} 的位置上。附设两个指针 low 和 high，初始时分别指向表的下界和上界（第一趟时，\texttt{low=1; high=L.length;}）。
+\item 从表的最右侧位置依次向左搜索，找到第一个关键字小于枢轴关键字 pivotkey 的记录，将其移到 low 处。具体操作是：当 $\mathrm{low}<\mathrm{high}$ 时，若 high 所指记录的关键字大于等于 pivotkey，则向左移动指针 high（执行操作 \texttt{--high}）；否则将 high 所指记录移到 low 所指记录。
+\item 然后再从表的最左侧位置，依次向右搜索找到第一个关键字大于 pivotkey 的记录和枢轴记录交换。具体操作是：当 $\mathrm{low}<\mathrm{high}$ 时，若 low 所指记录的关键字小于等于 pivotkey，则向右移动指针 low（执行操作 \texttt{++low}）；否则将 low 所指记录与枢轴记录交换。
+\item 重复步骤\dsforestcircleof{2}和\dsforestcircleof{3}，直至 low 与 high 相等为止。此时 low 或 high 的位置即为枢轴在此趟排序中的最终位置，原表被分成两个子表。
+\end{dsforestcirc}
+在上述过程中，记录的交换都是与枢轴之间发生，每次交换都要移动 3 次记录，可以先将枢轴记录暂存在 \texttt{r[0]} 的位置上，排序过程中只移动要与枢轴交换的记录，即只做 \texttt{r[low]} 或 \texttt{r[high]} 的单向移动，直至一趟排序结束后再将枢轴记录移至正确位置上。
+\end{dsalgdetail}
+\begin{dsexample}{ex:ds-sort-quick}
+已知待排序记录的关键字序列为 $\{49,38,65,97,76,13,27,\overline{49}\}$，请给出用快速排序法进行排序的过程。
+
+第一趟快速排序过程如图\,\ref{fig:ds-sort-quick-trace}（a）所示，整个快速排序的过程如图\,\ref{fig:ds-sort-quick-trace}（b）所示。
+\begin{dsfigure}{快速排序过程}{fig:ds-sort-quick-trace}
+\input{assets/sort/fig-8-04}
+\end{dsfigure}
+\end{dsexample}
+由上述可知，整个快速排序的过程可递归进行，其递归树如图\,\ref{fig:ds-sort-quick-tree} 所示。快速排序的算法实现如算法\,\ref{alg:ds-sort-quick} 所示。其中，算法 Partition 完成一趟快速排序，返回枢轴的位置。若待排序序列长

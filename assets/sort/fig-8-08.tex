@@ -1,0 +1,10 @@
+\begin{dssortpicture}[x=26bp,y=19.4bp,ds/node/.append style={minimum size=10.7bp,inner sep=.2bp}]{树形选择排序的三个状态：初始最小值十三；输出十三后选二十七；再输出二十七后选三十八。输出位置改填无穷。}
+\dssortheap{a}{0,0}{13,38,13,38,65,13,27,49,38,65,97,76,13,27,\dssortmarked{49}}{15}
+\node at (0,-4.60) {（a）选出最小关键字为 13};
+\dssortheap{b}{0,-5.40}{27,38,27,38,65,76,27,49,38,65,97,76,$\infty$,27,\dssortmarked{49}}{15}
+\node[anchor=west] at ([xshift=8bp]bn1.east) {输出 13 之后};
+\node at (0,-10.00) {（b）选出次小关键字为 27};
+\dssortheap{c}{0,-10.80}{38,38,\dssortmarked{49},38,65,76,\dssortmarked{49},49,38,65,97,76,$\infty$,$\infty$,\dssortmarked{49}}{15}
+\node[anchor=west] at ([xshift=8bp]cn1.east) {输出 13，27 之后};
+\node at (0,-15.40) {（c）选出第三小的关键字为 38};
+\end{dssortpicture}

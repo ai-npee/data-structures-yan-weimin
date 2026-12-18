@@ -1,0 +1,46 @@
+\begin{dssortpicture}[x=22.2bp,y=12.6bp]{快速排序示例的第一趟以原首记录四十九作枢轴，先从两端交错移动四次，随后枢轴落在第四个位置。下半部分显示各次对子表的递归划分。}
+\node at (0,.93) {pivotkey};
+\draw (0,.60) -- (0,.29);
+\dssortrow{0}{初始关键字}{49,38,65,97,76,13,27,\dssortmarked{49}}
+\dssortqspan{0}{6}{0}
+\dssortqmarkers{0}{0}{-.03}{low}
+\dssortqmarkers{0}{6}{.00}{high}
+\dssortqmarkers{0}{7}{.04}{high}
+\draw[ds/link] (6.83,-.77) -- (6.35,-.77);
+\dssortrow{-2.0}{进行 1 次交换之后}{27,38,65,97,76,13,{},\dssortmarked{49}}
+\dssortqspan{2}{6}{-2.0}
+\dssortqmarkers{-2.0}{0}{0}{low}
+\dssortqmarkers{-2.0}{2}{0}{low}
+\dssortqmarkers{-2.0}{6}{0}{high}
+\draw[ds/link] (.20,-2.78) -- (1.61,-2.78);
+\dssortrow{-4.0}{进行 2 次交换之后}{27,38,{},97,76,13,\textbf{65},\dssortmarked{49}}
+\dssortqspan{2}{5}{-4.0}
+\dssortqmarkers{-4.0}{2}{0}{low}
+\dssortqmarkers{-4.0}{5}{0}{high}
+\dssortqmarkers{-4.0}{6}{0}{high}
+\draw[ds/link] (5.83,-4.78) -- (5.31,-4.78);
+\dssortrow{-6.0}{进行 3 次交换之后}{27,38,\textbf{13},97,76,{},65,\dssortmarked{49}}
+\dssortqspan{3}{5}{-6.0}
+\dssortqmarkers{-6.0}{2}{0}{low}
+\dssortqmarkers{-6.0}{3}{0}{low}
+\dssortqmarkers{-6.0}{5}{0}{high}
+\draw[ds/link] (2.18,-6.78) -- (2.62,-6.78);
+\dssortrow{-8.0}{进行 4 次交换之后}{27,38,13,{},76,\textbf{97},65,\dssortmarked{49}}
+\dssortqmarkers[-.19]{-8.0}{3}{-.16}{low}
+\dssortqmarkers[.19]{-8.0}{3}{.20}{high}
+\dssortqmarkers{-8.0}{5}{.0}{high}
+\draw[ds/link] (4.81,-8.78) -- (3.49,-8.78);
+\dssortrow{-10.0}{完成一趟排序}{27,38,13,\textbf{49},76,97,65,\dssortmarked{49}}
+\node at (3.3,-10.83) {（a）第一趟快速排序过程};
+\dssortrow{-12.05}{初始状态}{49,38,65,97,76,13,27,\dssortmarked{49}}
+\dssortbraces{0}{7}{-12.05}
+\dssortrow{-13.1}{一趟排序结果}{27,38,13,49,76,97,65,\dssortmarked{49}}
+\dssortbraces{0}{2}{-13.1}\dssortbraces{4}{7}{-13.1}
+\dssortrow{-14.15}{二趟排序结果}{13,27,38,49,76,97,65,\dssortmarked{49}}
+\dssortbraces{0}{0}{-14.15}\dssortbraces{2}{2}{-14.15}\dssortbraces{4}{7}{-14.15}
+\dssortrow{-15.2}{三趟排序结果}{13,27,38,49,\dssortmarked{49},65,76,97}
+\dssortbraces{4}{5}{-15.2}\dssortbraces{7}{7}{-15.2}
+\dssortrow{-16.25}{四趟排序结果}{13,27,38,49,\dssortmarked{49},65,76,97}
+\dssortbraces{5}{5}{-16.25}
+\node at (3.3,-17.13) {（b）快速排序的全过程};
+\end{dssortpicture}

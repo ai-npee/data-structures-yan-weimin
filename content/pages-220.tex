@@ -1,0 +1,52 @@
+% Physical page 220; printed page 212.
+\dsforestturn{212}{0}
+\noindent 示意性的描述。假设结点类型定义如下：
+\begin{dsforestcode}
+#define m 3                         // B-树的阶，暂设为 3
+typedef struct BTNode
+{
+   int keynum;                      //结点中关键字的个数，即结点的大小
+   struct BTNode *parent;           //指向双亲结点
+   KeyType key[m+1];                //关键字向量，0 号单元未用
+   struct BTNode *ptr[m+1];         //子树指针向量
+   Record *recptr[m+1];             //记录指针向量，0 号单元未用
+}BTNode,*BTree;                     //B-树结点和 B-树的类型
+typedef struct
+{
+   BTNode *pt;                      //指向找到的结点
+   int i;                           //1..m，在结点中的关键字序号
+   int tag;                         //1：查找成功，0：查找失败
+}Result;                            //B-树的查找结果类型
+\end{dsforestcode}
+\begin{dsalgorithm}{B-树的查找}{alg:ds-search-btree}
+\begin{dsalgdetail}{算法步骤}
+将给定值 key 与根结点的各个关键字 $K_1,K_2,\cdots,K_j$（$1\leq j\leq m-1$）进行比较，由于该关键字序列是有序的，所以查找时可采用顺序查找，也可采用折半查找。查找时：
+\begin{dsforestcirc}
+\item 若 $\mathrm{key}=K_i$（$1\leq i\leq j$），则查找成功；
+\item 若 $\mathrm{key}<K_1$，则顺着指针 $P_0$ 所指向的子树继续向下查找；
+\item 若 $K_i<\mathrm{key}<K_{i+1}$（$1\leq i\leq j-1$），则顺着指针 $P_i$ 所指向的子树继续向下查找；
+\item 若 $\mathrm{key}>K_j$，则顺着指针 $P_j$ 所指向的子树继续向下查找。
+\end{dsforestcirc}
+如果在自上而下的查找过程中，找到了值为 key 的关键字，则查找成功；如果直到叶子结点也未找到，则查找失败。
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+Result SearchBTree(BTree T,KeyType key)
+{//在 m 阶 B-树 T 上查找关键字 key，返回结果(pt,i,tag)
+ //若查找成功，则特征值 tag=1，指针 pt 所指结点中第 i 个关键字等于 key
+ //否则特征值 tag=0，等于 key 的关键字应插入在指针 pt 所指结点中第 i 和第 i+1 个关键字之间
+   p=T;q=NULL;found=FALSE;i=0;           //初始化，p 指向待查结点，q 指向 p 的双亲
+   while(p&&!found)
+   {
+      i=Search(p,key);
+      //在 p->key[1..keynum] 中查找 i，使得：p->key[i]<=key<p->key[i+1]
+      if(i>0&&p->key[i]==k) found=TRUE;   //找到待查关键字
+      else{q=p; p=p->ptr[i];}
+   }
+   if(found) return(p,i,1);             //查找成功
+   else return(q,i,0);                  //查找不成功，返回 K 的插入位置信息
+}
+\end{dsforestcode}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法分析}
+从算法\,\ref{alg:ds-search-btree} 可见，在 B-树上进行查找包含两种基本操作：（1）在 B-树中找结点；（2）在结点

@@ -1,0 +1,30 @@
+% Physical 112; printed 104.
+\begin{dssourcepage}{104}{even}
+\begin{dsminorhead}{头尾链表的存储结构}
+由于广义表中的数据元素可能为原子或广义表，由此需要两种结构的结点：一种是表结点，用以表示广义表；一种是原子结点，用以表示原子。从上节得知：若广义表不空，则可分解成表头和表尾，因此，一对确定的表头和表尾可唯一确定广义表。一个表结点可由 3 个域组成：标志域、指示表头的指针域和指示表尾的指针域。而原子结点只需两个域：标志域和值域。如图\,\ref{fig:ds-glist-headtail-node} 所示，其中 tag 是标志域，值为 1 时表明结点是子表，值为 0 时表明结点是原子。
+\dsGListIllustrationGap{22bp}
+\begin{dsfigure}{头尾链表表示的结点结构}{fig:ds-glist-headtail-node}\input{assets/fig-4-15}\end{dsfigure}
+\dsGListIllustrationGap{10bp}
+其形式定义说明如下：
+\begin{dscode}[fontsize=\dsGListCodeSize,vspace=2bp]
+//-----广义表的头尾链表存储表示-----
+typedef enum{ATOM,LIST} ElemTag;  //ATOM==0：原子；LIST==1：子表
+typedef struct GLNode
+{
+  ElemTag tag;                  //公共部分，用于区分原子结点和表结点
+  union                         //原子结点和表结点的联合部分
+  {
+    AtomType atom;              //atom是原子结点的值域，AtomType由用户定义
+    struct{struct GLNode*hp, *tp;}ptr;
+                                //ptr是表结点的指针域，ptr.hp和ptr.tp分别指向表头和表尾
+  };
+}*GList;                        //广义表类型
+\end{dscode}
+上节中曾列举了广义表的例子，它们的存储结构如图\,\ref{fig:ds-glist-headtail-example} 所示，在这种存储结构中有以下几种情况。
+\begin{dsfigure}{头尾链表表示的存储结构示例}{fig:ds-glist-headtail-example}\input{assets/fig-4-16}\end{dsfigure}
+\dsGListIllustrationGap{8bp}
+\begin{dsparagraphlist}
+\dssummaryitem 除空表的表头指针为空外，对任何非空广义表，其表头指针均指向一个表结点，且该结
+\end{dsparagraphlist}
+\end{dsminorhead}
+\end{dssourcepage}

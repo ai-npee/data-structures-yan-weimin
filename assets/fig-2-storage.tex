@@ -1,0 +1,14 @@
+% \dsarraydetail receives the subfield schema of the expanded record.
+\newcommand\dsarraydetail[2]{%
+\begin{tikzpicture}[x=1bp,y=-1bp,font=\fontsize{6.9bp}{8bp}\selectfont]
+ \draw (0,0) rectangle (288,25);\draw (0,12.5)--(288,12.5);
+ \foreach \x in {39,78,117,156,219}{\draw (\x,0)--(\x,25);}
+ \node at (19.5,6){elem[0]};\node at (19.5,19){$a_1$};
+ \node at (58.5,6){elem[1]};\node at (58.5,19){$a_2$};
+ \node at (97.5,6){elem[2]};\node at (97.5,19){$a_3$};
+ \node at (136.5,6){$\cdots$};\node at (136.5,19){$\cdots$};
+ \node at (187.5,6){elem[length-1]};\node at (187.5,19){$a_{\mathrm{length}}$};
+ \draw[decorate,decoration={brace,amplitude=3bp}] (219,-2)--(288,-2) node[midway,above=3bp]{空闲区};
+ \draw (97.5,25)--(58,38) (97.5,25)--(137,38) (58,38) rectangle (137,50);
+ #2
+\end{tikzpicture}}

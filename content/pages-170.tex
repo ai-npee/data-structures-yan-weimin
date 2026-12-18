@@ -1,0 +1,40 @@
+% Physical page 170; printed page 162.
+\dsforestturn{162}{0}
+\dssequence{$v_1$-$v_2$-$v_4$-$v_8$-$v_5$-$v_3$-$v_6$-$v_7$}
+图\,\ref{fig:ds-traversal-example}（b）中所示的所有顶点加上标有实箭头的边，构成一棵以 $v_1$ 为根的树，称为\textbf{深度优先生成树}，如图\,\ref{fig:ds-spanning-traversal}（a）所示。
+\begin{dsfigure}{生成树}{fig:ds-spanning-traversal}
+\input{assets/graph/fig-6-18}
+\end{dsfigure}
+\begin{dsminorhead}{深度优先搜索遍历的算法实现}\end{dsminorhead}
+显然，深度优先搜索遍历连通图是一个递归的过程。为了在遍历过程中便于区分顶点是否已被访问，需附设访问标志数组 visited[n]，其初值为“false”，一旦某个顶点被访问，则其相应的分量置为“true”。
+\begin{dsalgorithm}{深度优先搜索遍历连通图}{alg:ds-graph-dfs-connected}
+\begin{dsalgdetail}{算法步骤}
+\begin{dsforestcirc}
+\item 从图中某个顶点 $v$ 出发，访问 $v$，并置 visited[v]的值为 true。
+\item 依次检查 $v$ 的所有邻接点 $w$，如果 visited[w]的值为 false，再从 $w$ 出发进行递归遍历，直到图中所有顶点都被访问过。
+\end{dsforestcirc}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+    bool visited[MVNum];                      //访问标志数组，其初值为 “false”
+    void DFS(Graph G,int v)
+    {//从第 v 个顶点出发递归地深度优先遍历图 G
+       cout<<v;visited[v]=true;               //访问第 v 个顶点，并置访问标志数组相应分量值为 true
+       for(w=FirstAdjVex(G,v);w>=0;w=NextAdjVex(G,v,w))
+       //依次检查 v 的所有邻接点 w，FirstAdjVex(G, v)表示 v 的第一个邻接点
+       //NextAdjVex(G,v,w)表示 v 相对于 w 的下一个邻接点，w≥0 表示存在邻接点
+          if(!visited[w]) DFS(G,w);           //对 v 的尚未访问的邻接顶点 w 递归调用 DFS
+    }
+\end{dsforestcode}
+\end{dsalgdetail}
+\end{dsalgorithm}
+若是非连通图，上述遍历过程执行之后，图中一定还有顶点未被访问，需要从图中另选一个未被访问的顶点作为起始点，重复上述深度优先搜索过程，直到图中所有顶点均被访问过为止。这样，要实现对非连通图的遍历，需要循环调用算法\,\ref{alg:ds-graph-dfs-connected}，具体实现如算法\,\dsgraphchecked{alg:ds-graph-dfs-forest}{6.4} 所示。
+\begin{dsalgorithm}{深度优先搜索遍历非连通图}{alg:ds-graph-dfs-forest}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+    void DFSTraverse(Graph G)
+    {//对非连通图 G 做深度优先遍历
+       for(v=0;v<G.vexnum;++v) visited[v]=false;  //访问标志数组初始化
+       for(v=0;v<G.vexnum;++v)                    //循环调用算法 6.3
+\end{dsforestcode}
+% Code of algorithm 6.4 continues across the next source leaf.

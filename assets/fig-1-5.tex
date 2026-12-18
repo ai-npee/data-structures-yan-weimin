@@ -1,0 +1,15 @@
+\begin{dsdiagram}[x=1bp,y=-1bp,
+ rowtext/.style={font=\fontsize{7bp}{8bp}\selectfont,inner sep=0pt}]{链式存储：学生记录060214201依次链接到060214202、060214215、060214216，最后为空。}
+\newcommand\dsstudentrecord[6]{%
+ \begin{scope}[shift={(#1,0)}]
+ \draw (0,0) rectangle (73,96);
+ \foreach \y in {16,32,48,64,80}{\draw (0,\y)--(73,\y);}
+ \foreach \y/\value in {8/#2,24/#3,40/#4,56/#5,72/计算机科学与技术,88/#6}{\node[rowtext] at (36.5,\y){\value};}
+ \end{scope}}
+\dsstudentrecord{0}{060214201}{杨阳}{男}{安徽}{}
+\dsstudentrecord{89}{060214202}{薛林}{男}{福建}{}
+\dsstudentrecord{179}{060214215}{王诗萌}{女}{吉林}{}
+\dsstudentrecord{269}{060214216}{冯子晗}{女}{山东}{\textasciicircum}
+\draw[ds/link] (-10,7)--(0,7);
+\foreach \start/\bend/\dest in {36.5/81/89,125.5/171/179,215.5/261/269}{\draw[ds/link] (\start,89)--(\bend,89)--(\bend,8)--(\dest,8);}
+\end{dsdiagram}

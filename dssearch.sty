@@ -1,0 +1,131 @@
+% Semantic components for the search chapter.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dssearch}[2026/12/18 search algorithm illustrations]
+\RequirePackage{dsforest,dsvector}
+\usetikzlibrary{shapes.geometric}
+\newenvironment{dssearchpic}[2][]{\begin{dsdiagram}[x=10bp,y=10bp,font=\fontsize{8.3bp}{10bp}\selectfont,ds/node/.append style={minimum size=11bp,inner sep=0pt},#1]{#2}}{\end{dsdiagram}}
+\newcommand\dssearchsample{5,16,20,27,30,36,44,55,60,67,71}
+\newcommand\dssearchrow[2]{%
+ \draw (.5,{#1-.6}) rectangle (11.5,{#1+.6});
+ \foreach \v [count=\i] in \dssearchsample {%
+   \ifnum\i<11 \draw ({\i+.5},{#1-.6}) -- ({\i+.5},{#1+.6});\fi
+   \node at (\i,#1) {\v};
+   \ifnum#2=1 \node at (\i,{#1+1.25}) {\i};\fi
+ }}
+\newcommand\dssearchmark[5]{%
+ \draw[ds/link] ({#2+#4},{#1-1.65}) -- ({#2+#4},{#1-.65});
+ \node[font=\fontsize{7.6bp}{9bp}\selectfont] at ({#2+#5},{#1-2.55}) {#3};}
+\newcommand\dssearchmarks[2]{\foreach \pos/\label/\arrowoffset/\labeloffset in {#2}{\dssearchmark{#1}{\pos}{\label}{\arrowoffset}{\labeloffset}}}
+\newcommand\dssearchdecisiontree{%
+ \foreach \i/\xx/\yy in {6/6.2/0,3/3.6/-2.2,9/8.8/-2.2,1/1.7/-4.4,4/5/-4.4,7/7.4/-4.4,10/10.7/-4.4,2/2.7/-6.6,5/6/-6.6,8/8.4/-6.6,11/11.7/-6.6}{\dsnode{n\i}{\xx,\yy}{\i}}
+ \foreach \a/\b in {6/3,6/9,3/1,3/4,9/7,9/10,1/2,4/5,7/8,10/11}{\dsedge{n\a}{n\b}}}
+\newcommand\dssearchexternal[5]{\node[draw,rectangle,inner sep=1.25bp] (leaf#1) at (#2,#3) {#4};\dsedge{n#5}{leaf#1}}
+\newcommand\dssearchstonenumber[1]{\tikz[baseline=(q.base)]\node[draw,ellipse,inner ysep=.07ex,inner xsep=.1em,font=\fontsize{7pt}{8pt}\selectfont] (q) {#1};}
+
+\newcommand\dssearchbst[4]{%
+ \begin{scope}[shift={(#2)}]
+ \foreach \v/\x/\y in {#3}{\dsnode{#1\v}{\x,\y}{\v}}
+ \if\relax\detokenize{#4}\relax\else\foreach \a/\b in {#4}{\dsedge{#1\a}{#1\b}}\fi
+ \end{scope}}
+\newcommand\dssearchsubtree[4]{%
+ \node[draw,ellipse,minimum width=13bp,minimum height=16bp,inner sep=.4bp] (#1) at (#2) {$#3$};
+ \dsedge{#4}{#1}}
+\newcommand\dssearchpointer[3]{%
+ \node (#1) at (#2) {#1};
+ \draw[ds/link] (#1) to[out=0,in=170] (#3);}
+
+\newcommand\dssearchavl[4]{%
+ \begin{scope}[shift={(#2)}]
+ \foreach \v/\x/\y/\dssbf in {#3}{\dsnode[minimum size=13bp,font=\fontsize{6.1bp}{6.6bp}\selectfont,align=center]{#1\v}{\x,\y}{$\dssbf$\\\v}}
+ \if\relax\detokenize{#4}\relax\else\foreach \a/\b in {#4}{\dsedge{#1\a}{#1\b}}\fi
+ \end{scope}}
+
+\newcommand\dsfigurecontinued[3]{\par\addvspace{2bp}{\centering #3\par\nobreak\fontsize{8.3bp}{11bp}\selectfont\figurename\,\ref{#2}\quad #1（续）\par}\addvspace{6bp}}
+
+\newcommand\dssearchavlexample[4]{%
+ \begin{scope}[shift={(#2)}]
+ \foreach \v/\x/\y/\dssbf in {#3}{\dsnode[minimum size=10.5bp,font=\fontsize{7.2bp}{8.6bp}\selectfont]{#1\v}{\x,\y}{\v}
+ \node[font=\fontsize{7bp}{8.6bp}\selectfont,inner sep=.3bp,anchor=south] at (#1\v.north) {$\dssbf$};}
+ \if\relax\detokenize{#4}\relax\else\foreach \a/\b in {#4}{\dsedge{#1\a}{#1\b}}\fi
+ \end{scope}}
+\newcommand\dssearchblock[6]{%
+ \node[draw,inner sep=.2bp,minimum width=9.5bp,minimum height=#3bp,align=center,anchor=north] (#1) at (#2) {$#4$};
+ \dsedge{#5}{#1}
+ \ifnum#6=1
+ \node[inner sep=.4bp,below,font=\fontsize{6.9bp}{8bp}\selectfont] at (#1.south) {插入结点};
+ \draw ([yshift=5bp]#1.south west) -- ([yshift=5bp]#1.south east);
+ \draw ([yshift=5bp]#1.south west) -- (#1.south east);
+ \draw ([yshift=5bp]#1.south east) -- (#1.south west);
+ \fi}
+\newcommand\dssearchheight[4]{\draw[|<->|] (#1,#2) -- (#1,#3);\node[fill=white,inner sep=.45bp,font=\fontsize{7.05bp}{8bp}\selectfont] at (#1,{(#2+#3)/2}) {$#4$};}
+\newcommand\dssearchnamedavl[3]{\dsnode[minimum size=13bp,font=\fontsize{7bp}{7.5bp}\selectfont,align=center]{#1}{#2}{$#3$\\#1}}
+\newcommand\dssearchrotarrow[2]{\node[font=\large] at (#1) {$\Longrightarrow$};\node[font=\fontsize{7.6bp}{8.2bp}\selectfont] at ([yshift=8bp]#1) {#2};}
+
+
+\newcommand\dssearchbtrow[5]{%
+  \pgfmathtruncatemacro\dsBTkeys{dim({#5})}
+  \node[font=\fontsize{7.1bp}{8.6bp}\selectfont,anchor=south] at (#2,{#3+.35}) {#1};
+  \newsearchbtcell{#1count}{#2}{#3}{#4}
+  \foreach \key [count=\i from 1] in {#5}{%
+    \pgfmathsetmacro\keyX{#2+2*\i}
+    \newsearchbtcell{#1k\i}{\keyX}{#3}{\key}
+    \pgfmathsetmacro\ptrX{#2+2*\i-1}
+    \newsearchbtcell{#1p\the\numexpr\i-1\relax}{\ptrX}{#3}{$\bullet$}}
+  \pgfmathsetmacro\lastX{#2+2*\dsBTkeys+1}
+  \newsearchbtcell{#1p\dsBTkeys}{\lastX}{#3}{$\bullet$}}
+\newcommand\newsearchbtcell[4]{\draw ({#2-.5},{#3-.42}) rectangle ++(1,.84);
+  \node[inner sep=0pt] (#1) at (#2,#3) {#4};}
+\newcommand\dssearchbtjunction[4]{%
+  \draw[ds/link] (#1p#2) to[out=-87,in=87] (#3count.north);
+  \ifnum#4=1
+  \draw[ds/link,densely dashed] ([xshift=2.25bp]#1p#2) to[out=-87,in=87] ([xshift=3bp]#3count.north);
+  \fi}
+\newcommand\dssearchbtmark[4]{%
+  \node[draw,rectangle,minimum width=11bp,minimum height=11bp,inner sep=.4bp] (#1F#2) at (#3,#4) {F};
+  \draw (#1p#2) -- (#1F#2.north);}
+\newcommand\dssearchsmallbt[5]{%
+ \begin{scope}[shift={(#2)}]
+ \foreach \v/\x/\y/\numkey in {#3}{%
+  \node[draw,ellipse,minimum width=19bp,minimum height=8.5bp,inner sep=.2bp] (#1\v) at (\x,\y)
+  {\ifnum\numkey=0\hspace{1ex}\else\ifnum\numkey=1$\bullet$\else$\bullet\bullet$\fi\fi};}
+ \if\relax\detokenize{#4}\relax\else\foreach \a/\b in {#4}{\dsedge{#1\a}{#1\b}}\fi
+ \if\relax\detokenize{#5}\relax\else\foreach \v/\x/\y/\parent in {#5}{%
+  \node[draw,rectangle,minimum size=10bp,inner sep=.2bp] (#1F\v) at (\x,\y) {F};\dsedge{#1\parent}{#1F\v}}\fi
+ \end{scope}}
+
+\newcommand\dssearchbtpill[4]{%
+ \node[draw,rounded corners=5.5bp,minimum height=11.2bp,minimum width=20bp,inner xsep=3.2bp,inner ysep=.8bp] (#1) at (#2) {#4};
+ \node[font=\fontsize{7.1bp}{8bp}\selectfont,above left=-.6bp and -8.5bp,inner sep=.15bp] at (#1.north west) {$#3$};}
+\newcommand\dssearchmarkkey[1]{%
+ \raisebox{.25bp}{\ooalign{\hfil\fontsize{5.9bp}{6.5bp}\selectfont #1\hfil\crcr\hfil$\bigcirc$\hfil\crcr}}}
+\newcommand\dssearchpilltree[5]{%
+ \begin{scope}[shift={(#2)}]
+ \foreach \v/\x/\y/\key/\lab in {#3}{\dssearchbtpill{#1\v}{\x,\y}{\lab}{\key}}
+ \foreach \u/\v in {#4}{\dsedge{#1\u}{#1\v}}
+ \node[font=\fontsize{7.1bp}{8.6bp}\selectfont,inner sep=.35bp] (#1bt) at ([xshift=-33bp,yshift=12.5bp]#1#5.north) {bt};
+ \draw[ds/link] (#1bt.east) to[out=-15,in=154] (#1#5.north);
+ \end{scope}}
+
+% Hash-table arrays and separate chaining are editable drawings.
+\newcommand\dshashprobe[4]{%
+ \foreach \entry [count=\i from 0] in {#2}{\dsforestarrayfield{\i*1.04}{#1}{\entry}
+  \ifnum#3=1 \node[inner sep=.4bp] at ({1.04*\i},{#1+.78}) {\i};\fi}
+ \node at (5.2,{#1-1.15}) {#4};}
+\newcommand\dshashlinkrow[2]{%
+ \node[anchor=east,inner sep=1.2bp] at (-.53,-#1) {#1};
+ \if\relax\detokenize{#2}\relax\dsforestarrayfield{0}{-#1}{$\wedge$}\else
+ \dsforestarrayfield{0}{-#1}{}
+ \pgfmathtruncatemacro\dshashlast{dim({#2})}
+ \foreach \datum [count=\i] in {#2}{%
+  \pgfmathsetmacro\dshashx{2+2.6*(\i-1)}
+  \draw[ds/link] ({\dshashx-2.02},-#1) -- ({\dshashx-.52},-#1);
+  \dsforestfield{}{\dshashx}{-#1}{\datum}
+  \ifnum\i=\dshashlast\relax\dsforestfield{}{\dshashx+1.04}{-#1}{$\wedge$}\else\dsforestfield{}{\dshashx+1.04}{-#1}{}\fi}\fi}
+
+\newcommand\dssearchtablecorner[2]{%
+ \begin{tikzpicture}[x=1bp,y=1bp,baseline=-2bp,font=\fontsize{7.8bp}{9.2bp}\selectfont]
+ \draw[line width=.3bp] (-30,11) -- (30,-12);
+ \node[anchor=north east,inner sep=.25bp] at (27,11) {#1};
+ \node[anchor=south west,inner sep=.25bp] at (-27,-12) {#2};
+ \end{tikzpicture}}
+\endinput

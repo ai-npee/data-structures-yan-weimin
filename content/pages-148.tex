@@ -1,0 +1,21 @@
+% Physical page 148; printed page 140.
+\dsforestturn{140}{0}
+哈夫曼树在通信、编码和数据压缩等技术领域有着广泛的应用，下面讨论一个构造通信码的典型应用——哈夫曼编码。
+\subsection{哈夫曼编码}\label{sec:ds-huffman-coding}
+\begin{dsminorhead}{哈夫曼编码的主要思想}\end{dsminorhead}
+在\,\dscheckedref{sec:ds-case-examples-tree}{5.2} 节提出的案例\,\dscheckedref{case:ds-huffman-code}{5.1} 中已经讨论，在进行数据压缩时，为了使压缩后的数据文件尽可能短，可采用不定长编码。其基本思想是：为出现次数较多的字符编以较短的编码。为确保对数据文件进行有效的压缩和对压缩文件进行正确的解码，可以利用哈夫曼树来设计二进制编码。哈夫曼树的具体构造过程可以根据算法\,\ref{alg:ds-huffman-tree}，图\,\ref{fig:ds-huffman-build} 所示为图\,\dscheckedref{fig:ds-tree-huffman-initial}{5.4} 所示的哈夫曼树的构造过程。在图\,\dscheckedref{fig:ds-tree-huffman-initial}{5.4} 所示的哈夫曼树中，约定左分支标记为 0，右分支标记为 1，则根结点到每个叶子结点路径上的 0、1 序列即为相应字符的编码。
+
+下面给出有关编码的两个概念。
+\begin{dsforeststeps}
+\dsforeststep \textbf{前缀编码：}如果在一个编码方案中，任一个编码都不是其他任何编码的前缀（最左子串），则称编码是前缀编码。例如，案例\,\dscheckedref{case:ds-huffman-code}{5.1} 中的第 2 种编码方案（见表\,\dscheckedref{tab:ds-tree-code-sets}{5.1}（b））的编码 0，10，110，111 是前缀编码，而第 3 种编码方案（见表\,\dscheckedref{tab:ds-tree-code-sets}{5.1}（c））的编码 0，01，010，111 就不是前缀编码。前缀编码可以保证对压缩文件进行解码时不产生二义性，确保正确解码。
+\dsforeststep \textbf{哈夫曼编码：}对一棵具有 $n$ 个叶子的哈夫曼树，若对树中的每个左分支赋予 0，右分支赋予 1，则从根到每个叶子的路径上，各分支的赋值分别构成一个二进制串，该二进制串就称为哈夫曼编码。
+\end{dsforeststeps}
+哈夫曼编码满足下面的两个性质。
+\begin{dsdefinition}{性质 1}哈夫曼编码是前缀编码。\end{dsdefinition}
+\begin{dsdefinition}{证明：}哈夫曼编码是根到叶子路径上的编码序列，由树的特点知，若路径 A 是另一路径 B 的最左部分，则 B 经过了 A，则 A 的终点一定不是叶子。而哈夫曼编码对应路径的终点一定为叶子，因此，任一哈夫曼码都不会与任意其他哈夫曼编码的前缀部分完全重叠，因此哈夫曼编码是前缀编码。\end{dsdefinition}
+\begin{dsdefinition}{性质 2}哈夫曼编码是最优前缀编码。\end{dsdefinition}
+对于包括 $n$ 个字符的数据文件，分别以它们的出现次数为权值构造哈夫曼树，则利用该树对应的哈夫曼编码对文件进行编码，能使该文件压缩后对应的二进制文件的长度最短。
+\begin{dsdefinition}{证明：}假设每种字符在数据文件中出现的次数为 $w_i$，其编码长度为 $l_i$，文件中只有 $n$ 种字符，则文件总长为 $\displaystyle\sum_{i=1}^n w_i l_i$。对应到二叉树上，若置 $w_i$ 为叶子结点的权，$l_i$ 恰为从根到叶子的路径长度，则 $\displaystyle\sum_{i=1}^n w_i l_i$ 恰为二叉树上带权路径长度。由此可见，设计文件总长最短的二进制前缀编码问题，就是以 $n$ 种字符出现的频率作权设计一棵哈夫曼树的问题。而由哈夫曼树的构造方法可知，出现次数较多的字符对应的编码较短，这便直观地说明了该定理是成立的。\end{dsdefinition}
+下面给出根据哈夫曼树构造哈夫曼编码的算法。
+\begin{dsminorhead}{哈夫曼编码的算法实现}\end{dsminorhead}
+在构造哈夫曼树之后，求哈夫曼编码的主要思想是：依次以叶子为出发点，向上回溯至根结点为止。回溯时走左分支则生成代码 0，走右分支则生成代码 1。

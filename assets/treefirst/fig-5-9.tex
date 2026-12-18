@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\scriptsize,baseline=(current bounding box.south)]
+\node[circle,draw,minimum size=25bp,inner sep=0pt] (a) at (33,42){data};
+\node (pa) at (33,71){parent};
+\node (lc) at (15,13){lchild};
+\node (rc) at (51,13){rchild};
+\draw[dashed] (a)--(pa); \draw (a)--(lc) (a)--(rc);
+\node at (33,-3){（a）二叉树的结点};
+\foreach \x/\set/\cap in {102/{lchild,data,rchild}/{（b）含有两个指针域的结点结构},223/{lchild,data,parent,rchild}/{（c）含有三个指针域的结点结构}} {
+\begin{scope}[xshift=\x bp]
+\foreach \t[count=\k from 0] in \set {
+\draw ({31*\k},9) rectangle ++(31,14);\node at ({31*(\k+.5)},16){\t};}
+\node at (49,-3){\cap};
+\end{scope}}
+\end{tikzpicture}

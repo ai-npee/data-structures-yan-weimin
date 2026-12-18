@@ -1,0 +1,31 @@
+% Physical page 238; printed page 230.
+\dsforestturn{230}{0}
+\noindent 键字直接取模，也可在折叠、平方取中等运算之后取模。
+\item 处理冲突的方法通常分为两大类：开放地址法和链地址法，二者之间的差别类似于顺序表和单链表的差别，二者的比较详见表\,\ref{tab:ds-hash-collision-methods}。
+\end{dsforestcirc}
+\end{dsforeststeps}
+\begin{dstable}{开放地址法和链地址法的比较}{tab:ds-hash-collision-methods}
+\input{assets/hash/table-7-7}
+\end{dstable}
+学习完本章后，要求掌握顺序查找、折半查找和分块查找的方法，掌握描述折半查找过程的判定树的构造方法。掌握二叉排序树的构造和查找方法，平衡二叉树的 4 种平衡调整方法。理解 B-和 B+ 树的特点、基本操作和二者的区别。熟练掌握散列表的构造方法。明确各种不同查找方法之间的区别和各自的适用情况，能够按定义计算各种查找方法在等概率情况下查找成功的平均查找长度。
+
+\begin{dsexercises}\end{dsexercises}
+\dsforestcategory{选择题}
+\dsforestquestion 对 $n$ 个元素的表做顺序查找时，若查找每个元素的概率相同，则平均查找长度为\dsforestblank。
+\dsforestchoicepair{$(n-1)/2$}{$n/2$}
+\dsforestchoicepair{$(n+1)/2$}{$n$}
+\dsforestquestion 适用于折半查找的表的存储方式，以及元素排列要求为\dsforestblank。
+\dsforestchoicepair{链接方式存储，元素无序}{链接方式存储，元素有序}
+\dsforestchoicepair{顺序方式存储，元素无序}{顺序方式存储，元素有序}
+\dsforestquestion 如果要求一个线性表既能较快的查找，又能适应动态变化的要求，最好采用\dsforestblank 查找法。
+\dsforestchoicepair{顺序查找}{折半查找}
+\dsforestchoicepair{分块查找}{哈希查找}
+\dsforestquestion 折半查找有序表（4，6，10，12，20，30，50，70，88，100）。若查找表中元素 58，则它将依次与表中\dsforestblank 比较大小，查找结果是失败。
+\dsforestchoicepair{20，70，30，50}{30，88，70，50}
+\dsforestchoicepair{20，50}{30，88，50}
+\dsforestquestion 对 22 个记录的有序表作折半查找，当查找失败时，至少需要比较\dsforestblank 次关键字。
+\dsforestchoicepair{3}{4}
+\dsforestchoicepair{5}{6}
+\dsforestquestion 折半查找与二叉排序树的时间性能\dsforestblank。
+\dsforestchoicepair{相同}{完全不同}
+\dsforestchoicepair{有时不相同}{数量级都是 $O(\log_2n)$}

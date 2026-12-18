@@ -1,0 +1,13 @@
+\begin{dsgraphpic}[x=9.3bp,y=9.3bp]{同一无向图 G4 的深度优先和广度优先生成树。左图根 V1，左链 V2、V4、V8、V5，右链 V3、V6、V7；虚边 V2 到 V5 和 V3 到 V7。右图根 V1 到 V2、V3；V2 到 V4、V5；V4 到 V8；V3 到 V6、V7；虚边 V5 到 V8 和 V6 到 V7。}
+\dsgraphgroup{0,0}{
+ \dsgraphvertices{a/4/0/\dsgraphv1,b/1.65/-1.82/\dsgraphv2,c/6.36/-1.82/\dsgraphv3,d/1.65/-4.1/\dsgraphv4,e/6.36/-4.1/\dsgraphv6,f/1.65/-6.4/\dsgraphv8,g/6.36/-6.4/\dsgraphv7,h/1.65/-8.85/\dsgraphv5}
+ \dsgraphlinks{a/b,a/c,b/d,d/f,f/h,c/e,e/g}
+ \draw[dashed] (b) -- (0,-3.08) -- (0,-7.62) -- (h);
+ \draw[dashed] (c) -- (4.6,-3.1) -- (4.6,-5.12) -- (g);
+ \node at (3.4,-10.4) {（a）$G_4$ 的深度优先生成树};}
+\dsgraphgroup{8.65,0}{
+ \dsgraphvertices{a/4.45/0/\dsgraphv1,b/1.55/-1.82/\dsgraphv2,c/7.4/-1.82/\dsgraphv3,d/.15/-4.07/\dsgraphv4,e/2.9/-4.07/\dsgraphv5,f/5.98/-4.07/\dsgraphv6,g/8.75/-4.07/\dsgraphv7,h/.15/-6.35/\dsgraphv8}
+ \dsgraphlinks{a/b,a/c,b/d,b/e,c/f,c/g,d/h}
+ \dsedge[dashed]{e}{h}\dsedge[dashed]{f}{g}
+ \node at (4.55,-10.4) {（b）$G_4$ 的广度优先生成树};}
+\end{dsgraphpic}

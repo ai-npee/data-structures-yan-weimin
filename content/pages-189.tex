@@ -1,0 +1,35 @@
+% Physical page 189; printed page 181.
+\dsforestturn{181}{1}
+\dsforeststep 计算各活动 $a_i$ 的最早开始时间 $e(i)$。
+\begin{dsgraphcalc}
+\dsgraphcalcrow{e(a_1)=\mathrm{ve}(0)=0}
+\dsgraphcalcrow{e(a_2)=\mathrm{ve}(0)=0}
+\dsgraphcalcrow{e(a_3)=\mathrm{ve}(0)=0}
+\dsgraphcalcrow{e(a_4)=\mathrm{ve}(1)=6}
+\dsgraphcalcrow{e(a_5)=\mathrm{ve}(2)=4}
+\dsgraphcalcrow{e(a_6)=\mathrm{ve}(3)=5}
+\dsgraphcalcrow{e(a_7)=\mathrm{ve}(4)=7}
+\dsgraphcalcrow{e(a_8)=\mathrm{ve}(4)=7}
+\dsgraphcalcrow{e(a_9)=\mathrm{ve}(5)=7}
+\dsgraphcalcrow{e(a_{10})=\mathrm{ve}(6)=16}
+\dsgraphcalcrow{e(a_{11})=\mathrm{ve}(7)=14}
+\end{dsgraphcalc}
+\dsforeststep 计算各活动 $a_i$ 的最迟开始时间 $l(i)$。
+\begin{dsgraphcalc}
+\dsgraphcalcrow{l(a_{11})=\mathrm{vl}(8)-w_{7,8}=14}
+\dsgraphcalcrow{l(a_{10})=\mathrm{vl}(8)-w_{6,8}=16}
+\dsgraphcalcrow{l(a_9)=\mathrm{vl}(7)-w_{5,7}=10}
+\dsgraphcalcrow{l(a_8)=\mathrm{vl}(7)-w_{4,7}=7}
+\dsgraphcalcrow{l(a_7)=\mathrm{vl}(6)-w_{4,6}=7}
+\dsgraphcalcrow{l(a_6)=\mathrm{vl}(5)-w_{3,5}=8}
+\dsgraphcalcrow{l(a_5)=\mathrm{vl}(4)-w_{2,4}=6}
+\dsgraphcalcrow{l(a_4)=\mathrm{vl}(4)-w_{1,4}=6}
+\dsgraphcalcrow{l(a_3)=\mathrm{vl}(3)-w_{0,3}=3}
+\dsgraphcalcrow{l(a_2)=\mathrm{vl}(2)-w_{0,2}=2}
+\dsgraphcalcrow{l(a_1)=\mathrm{vl}(1)-w_{0,1}=0}
+\end{dsgraphcalc}
+\end{dsforeststeps}
+将顶点的发生时间和活动的开始时间分别分别汇总为表\,\ref{tab:ds-aoe-times}（a）和表\,\ref{tab:ds-aoe-times}（b）。由表\,\ref{tab:ds-aoe-times}（b）可以看出，图\,\ref{fig:ds-aoe-network} 所示的 AOE-网有两条关键路径：一条是由活动 $(a_1,a_4,a_7,a_{10})$ 组成的关键路径，另一条是由 $(a_1,a_4,a_8,a_{11})$ 组成的关键路径，如图\,\dsgraphchecked{fig:ds-aoe-critical}{6.29} 所示。
+\begin{dstable}{图\,\ref{fig:ds-aoe-network} 所示网的关键路径求解的中间结果}{tab:ds-aoe-times}
+\input{assets/graph/table-6-7}
+\end{dstable}

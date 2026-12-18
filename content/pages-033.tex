@@ -1,0 +1,50 @@
+% Physical 033; printed 25.
+\begin{dssourcepage}{25}{odd}
+\begin{dscode}[baselinestretch=.95,vspace=1bp]
+#define MAXSIZE 10000          //图书表可能达到的最大长度
+typedef struct                 //图书信息定义
+{
+   char no[20];                //图书ISBN
+   char name[50];              //图书名字
+   float price;                //图书价格
+}Book;
+typedef struct
+{
+   Book *elem;                 //存储空间的基地址
+   int length;                 //图书表中当前图书个数
+}SqList;                       //图书表的顺序存储结构类型为SqList
+\end{dscode}
+在上述定义后，可以通过变量定义语句
+\begin{dscode}[baselinestretch=.9,vspace=1bp]
+SqList L;
+\end{dscode}
+\noindent 将 L 定义为 SqList 类型的变量，便可以利用 L.elem[i-1]访问表中位置序号为 i 的的图书记录。
+\subsection{顺序表中基本操作的实现}\label{sec:linear-sequential-operations}
+可以看出，当线性表以上述定义的顺序表表示时，某些操作很容易实现。因为表的长度是顺序表的一个“属性”，所以可以通过返回 length 的值实现求表长的操作，通过判断 length 的值是否为 0 判断表是否为空，这些操作算法的时间复杂度都是 $O(1)$。下面讨论顺序表其他几个主要操作的实现。
+\begin{dsminorhead}{初始化}
+顺序表的初始化操作就是构造一个空的顺序表。
+\begin{dslinearalgorithm}{顺序表的初始化}{alg:ds-seq-init}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 为顺序表 L 动态分配一个预定义大小的数组空间，使 elem 指向这段空间的基地址。
+\dsalgorithmstep 将表的当前长度设为 0。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize={\fontsize{8.6bp}{11.35bp}\selectfont},baselinestretch=1,vspace=1bp]
+Status InitList(SqList &L)
+{//构造一个空的顺序表L
+   L.elem=new ElemType[MAXSIZE];    //为顺序表分配一个大小为MAXSIZE的数组空间
+   if(!L.elem) exit(OVERFLOW);      //存储分配失败退出
+   L.length=0;                     //空表长度为0
+   return OK;
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+动态分配线性表的存储区域可以更有效地利用系统的资源，当不需要该线性表时，可以使用销毁操作及时释放占用的存储空间。
+\end{dsminorhead}
+\begin{dsminorhead}{取值}
+取值操作是根据指定的位置序号 i，获取顺序表中第 i 个数据元素的值。
+
+由于顺序存储结构具有随机存取的特点，可以直接通过数组下标定位得到，elem[i-1]单元存储第 i 个数据元素。
+\end{dsminorhead}
+\end{dssourcepage}

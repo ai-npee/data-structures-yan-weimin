@@ -1,0 +1,54 @@
+% Physical page 267; printed page 259.
+\dsforestturn{259}{1}
+\begin{dsalgorithm}{基数排序}{alg:ds-sort-radix}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+void Distribute(SLCell &r,int i,ArrType &f,ArrType &e)
+//静态链表 L 的 r 域中记录已按 (keys[0], …, keys[i-1]) 有序
+ //本算法按第 i 个关键字 keys[i] 建立 RADIX 个子表，使同一子表中记录的 keys[i] 相同
+ //f[0..RADIX-1] 和 e[0..RADIX-1] 分别指向各子表中第一个和最后一个记录
+   for(j=0;j<RADIX;++j) f[j]=0;           //各子表初始化为空表
+   for(p=r[0].next;p;p=r[p].next)
+   {
+      j=ord(r[p].keys[i]);               //ord 将记录中第 i 个关键字映射到 [0..RADIX-1]
+      if(!f[j]) f[j]=p;
+      else r[e[j]].next=p;
+      e[j]=p;                            //将 p 所指的结点插入第 j 个子表中
+   }                                    //for
+}
+
+void Collect (SLCell &r, int i, ArrType f, ArrType e)
+//本算法按 keys[i] 自小至大地将 f[0..RADIX-1] 所指各子表依次链接成一个链表
+ //e[0..RADIX-1] 为各子表的尾指针
+   for(j=0;!f[j]; j=succ(j));             //找第一个非空子表，succ 为求后继函数
+   r[0].next=f[j]; t=e[j];                //r[0].next 指向第一个非空子表中第一个结点
+   while(j<RADIX)
+   {
+      for(j=succ(j);j<RADIX-1&&!f[j];j=succ(j)); //找下一个非空子表
+      if(f[j]) {r[t].next=f[j]; t=e[j];}       //链接两个非空子表
+   }                                         //while
+   r[t].next=0;                              //t 指向最后一个非空子表中的最后一个结点
+}
+
+void RadixSort(SLList &L)
+{//L 是采用静态链表表示的顺序表
+ //对 L 做基数排序，使得 L 成为按关键字自小到大的有序静态链表，L.r[0] 为头结点
+   for(i=0;i<L.recnum;++i) L.r[i].next=i+1;
+   L.r[L.recnum].next = 0;                //将 L 改造为静态链表
+   for(i=0;i<L.keynum;++i)  {             //按最低位优先依次对各关键字进行分配和收集
+      Distribute(L.r,i,f,e);              //第 i 趟分配
+      Collect(L.r,i,f,e);                 //第 i 趟收集
+   }                                    //for
+}
+\end{dsforestcode}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法分析}
+\begin{dsforeststeps}
+\dsforeststep 时间复杂度
+
+对于 $n$ 个记录（假设每个记录含 $d$ 个关键字，每个关键字的取值范围为 $rd$ 个值）进行链式基数排序时，每一趟分配的时间复杂度为 $O(n)$，每一趟收集的时间复杂度为 $O(rd)$，整个排序需进行 $d$ 趟分配和收集，所以时间复杂度为 $O(d(n+rd))$。
+\dsforeststep 空间复杂度
+
+所需辅助空间为 $2rd$ 个队列指针，另外由于需用链表做存储结构，则相对于其他以顺序结构存储记录的排序方法而言，还增加了 $n$ 个指针域的空间，所以空间复杂度为 $O(n+rd)$。
+\end{dsforeststeps}
+\end{dsalgdetail}

@@ -1,0 +1,15 @@
+% Physical page 214; printed page 206.
+\dsforestturn{206}{0}
+\dsfigurecontinued{平衡与不平衡的二叉树及结点的平衡因子}{fig:ds-search-avl-comparison}{\input{assets/search/fig-7-11b}}
+因为 AVL 树上任何结点的左、右子树的深度之差都不超过 1，则可以证明它的深度和 $\log_2 n$ 是同数量级的（其中 $n$ 为结点个数）。由此，其查找的时间复杂度是 $O(\log_2 n)$。
+\begin{dsminorhead}{平衡二叉树的平衡调整方法}\end{dsminorhead}
+如何创建一棵平衡二叉树呢？插入结点时，首先按照二叉排序树处理，若插入结点后破坏了平衡二叉树的特性，需对平衡二叉树进行调整。调整方法是：找到离插入结点最近且平衡因子绝对值超过 1 的祖先结点，以该结点为根的子树称为\textbf{最小不平衡子树}，可将重新平衡的范围局限于这棵子树。
+
+先看一个具体例子（见图\,\ref{fig:ds-search-avl-construction}）。假设表中关键字序列为（13，24，37，90，53）。
+\begin{dsfigure}{平衡树的生成过程}{fig:ds-search-avl-construction}
+\input{assets/search/fig-7-12}
+\end{dsfigure}
+\begin{dsforeststeps}
+\dsforeststep 空树和 1 个结点\dssearchstonenumber{13}的树显然都是平衡的二叉树。在插入 24 之后仍是平衡的，只是根结点的平衡因子 BF 由 0 变为 $-1$，如图\,\ref{fig:ds-search-avl-construction}（a）～（c）所示。
+\dsforeststep 在继续插入 37 之后，由于结点\dssearchstonenumber{13}的 BF 值由 $-1$ 变成 $-2$，由此出现了不平衡的现象。此时好比一根扁担出现一头重一头轻的现象，若能将扁担的支撑点由\dssearchstonenumber{13}改至\dssearchstonenumber{24}，扁担的两头
+\end{dsforeststeps}

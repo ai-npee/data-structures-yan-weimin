@@ -1,0 +1,12 @@
+\begin{dssortpicture}[x=13bp,y=16.1bp]{自底向上建初堆的三个状态：无序序列，三十八筛选后的状态，原根四十九筛选后的大根堆。}
+\dssortheap{a}{0,0}{49,38,65,97,76,13,27,\dssortmarked{49}}{8}
+\dssortheap{b}{9.9,0}{49,97,65,\dssortmarked{49},76,13,27,38}{8}
+\dssortheap{c}{19.8,0}{97,76,65,\dssortmarked{49},49,13,27,38}{8}
+\draw[<->] (an2.west) to[out=200,in=105] (an8.north west);
+\draw[<->] (an4.west) to[out=221,in=85] (an8.north);
+\draw[<->] (bn1.south east) to[out=-74,in=0] (bn5.east);
+\draw[<->] (bn2.south east) to[out=-60,in=80] (bn5.north east);
+\node at (0,-4.8) {（a）无序序列};
+\node at (9.9,-4.8) {（b）38 被筛选之后的状态};
+\node at (19.8,-4.8) {（c）49 被筛选之后建成的大根堆};
+\end{dssortpicture}

@@ -1,0 +1,56 @@
+% Physical 016; original printed page 8.
+\begin{dssourcepage}{8}{even}
+\noindent 描述与讨论简明清晰，不拘泥于 C 语言的细节，又容易转换成 C 或 C++程序。
+
+本书采用的类 C 语言精选了 C 语言的一个核心子集，同时做了若干扩充修改，增强了语言的描述功能，以下对其做简要说明。
+\begin{dsnameditem}{（1）预定义常量及类型：}
+\begin{dscode}
+//函数结果状态代码
+#define OK 1
+#define ERROR 0
+#define OVERFLOW -2
+//Status 是函数返回值类型，其值是函数结果状态代码。
+typedef int Status;
+\end{dscode}
+\end{dsnameditem}
+（2）数据结构的表示（存储结构）用类型定义（typedef）描述；数据元素类型约定为 ElemType，由用户在使用该数据类型时自行定义。
+\begin{dsnameditem}{（3）基本操作的算法都用如下格式的函数来描述：}
+\begin{dscode}
+函数类型 函数名(函数参数表)
+{
+   //算法说明
+   语句序列
+}//函数名
+\end{dscode}
+当函数返回值为函数结果状态代码时，函数定义为 Status 类型。为了便于描述算法，除了值调用方式外，增加了 C++语言引用调用的参数传递方式。在形参表中，以“\&”打头的参数即为引用参数。传递引用给函数与传递指针的效果是一样的，形参变化实参也发生变化，但引用使用起来比指针更加方便、高效。
+\end{dsnameditem}
+\begin{dsnameditem}{（4）内存的动态分配与释放。}
+使用 new 和 delete 动态分配和释放内存空间：
+\begin{dscode}
+分配空间  指针变量=new 数据类型;
+释放空间  delete 指针变量;
+\end{dscode}
+\end{dsnameditem}
+\begin{dsnameditem}{（5）赋值语句：}
+\begin{dscode}
+简单赋值 变量名 = 表达式;
+串联赋值 变量名1 = 变量名2 = ... = 变量名n = 表达式;
+成组赋值 (变量名1, ..., 变量名n) = (表达式1, ..., 表达式n);
+结构赋值 结构名1 = 结构名2;
+         结构名 = (值1, 值2, ..., 值n);
+条件赋值 变量名 = 条件表达式 ? 表达式T: 表达式F;
+交换赋值 变量名1 <-->变量名2;
+\end{dscode}
+\end{dsnameditem}
+\begin{dsnameditem}{（6）选择语句：}
+\begin{dscode}
+条件语句1 if (表达式) 语句;
+条件语句2 if (表达式) 语句;
+          else 语句;
+开关语句 switch (表达式)
+           {
+              case 值1: 语句序列1 ;break;
+              case 值2: 语句序列2 ;break;
+\end{dscode}
+\end{dsnameditem}
+\end{dssourcepage}

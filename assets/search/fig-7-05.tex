@@ -1,0 +1,10 @@
+\begin{dssearchpic}[x=12bp,y=11.6bp]{示例二叉排序树。左树根结点四十五，右树根结点 CAO，各内部结点左子树值小于该结点，右子树值大于该结点。}
+\foreach \i/\x/\y in {45/4/0,12/1.8/-2,53/6.2/-2,3/-.4/-4,37/4/-4,100/8.4/-4,24/1.8/-6,61/6.2/-6,90/8.4/-8,78/6.2/-10}{\dsnode[minimum size=12bp]{n\i}{\x,\y}{\i}}
+\foreach \a/\b in {45/12,45/53,12/3,12/37,37/24,53/100,100/61,61/90,90/78}{\dsedge{n\a}{n\b}}
+\foreach \i/\x/\y in {CAO/16/0,ZHAO/19.4/-2,DING/16/-4,CHEN/12.3/-6,WANG/19.4/-6,LI/16/-8,XIA/23/-8,DU/12.3/-10,MA/19.4/-10}{
+ \node[draw,ellipse,minimum width=2.65em,inner xsep=.34em,inner ysep=.08em] (\i) at (\x,\y) {\i};
+}
+\foreach \a/\b in {CAO/ZHAO,ZHAO/DING,DING/CHEN,DING/WANG,WANG/LI,WANG/XIA,LI/DU,LI/MA}{\dsedge{\a}{\b}}
+\node at (3.6,-12) {（a）};
+\node at (16.1,-12) {（b）};
+\end{dssearchpic}

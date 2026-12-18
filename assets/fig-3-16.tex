@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,>=latex,line width=.55bp,font=\fontsize{7.7bp}{9bp}\selectfont]
+\begin{scope}
+\dsQueueHeader{0}{0}\dsQueueSentinel{35}{0}{$\wedge$}
+\draw[->] (7,6)--(35,6);\draw[->] (7,15)--(35,11);
+\node at (51,26){（a）空队列};
+\end{scope}
+\begin{scope}[shift={(0,38)}]
+\dsQueueHeader{0}{0}\dsQueueSentinel{35}{0}{}\dsQueueLinkedNode{86}{0}{x}{$\wedge$}
+\draw[->] (7,6)--(35,6);\draw[->] (64,7)--(86,7);
+\draw[->] (9,15)--(23,22)--(76,22)--(86,12);
+\node at (59,33){（b）元素 x 入队};
+\end{scope}
+\begin{scope}[shift={(0,84)}]
+\dsQueueHeader{0}{0}\dsQueueSentinel{35}{0}{}\dsQueueLinkedNode{86}{0}{x}{}\dsQueueLinkedNode{137}{0}{y}{$\wedge$}
+\draw[->] (7,6)--(35,6);\draw[->] (64,7)--(86,7);\draw[->] (115,7)--(137,7);
+\draw[->] (7,15)|-(146,27)--(146,14);
+\node at (70,36){（c）元素 y 入队};
+\end{scope}
+\begin{scope}[shift={(0,139)}]
+\dsQueueHeader{0}{0}\dsQueueSentinel{35}{0}{}\dsQueueLinkedNode{86}{0}{x}{}\dsQueueLinkedNode{137}{0}{y}{$\wedge$}
+\draw[->] (7,6)--(35,6);\draw[->] (62,6)|-(146,-9)--(146,0);
+\draw[->] (116,7)--(137,7);\draw (125,5)--(123,10) (127,5)--(125,10);
+\draw[->] (7,15)|-(146,28)--(146,14);
+\draw[->,densely dashed] (110,14) to[out=75,in=180] (135,36);
+\node[draw,rounded corners=4bp,rotate=-12,inner sep=1.5bp] at (151,38){存储池};
+\node at (70,47){（d）元素 x 出队};
+\end{scope}
+\end{tikzpicture}

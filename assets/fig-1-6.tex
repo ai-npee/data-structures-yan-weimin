@@ -1,0 +1,10 @@
+\begin{dsdiagram}[x=1bp,y=1bp, font=\fontsize{7bp}{8bp}\selectfont]{以执行次数为纵轴、问题规模为横轴。横轴 n₀ 之后，T(n) 低于 Cf(n)。}
+\draw[ds/link] (0,0)--(146,0) node[below left]{问题规模$n$};
+\draw[ds/link] (0,0)--(0,82) node[below left,align=center]{执\\行\\次\\数};
+\draw[dashed] (35,0) node[below]{$n_0$}--(35,80);
+\node[align=left,anchor=west,font=\fontsize{6bp}{7bp}\selectfont] at (1,21){$<n_0$ 时增\\长趋势不\\定};
+\draw[line width=.7bp] (35,16).. controls (64,21) and (90,40)..(116,68) node[right]{$Cf(n)$};
+\draw[line width=.7bp] (35,9).. controls (53,14) and (55,20)..(67,24)
+ .. controls (104,40) and (91,36)..(109,53)
+ .. controls (112,58) and (116,56)..(116,61) node[right]{$T(n)$};
+\end{dsdiagram}

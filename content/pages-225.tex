@@ -1,0 +1,28 @@
+% Physical page 225; printed page 217.
+\dsforestturn{217}{1}
+\begin{dsforestcode}
+      if(q->keynum<m) finished=TRUE;     //插入完成
+      else                              //分裂结点*q
+      {
+         s=⌈m/2⌉; split(q,s,ap); x=q->key[s];
+         //将 q->key[s+1..m],q->ptr[s..m] 和 q->recptr[s+1..m] 移入新结点*ap
+         q=q->parent;
+         if(q) i=Search(q,x);           //在双亲结点*q 中查找 x 的插入位置
+      }                                 //else
+   }                                    //while
+   if(!finished)                        //T 是空树（参数 q 初值为 NULL）或者根结点已分裂为结点*q 和*ap
+      NewRoot(T,q,x,ap);                //生成含信息(T,x,ap)的新根结点*T，原 T 和 ap 为子树指针
+   return OK;
+}
+\end{dsforestcode}
+\end{dsalgdetail}
+\end{dsalgorithm}
+\begin{dsminorhead}{B-树的删除}\end{dsminorhead}
+$m$ 阶 B-树的删除操作是在 B-树的某个结点中删除指定的关键字及其邻近的一个指针，删除后应该进行调整使该树仍然满足 B-树的定义，也就是要保证每个结点的关键字数目范围为 $[\lceil m/2\rceil-1,m]$。删除记录后，结点的关键字个数如果小于 $\lceil m/2\rceil-1$，则要进行“合并”结点的操作。除了删除记录，还要删除该记录邻近的指针。若该结点为最下层的非终端结点，由于其指针均为空，删除后不会影响其他结点，可直接删除；若该结点不是最下层的非终端结点，邻近的指针则指向一棵子树，不可直接删除。此时可做如下处理：将要删除记录用其右（左）边邻近指针指向的子树中关键字最小（大）的记录（该记录必定在最下层的非终端结点中）替换。采取这种方法进行处理，无论要删除的记录所在的结点是否为最下层的非终端结点，都可归结为在最下层的非终端结点中删除记录的情况。
+
+例如，在图\,\ref{fig:ds-search-btree-insertion}（a）所示的 B-树上删去 45，可以用 \texttt{*f} 结点中的 50 替代 45，然后在 \texttt{*f} 结点中删去 50。因此，下面可以只讨论删除最下层非终端结点中的关键字的情形。有以下 3 种可能。
+\begin{dsforeststeps}
+\dsforeststep 被删关键字所在结点中的关键字数目不小于 $\lceil m/2\rceil$，则只需从该结点中删去该关键字 $K_i$ 和相应指针 $P_i$，树的其他部分不变。例如，从图\,\ref{fig:ds-search-btree-insertion}（a）所示 B-树中删去关键字 12，删除后的 B-树如图\,\ref{fig:ds-search-btree-deletion}（a）所示。
+\dsforeststep 被删关键字所在结点中的关键字数目等于 $\lceil m/2\rceil-1$，而与该结点相邻的右兄弟（或左兄弟）结点中的关键字数目大于 $\lceil m/2\rceil-1$，则需将其兄弟结点中的最小（或最大）的关键字上移至双亲结点中，而将双亲结点中小于（或大于）且紧靠该上移关键字的关键字下移至被删关键字所在结点中。例如，从图\,\ref{fig:ds-search-btree-deletion}（a）中删去 50，需将其右兄弟结点中的 61 上移至 \texttt{*e} 结点中，而将 \texttt{*e} 结点中的 53 移至 \texttt{*f}，从而使 \texttt{*f} 和 \texttt{*g} 中关键字数目均不小于 $\lceil m/2\rceil-1$，而双亲结点中的关键字数目不变，如图\,\ref{fig:ds-search-btree-deletion}（b）所示。
+\dsforeststep 被删关键字所在结点和其相邻的兄弟结点中的关键字数目均等于 $\lceil m/2\rceil-1$。假设该结点有右兄弟，且其右兄弟结点地址由双亲结点中的指针 $P_i$ 所指，则在删去关键字之后，它所在结点中剩余的关键字和指针，加上双亲结点中的关键字 $K_i$ 一起，合并到 $P_i$ 指兄弟结点中（若没有右兄弟，则合并至左兄弟结点中）。例如，从图\,\ref{fig:ds-search-btree-deletion}（b）所示 B-树中删去 53，则应删去 \texttt{*f} 结点，并将 \texttt{*f} 的剩余信息（指针“空”）和双亲 \texttt{*e} 结点中的 61 一起合并到右兄弟结点 \texttt{*g} 中，删除后的树如图\,\ref{fig:ds-search-btree-deletion}（c）所示。如果因此使双亲结点中关键字数目小于 $\lceil m/2\rceil-1$，则依次类推做相应处理。例如，在图\,\ref{fig:ds-search-btree-deletion}（c）的 B-树中删去关键字 37 之后，双亲 \texttt{*b} 结点中剩余信息（指针 c）应和其双亲 \texttt{*a} 结点中关键字 45 一起合并至右兄弟结点 \texttt{*e} 中，删除后的 B-树如图\,\ref{fig:ds-search-btree-deletion}（d）所示。
+\end{dsforeststeps}

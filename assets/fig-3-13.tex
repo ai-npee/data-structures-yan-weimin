@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=latex,line width=.48bp,font=\fontsize{7.4bp}{8.8bp}\selectfont]
+\path[pattern=north east lines] (205:37) arc(205:311:37)--(311:14) arc(311:205:14)--cycle;
+\draw (0,0) circle (37) (0,0) circle (14);
+\foreach \ang in {0,23,49,90,160,183,205,251,284,311}{\draw (\ang:14)--(\ang:37);}
+\node at (66:46){maxsize–1}; \node at (33:42){0}; \node at (9:42){1};
+\node[rotate=25] at (133:26){$\cdots$}; \node[rotate=55] at (331:25){$\cdots$};
+\draw (-80,-15) rectangle (-56,-5);
+\fill (-67,-10) circle (1.15);
+\draw[->] (-67,-10)--(-40,-10);
+\node[above] at (-67,-4){Q.rear};
+\draw (36,-38) rectangle (60,-28);
+\fill (48,-33) circle (1.15);
+\draw[->] (48,-33)--(17,-33);
+\node[above] at (48,-27){Q.front};
+\draw[decorate,decoration={brace,amplitude=3bp,mirror}] (-40,-23)--(4,-49);
+\node[below] at (-23,-42){队列};
+\end{tikzpicture}

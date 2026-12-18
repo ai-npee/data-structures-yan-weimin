@@ -1,0 +1,52 @@
+% Physical 100; printed 92.
+\begin{dssourcepage}{92}{even}
+\noindent 拼写检查、语言翻译、数据压缩等应用中，都需要进行串匹配。
+
+串的模式匹配设有两个字符串 $S$ 和 $T$，设 $S$ 为主串，也称正文串；设 $T$ 为子串，也称为模式。在主串 $S$ 中查找与模式 $T$ 相匹配的子串，如果匹配成功，确定相匹配的子串中的第一个字符在主串 $S$ 中出现的位置。
+
+著名的模式匹配算法有 BF 算法和 KMP 算法，下面详细介绍这两种算法。
+\begin{dsminorhead}{BF 算法}
+最简单直观的模式匹配算法是 BF（Brute-Force）算法。
+\begin{dslinearalgorithm}{BF 算法}{alg:ds-string-bf}
+模式匹配不一定是从主串的第一个位置开始，可以指定主串中查找的起始位置 pos。如果采用字符串顺序存储结构，可以写出不依赖于其他串操作的匹配算法。
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 分别利用计数指针 $i$ 和 $j$ 指示主串 $S$ 和模式 $T$ 中当前正待比较的字符位置，$i$ 初值为 pos，$j$ 初值为 1。
+\dsalgorithmstep 如果两个串均未比较到串尾，即 $i$ 和 $j$ 均分别小于等于 $S$ 和 $T$ 的长度时，则循环执行以下操作：
+\begin{dsitems}
+\item S[$i$].ch 和 T[$j$].ch 比较，若相等，则 $i$ 和 $j$ 分别指示串中下个位置，继续比较后续字符；
+\item 若不等，指针后退重新开始匹配，从主串的下一个字符（$i=i-j+2$）起再重新和模式的第一个字符（$j=1$）比较。
+\end{dsitems}
+\dsalgorithmstep 如果 $j>\mathtt{T.length}$，说明模式 $T$ 中的每个字符依次和主串 $S$ 中的一个连续的字符序列相等，则匹配成功，返回和模式 $T$ 中第一个字符相等的字符在主串 $S$ 中的序号（$i-\mathtt{T.length}$）；否则称匹配不成功，返回 0。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dslinkedcode}[fontsize=\dsStringCodeSize,vspace=2bp]
+int Index_BF(SString S,SString T,int pos)
+{//返回模式T在主串S中第pos个字符开始第一次出现的位置。若不存在，则返回值为0
+ //其中，T非空，1%dsLte@~pos%dsLte@~S.length
+  i=pos; j=1;                         //初始化
+  while(i<=S.length && j<=T.length)    //两个串均未比较到串尾
+  {
+    if(S[i].ch==T[j].ch){++i;++j;}    //继续比较后继字符
+    else{i=i-j+2;j=1;}                //指针后退重新开始匹配
+  }
+  if(j>T.length) return i-T.length;   //匹配成功
+  else return 0;                      //匹配失败
+}
+\end{dslinkedcode}
+\end{dsalgorithmphase}
+图\,\ref{fig:ds-string-bf} 展示了模式 $T=\dsLiteralString{abcac}$ 和主串 $S$ 的匹配过程（pos=1）。
+\begin{dsalgorithmphase}{算法分析}
+BF 算法的匹配过程易于理解，且在某些应用场合效率也较高。在匹配成功的情况下，考虑以下两种极端情况。
+\begin{dsparagraphlist}
+\dssummaryitem 最好情况下，每趟不成功的匹配都发生在模式串的第一个字符与主串中相应字符的比较。
+
+例如：
+
+$S=$\dsLiteralString{aaaaaba}
+
+$T=$\dsLiteralString{ba}
+\end{dsparagraphlist}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsminorhead}
+\end{dssourcepage}

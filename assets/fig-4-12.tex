@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.56bp,font=\fontsize{7.85bp}{9.1bp}\selectfont]
+\foreach \xs/\xe/\sym in {0/34/{a_{11}},34/68/{a_{21}},68/102/{a_{22}},102/136/{a_{31}},136/222/{\cdots},222/256/{a_{n,1}},256/300/{\cdots},300/335/{a_{n,n}}}{
+ \draw (\xs,0) rectangle (\xe,19); \node at ({(\xs+\xe)/2},9.5){$\sym$};}
+\node[anchor=east] at (0,34){$k=$};
+\foreach \x/\n in {17/0,51/1,85/2,119/3,239/{\dfrac{n(n-1)}2},318/{\dfrac{n(n+1)}2-1}}{\node at (\x,34){$\n$};}
+\end{tikzpicture}

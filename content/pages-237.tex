@@ -1,0 +1,26 @@
+% Physical page 237; printed page 229.
+\dsforestturn{229}{1}
+\noindent 仅是一个集合，为了提高查找效率，将查找表组织成不同的数据结构，主要包括 3 种不同结构的查找表：线性表、树表和散列表。
+\begin{dsforeststeps}
+\dsforeststep 线性表的查找。主要包括顺序查找、折半查找和分块查找，3 者之间的比较详见表\,\ref{tab:ds-hash-search-methods}。
+\begin{dstable}{顺序查找、折半查找和分块查找的比较}{tab:ds-hash-search-methods}
+\input{assets/hash/table-7-5}
+\end{dstable}
+\dsforeststep 树表的查找。树表的结构主要包括二叉排序树、平衡二叉树、B-树和 B+ 树。
+\begin{dsforestcirc}
+\item 二叉排序树的查找过程与折半查找过程类似，二者之间的比较详见表\,\ref{tab:ds-hash-binary-bst}。
+\end{dsforestcirc}
+\begin{dstable}{折半查找和二叉排序树查找的比较}{tab:ds-hash-binary-bst}
+\input{assets/hash/table-7-6}
+\end{dstable}
+\begin{dsforestcirc}
+\setcounter{dsforestcirci}{1}
+\item 二叉排序树在形态均匀时性能最好，而形态为单支树时其查找性能则退化为与顺序查找相同，因此，二叉排序树最好是一棵平衡二叉树。平衡二叉树的平衡调整方法就是确保二叉排序树在任何情况下的深度均为 $O(\log_2 n)$，平衡调整方法分为 4 种：LL 型、RR 型、LR 型和 RL 型。
+\item B-树是一种平衡的多叉查找树，是一种在外存文件系统中常用的动态索引技术。在 B-树上进行查找的过程和二叉排序树类似，是一个顺指针查找结点和在结点内的关键字中查找交叉进行的过程。为了确保 B-树的定义，在 B-树中插入一个关键字，可能产生结点的“分裂”，而删除一个关键字，可能产生结点的“合并”。
+\item B+ 树是一种 B-树的变型树，更适合做文件系统的索引。在 B+ 树上进行随机查找、插入和删除的过程基本上与 B-树类似，但具体实现细节又有所区别。
+\end{dsforestcirc}
+\dsforeststep 散列表的查找。散列表也属线性结构，但它和线性表的查找有着本质的区别。它不是以关键字比较为基础进行查找的，而是通过一种散列函数把记录的关键字和它在表中的位置建立起对应关系，并在存储记录发生冲突时采用专门的处理冲突的方法。这种方式构造的散列表，不仅平均查找长度和记录总数无关，而且可以通过调节装填因子，把平均查找长度控制在所需的范围内。
+
+散列查找法主要研究两方面的问题：如何构造散列函数，以及如何处理冲突。
+\begin{dsforestcirc}
+\item 构造散列函数的方法很多，除留余数法是最常用的构造散列函数的方法。它不仅可以对关

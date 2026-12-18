@@ -1,0 +1,4 @@
+\begin{dsgraphpic}[x=10.5bp,y=9.3bp,ds/node/.append style={minimum size=10bp}]{九个事件组成的 AOE 网。活动一零到一耗时六；二零到二耗时四；三零到三耗时五；四一到四耗时一；五二到四耗时一；六三到五耗时二；七四到六耗时九；八四到七耗时七；九五到七耗时四；十六到八耗时二；十一七到八耗时四。}
+\dsgraphvertices{a/0/0/\dsgraphv0,b/2.85/1.8/\dsgraphv1,c/2.85/-1.61/\dsgraphv2,d/2.85/-4.17/\dsgraphv3,e/5.79/0/\dsgraphv4,f/6.72/-4.17/\dsgraphv5,g/8.8/1.8/\dsgraphv6,h/8.8/-1.61/\dsgraphv7,i/11.7/0/\dsgraphv8}
+\foreach \a/\b/\name/\value/\side in {a/b/1/6/above,a/c/2/4/below,a/d/3/5/below,b/e/4/1/above,c/e/5/1/below,d/f/6/2/above,e/g/7/9/above,e/h/8/7/below,f/h/9/4/below,g/i/10/2/above,h/i/11/4/below}{\draw[ds/link](\a)--node[\side,sloped,inner sep=.6bp]{$a_{\name}=\value$}(\b);}
+\end{dsgraphpic}

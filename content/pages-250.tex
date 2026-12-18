@@ -1,0 +1,32 @@
+% Physical page 250; printed page 242.
+\dsforestturn{242}{0}
+\noindent 使关键字大的记录如石块一样逐渐向下“坠落”（右移）。
+\begin{dsalgorithm}{冒泡排序}{alg:ds-sort-bubble}
+\begin{dsalgdetail}{算法步骤}
+\begin{dsforestcirc}
+\item 设待排序的记录存放在数组 \texttt{r[1}$\cdots$\texttt{n]} 中。首先将第一个记录的关键字和第二个记录的关键字进行比较，若为逆序（即 \texttt{L.r[1].key>L.r[2].key}），则交换两个记录。然后比较第二个记录和第三个记录的关键字。依次类推，直至第 $n-1$ 个记录和第 $n$ 个记录的关键字进行过比较为止。上述过程作为第一趟起泡排序，其结果使得关键字最大的记录被安置到最后一个记录的位置上。
+\item 然后进行第二趟起泡排序，对前 $n-1$ 个记录进行同样操作，其结果是使关键字次大的记录被安置到第 $n-1$ 个记录的位置上。
+\item 重复上述比较和交换过程，第 $i$ 趟是从 \texttt{L.r[1]} 到 \texttt{L.r[n-i+1]} 依次比较相邻两个记录的关键字，并在“逆序”时交换相邻记录，其结果是这 $n-i+1$ 个记录中关键字最大的记录被交换到第 $n-i+1$ 的位置上。直到在某一趟排序过程中没有进行过交换记录的操作，说明序列已全部达到排序要求，则完成排序。
+\end{dsforestcirc}
+\end{dsalgdetail}
+\begin{dsexample}{ex:ds-sort-bubble}
+已知待排序记录的关键字序列为 $\{49,38,65,97,76,13,27,\overline{49}\}$，请给出用冒泡排序法进行排序的过程。
+
+冒泡排序过程如图\,\ref{fig:ds-sort-bubble-trace} 所示，算法如算法\,\ref{alg:ds-sort-bubble} 所示。
+\begin{dsfigure}{冒泡排序过程}{fig:ds-sort-bubble-trace}
+\input{assets/sort/fig-8-03}
+\end{dsfigure}
+{\fontsize{9.7bp}{14.2bp}\selectfont 待排序的记录总共有 8 个，但算法在第六趟排序过程中没有进行过交换记录的操作，则完成排序。\par}
+\end{dsexample}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+void BubbleSort(SqList &L)
+{//对顺序表 L 做冒泡排序
+   m=L.length-1;flag=1;                  //flag 用来标记某一趟排序是否发生交换
+   while((m>0)&&(flag==1))
+   {
+      flag=0;                            //flag 置为 0，如果本趟排序没有发生交换，则不会执行下一趟排序
+      for(j=1;j<=m;j++)
+         if(L.r[j].key>L.r[j+1].key)
+         {
+\end{dsforestcode}

@@ -1,0 +1,53 @@
+% Physical 084; printed 76.
+\begin{dssourcepage}{76}{even}
+\begin{dsalgorithmcontinuation}{alg:ds-base-convert}
+\dsalgorithmstep 当十进制数 N 非零时，循环执行以下操作：
+\begin{dsitems}
+\item 把 N 与 8 求余得到的八进制数压入栈 S；
+\item N 更新为 N 与 8 的商。
+\end{dsitems}
+\dsalgorithmstep 当栈 S 非空时，循环执行以下操作：
+\begin{dsitems}
+\item 弹出栈顶元素 e；
+\item 输出 e。
+\end{dsitems}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dscode}[fontsize=\dsStackCodeSize,vspace=2bp]
+void conversion(int N)
+{//对于任意一个非负十进制数，打印输出与其等值的八进制数
+  InitStack(S);                   //初始化空栈S
+  while(N)                       //当N非零时，循环
+  {
+    Push(S,N%8);                 //把N与8求余得到的八进制数压入栈S
+    N=N/8;                       //N更新为N与8的商
+  }
+  while(!StackEmpty(S))          //当栈S非空时，循环
+  {
+    Pop(S,e);                    //弹出栈顶元素e
+    cout<<e;                     //输出e
+  }
+}
+\end{dscode}
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{算法分析}
+显然，该算法的时间和空间复杂度均为 $O(\log_8n)$。
+\end{dsalgorithmphase}
+\end{dsalgorithmcontinuation}
+这是利用栈的后进先出特性的最简单的例子。在这个例子中，栈的操作是单调的，即先一味地入栈，然后一味地出栈。也许，有的读者会提出疑问：用数组直接实现不是更简单吗？但仔细分析上述算法不难看出，栈的引入简化了程序设计的问题，划分了不同的关注层次，使思考范围缩小了。而用数组不仅掩盖了问题的本质，还要分散精力去考虑数组下标增减等细节问题。
+
+在实际利用栈的问题中，入栈和出栈操作大都不是单调的，而是交错进行的。下面的案例\,\ref{case:ds-bracket-match} 和\,\ref{case:ds-expression}\,都属于这种情况。
+\begin{dscaserevisit}{case:ds-bracket-match}{3.2}{括号匹配的检验}
+\begin{dsalgorithmphase}{案例分析}
+检验算法借助一个栈，每当读入一个左括号，则直接入栈，等待相匹配的同类右括号；每当读入一个右括号，若与当前栈顶的左括号类型相同，则二者匹配，将栈顶的左括号出栈，直到表达式扫描完毕。
+
+在处理过程中，还要考虑括号不匹配出错的情况。例如，当出现\texttt{(()[]))}这种情况时，由于前面入栈的左括号均已和后面出现的右括号相匹配，栈已空，因此最后扫描的右括号不能得到匹配；出现\texttt{[([])}这种错误，当表达式扫描结束时，栈中还有一个左括号没有匹配；出现\texttt{(()]}这种错误显然是栈顶的左括号和最后的右括号不匹配。
+\end{dsalgorithmphase}
+\begin{dsalgorithmphase}{案例实现}
+\begin{dslinearalgorithm}{括号的匹配}{alg:ds-stack-bracket-match}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 初始化一个空栈 S。
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dsalgorithmphase}
+\end{dscaserevisit}
+\end{dssourcepage}

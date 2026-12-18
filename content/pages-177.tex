@@ -1,0 +1,56 @@
+% Physical page 177; printed page 169.
+\dsforestturn{169}{1}
+可以看出，克鲁斯卡尔算法逐步增加生成树的边，与普里姆算法相比，可称为“\textbf{加边法}”。与普里姆算法一样，每次选择最小边时，可能有多条同样权值的边可选，可以任选其一。
+\begin{dsnameditem}{（2）克鲁斯卡尔算法的实现}\end{dsnameditem}
+算法的实现要引入以下辅助的数据结构。
+\begin{dsforestcirc}
+\item 结构体数组 Edge：存储边的信息，包括边的两个顶点信息和权值。
+\begin{dsforestcode}
+    //辅助数组 Edges 的定义
+    struct
+    {
+       VerTexType Head;           //边的始点
+       VerTexType Tail;           //边的终点
+       ArcType lowcost;           //边上的权值
+    }Edge[arcnum];
+\end{dsforestcode}
+\item Vexset[i]：标识各个顶点所属的连通分量。对每个顶点 $v_i\in V$，在辅助数组中存在一个相应元素 Vexset[i]表示该顶点所在的连通分量。初始时 Vexset[i]$=i$，表示各顶点自成一个连通分量。
+\begin{dsforestcode}
+    //辅助数组 Vexset 的定义
+    int Vexset[MVNum];
+\end{dsforestcode}
+\end{dsforestcirc}
+\begin{dsalgorithm}{克鲁斯卡尔算法}{alg:ds-graph-kruskal}
+\begin{dsalgdetail}{算法步骤}
+\begin{dsforestcirc}
+\item 将数组 Edge 中的元素按权值从小到大排序。
+\item 依次查看数组 Edge 中的边，循环执行以下操作：
+\begin{dsforestbullet}
+\item 依次从排好序的数组 Edge 中选出一条边 $(U_1,U_2)$；
+\item 在 Vexset 中分别查找 $v_1$ 和 $v_2$ 所在的连通分量 $vs_1$ 和 $vs_2$，进行判断：
+\begin{dsforestarrowlist}
+\item 如果 $vs_1$ 和 $vs_2$ 不等，表明所选的两个顶点分属不同的连通分量，输出此边，并合并 $vs_1$ 和 $vs_2$ 两个连通分量；
+\item 如果 $vs_1$ 和 $vs_2$ 相等，表明所选的两个顶点属于同一个连通分量，舍去此边而选择下一条权值最小的边。
+\end{dsforestarrowlist}
+\end{dsforestbullet}
+\end{dsforestcirc}
+\end{dsalgdetail}
+\begin{dsalgdetail}{算法描述}
+\begin{dsforestcode}
+    void MiniSpanTree_ Kruskal(AMGraph G)
+    {//无向网 G 以邻接矩阵形式存储，构造 G 的最小生成树 T，输出 T 的各条边
+       Sort(Edge);                             //将数组 Edge 中的元素按权值从小到大排序
+       for(i=0;i<G.vexnum;++i)                 //辅助数组，表示各顶点自成一个连通分量
+          Vexset[i]=i;
+       for(i=0;i<G.arcnum;++i)                 //依次查看数组 Edge 中的边
+       {
+          v1=LocateVex(G,Edge[i].Head);         //v1 为边的始点 Head 的下标
+          v2=LocateVex(G,Edge[i].Tail);         //v2 为边的终点 Tail 的下标
+          vs1=Vexset[v1];                     //获取边 Edge[i]的始点所在的连通分量 vs1
+          vs2=Vexset[v2];                     //获取边 Edge[i]的终点所在的连通分量 vs2
+          if(vs1!=vs2)                        //边的两个顶点分属不同的连通分量
+          {
+             cout<< Edge[i].Head << Edge[i].Tail;//输出此边
+             for(j=0;j<G.vexnum;++j)         //合并 vs1 和 vs2 两个分量，即两个集合统一编号
+             if(Vexset[j]==vs2) Vexset[j]=vs1; //集合编号为 vs2 的都改为 vs1
+\end{dsforestcode}

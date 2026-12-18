@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,font=\fontsize{7.8bp}{9bp}\selectfont,line width=.54bp]
+\foreach \nm/\x/\y/\v in {R/15/0/{},A/0/22/a,X/27/22/{},B/11/44/b,Y/38/44/{},C/24/66/c,D/49/66/d}{\dsTreeNode{\nm}{\x}{\y}{\v}}
+\foreach \p/\q/\lab/\pos in {R/A/0/above left,R/X/1/above right,X/B/0/left,X/Y/1/right,Y/C/0/left,Y/D/1/right}{\draw (\p)--node[\pos,inner sep=1.3pt]{\lab} (\q);}
+\foreach \n/\v in {A/7,B/5,C/2,D/4}{\node[below,inner sep=1pt] at (\n.south){\v};}
+\end{tikzpicture}

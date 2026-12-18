@@ -1,0 +1,47 @@
+% Physical 048; printed 40.
+\begin{dssourcepage}{40}{even}
+\begin{dscompactdisplays}
+\dsmathdisplay{\texttt{d->next->prior = d->prior->next = d}}
+\end{dscompactdisplays}
+\noindent 这个表示方式恰当地反映了这种结构的特性。
+
+在双向链表中，有些操作（如 ListLength、GetElem 和 LocateElem 等）仅需涉及一个方向的指针，则它们的算法描述和线性链表的操作相同，但在插入、删除时有很大的不同，在双向链表中需同时修改两个方向上的指针，图\,\ref{fig:ds-double-insert} 和图\,\ref{fig:ds-double-delete} 分别显示了插入和删除结点时指针修改的情况。在插入结点时需要修改四个指针，在删除结点时需要修改两个指针。它们的实现分别如算法\,\ref{alg:ds-double-insert} 和算法\,\ref{alg:ds-double-delete} 所示，两者的时间复杂度均为 $O(n)$。
+\begin{dsLinkedFigurePair}
+\begin{dsfigure}{在双向链表中插入结点时指针的变化状况}{fig:ds-double-insert}\resizebox{.80\linewidth}{!}{\input{assets/fig-2-20}}\end{dsfigure}
+\dsLinkedNextFigure
+\begin{dsfigure}{在双向链表中删除结点时指针的变化状况}{fig:ds-double-delete}\resizebox{.80\linewidth}{!}{\input{assets/fig-2-21}}\end{dsfigure}
+\end{dsLinkedFigurePair}
+\begin{dslinearalgorithm}{双向链表的插入}{alg:ds-double-insert}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dslinkedcode}[fontsize=\dsLinkedCodeSize,vspace=2bp]
+Status ListInsert_DuL(DuLinkList &L,int i,ElemType e)
+{//在带头结点的双向链表L中第i个位置之前插入元素e
+   if(!(p=GetElem_DuL(L,i)))            //在L中确定第i个元素的位置指针p
+      return ERROR;                    //p为NULL时，第i个元素不存在
+   s=new DuLNode;                      //生成新结点*s
+   s->data=e;                          //将结点*s数据域置为e
+   s->prior=p->prior;                  //将结点*s插入L中，此步对应图2.20%dsCodeRing@1~
+   p->prior->next=s;                   //对应图2.20%dsCodeRing@2~
+   s->next=p;                          //对应图2.20%dsCodeRing@3~
+   p->prior=s;                         //对应图2.20%dsCodeRing@4~
+   return OK;
+}
+\end{dslinkedcode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\begin{dslinearalgorithm}{双向链表的删除}{alg:ds-double-delete}
+\begin{dsalgorithmphase}{算法描述}
+\begin{dslinkedcode}[fontsize=\dsLinkedCodeSize,vspace=2bp]
+Status ListDelete_DuL(DuLinkList &L,int i)
+{//删除带头结点的双向链表L中的第i个元素
+   if(!(p=GetElem_DuL(L,i)))            //在L中确定第i个元素的位置指针p
+      return ERROR;                    //p为NULL时，第i个元素不存在
+   p->prior->next=p->next;              //修改被删结点的前驱结点的后继指针，对应图2.21%dsCodeRing@1~
+   p->next->prior=p->prior;             //修改被删结点的后继结点的前驱指针，对应图2.21%dsCodeRing@2~
+   delete p;                           //释放被删结点的空间
+   return OK;
+}
+\end{dslinkedcode}
+\end{dsalgorithmphase}
+\end{dslinearalgorithm}
+\end{dssourcepage}

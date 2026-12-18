@@ -1,0 +1,40 @@
+% Physical 044; printed 36.
+\begin{dssourcepage}{36}{even}
+\begin{dsalgorithmcontinuation}{alg:ds-linked-delete}
+\begin{dscode}[fontsize=\dsLinkedCodeSize,vspace=2bp]
+   if(!(p->next)||(j>i-1)) return ERROR;   //当i>n或i<1时，删除位置不合理
+   q=p->next;                             //临时保存被删结点的地址以备释放
+   p->next=q->next;                       //改变删除结点前驱结点的指针域
+   delete q;                              //释放删除结点的空间
+   return OK;
+}
+\end{dscode}
+\begin{dsnote}
+删除算法中的循环条件(p$\to$next\&\&j<i-1)和插入算法中的循环条件(p\&\&(j<i-1))是有所区别的。因为插入操作中合法的插入位置有 $n+1$ 个，而删除操作中合法的删除位置只有 $n$ 个，如果使用与插入操作相同的循环条件，则会出现引用空指针的情况，使删除操作失败。
+\end{dsnote}
+\begin{dsalgorithmphase}{算法分析}
+类似于插入算法，删除算法时间复杂度亦为 $O(n)$。
+\end{dsalgorithmphase}
+\begin{dsfigure}{删除单链表第 $i$ 个结点的过程}{fig:ds-link-delete-walkthrough}\input{assets/fig-2-14}\end{dsfigure}
+\end{dsalgorithmcontinuation}
+\begin{dsminorhead}{创建单链表}
+算法\,\ref{alg:ds-linked-init} 的初始化操作是创建一个只有一个头结点的空链表，而上面链表的其他算法都是假定链表已经存在多个结点。那么，如何建立一个包括若干个结点的链表呢？链表和顺序表不同，它是一种\textbf{动态结构}。整个可用存储空间可为多个链表共同享用，每个链表占用的空间不需预先分配划定，而是由系统按需即时生成。因此，建立线性表的链式存储结构的过程就是一个动态生成链表的过程。即从空表的初始状态起，依次建立各元素结点，并逐个插入链表。
+
+根据结点插入位置的不同，链表的创建方法可分为前插法和后插法。
+\begin{dsnameditem}{（1）前插法}
+前插法是通过将新结点逐个插入链表的头部（头结点之后）来创建链表，每次申请一个新结点，读入相应的数据元素值，然后将新结点插入到头结点之后。
+\begin{dslinearalgorithm}{前插法创建单链表}{alg:ds-create-head}
+\begin{dsalgorithmphase}{算法步骤}
+\dsalgorithmstep 创建一个只有头结点的空链表。
+\dsalgorithmstep 根据待创建链表包括的元素个数 $n$，循环 $n$ 次执行以下操作：
+\begin{dsitems}
+\item 生成一个新结点*p；
+\item 输入元素值赋给新结点*p 的数据域；
+\item 将新结点*p 插入到头结点之后。
+\end{dsitems}
+\end{dsalgorithmphase}
+图\,\ref{fig:ds-build-head} 所示为线性表（a,b,c,d,e）前插法的创建过程，因为每次插入在链表的头部，所以应该逆位序输入数据，依次输入 e、d、c、b、a，输入顺序和线性表中的逻辑顺序是相反的。
+\end{dslinearalgorithm}
+\end{dsnameditem}
+\end{dsminorhead}
+\end{dssourcepage}

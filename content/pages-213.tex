@@ -1,0 +1,18 @@
+% Physical page 213; printed page 205.
+\dsforestturn{205}{1}
+\begin{dsfigure}{二叉排序树的删除}{fig:ds-search-bst-delete-examples}
+\input{assets/search/fig-7-10}
+\end{dsfigure}
+\subsection{平衡二叉树}\label{sec:ds-search-avl}
+\begin{dsminorhead}{平衡二叉树的定义}\end{dsminorhead}
+二叉排序树查找算法的性能取决于二叉树的结构，而二叉排序树的形状则取决于其数据集。如果数据呈有序排列，则二叉排序树是线性的，查找的时间复杂度为 $O(n)$；反之，如果二叉排序树的结构合理，则查找速度较快，查找的时间复杂度为 $O(\log_2 n)$。事实上，树的高度越小，查找速度越快。因此，希望二叉树的高度尽可能小。本节将讨论一种特殊类型的二叉排序树，称为\textbf{平衡二叉树}（Balanced Binary Tree 或 Height-Balanced Tree），因由前苏联数学家 Adelson-Velskii 和 Landis 提出，所以又称 AVL 树。
+
+平衡二叉树或者是空树，或者是具有如下特征的二叉排序树：
+\begin{dsforeststeps}
+\dsforeststep 左子树和右子树的深度之差的绝对值不超过 1；
+\dsforeststep 左子树和右子树也是平衡二叉树。
+\end{dsforeststeps}
+若将二叉树上结点的\textbf{平衡因子}（Balance Factor，BF）定义为该结点左子树和右子树的深度之差，则平衡二叉树上所有结点的平衡因子只可能是 $-1$、$0$ 和 $1$。只要二叉树上有一个结点的平衡因子的绝对值大于 1，则该二叉树就是不平衡的。图\,\ref{fig:ds-search-avl-comparison}（a）所示为两棵平衡二叉树，而图\,\ref{fig:ds-search-avl-comparison}（b）所示为两棵不平衡的二叉树，结点中的值为该结点的平衡因子。
+\begin{dsfigure}{平衡与不平衡的二叉树及结点的平衡因子}{fig:ds-search-avl-comparison}
+\input{assets/search/fig-7-11a}
+\end{dsfigure}

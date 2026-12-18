@@ -1,0 +1,8 @@
+% Parallel columns preserve the printed C listing and its operation-frequency comments.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dsannotatedcode}[2026/12/18 annotated C listings]
+\RequirePackage{xparse,array}
+\NewDocumentEnvironment{dsannotatedcode}{}{\par\smallskip\begingroup\small\setlength\tabcolsep{0pt}\renewcommand\arraystretch{1.04}\noindent\hspace*{2em}\begin{tabular}{@{}p{.54\linewidth}@{\hspace{.5em}}l@{}}}{\end{tabular}\par\endgroup\smallskip}
+% Explicit indentation (em) and comment column keep braces, punctuation and superscripts editable.
+\NewDocumentCommand\dscodeline{O{0} m m}{\hspace*{#1em}\texttt{#2}&\if\relax\detokenize{#3}\relax\else\texttt{//}#3\fi\tabularnewline}
+\endinput
