@@ -1,13 +1,13 @@
-# 用已验证的旧版精确重现发行版的增量步骤
+# 忠实发行合成
 
-普通源码构建请从项目根运行 build.ps1，**不**需要旧发行 PDF。本说明只用于想亲自核对公开发行附件正文完全没有重排的读者。
+常规一键构建使用仓库根目录的 `build.ps1`，不使用旧发行 PDF。以下是需要保全旧发行每个 PDF 页面对象时才用的同源发行流程。
 
-1. 从 [v1.0.0 Release](https://github.com/ai-npee/data-structures-yan-weimin/releases/tag/v1.0.0) 取原发行 PDF，核对 SHA-256 为 **3e2011f46807d81ef2a49dcefeb4e671ac67bc549a0e06387689bdcd5d811752**。不要用系统重新排版的旧 PDF。
-2. 安装 requirements.txt 中的依赖，在 project-info/ 内运行 **xelatex -no-shell-escape -halt-on-error book-info.tex** 并再运行一次。
-3. 以输出路径 new-version.pdf 为新的位置运行下面命令；新增页为物理第 281 页，原真封底顺延一物理页，仍保留它原有的PDF页签。
+1. 从 [v1.0.0 Release](https://github.com/ai-npee/data-structures-yan-weimin/releases/tag/v1.0.0) 下载未带信息页的原版 PDF，保存为 `old-version.pdf`；校验 SHA-256 为 `3e2011f46807d81ef2a49dcefeb4e671ac67bc549a0e06387689bdcd5d811752`。不要以 v1.0.1 作为输入，否则会把既有信息页保留两次。
+2. 安装 `project-info/requirements.txt` 的 Python 依赖。进入 `project-info`，用 `xelatex -no-shell-escape -halt-on-error book-info.tex` 编译两遍。
+3. 确认要写一个不存在的新路径，然后在原外封后的物理第 2 页插入同一页；原真实封底仍最后。
 
 ~~~powershell
-python .\insert-one-page.py --input .\old-version.pdf --sheet .\book-info.pdf --output .\new-version.pdf --input-sha 3e2011f46807d81ef2a49dcefeb4e671ac67bc549a0e06387689bdcd5d811752 --info-physical 281
+python .\insert-one-page.py --input .\old-version.pdf --sheet .\book-info.pdf --output .\new-version.pdf --input-sha 3e2011f46807d81ef2a49dcefeb4e671ac67bc549a0e06387689bdcd5d811752 --info-physical 2
 ~~~
 
-旧PDF的完整二进制前缀不被改写。新页由 LaTeX 从文本和静态向量路径生成；二维码的编码数据与其可点击链接一致。同款复编可能因新页元数据或安装字体产生不同的整卷 SHA-256，实际公开资产的散列值仍以 Release 附件为准。
+最终只有一张信息页，保持所有原页对象、原页签和跳转。不同编译元数据可能让复建 PDF 的字节不同；验证发布成品以 Release 中的 `SHA256SUMS.txt` 为准。

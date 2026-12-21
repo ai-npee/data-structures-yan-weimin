@@ -6,8 +6,9 @@
 
 ## 下载与编译
 
-- [本版 PDF（v1.0.1，282 页）](https://github.com/ai-npee/data-structures-yan-weimin/releases/tag/v1.0.1)
-- [保留的上一版（v1.0.0，281 页）](https://github.com/ai-npee/data-structures-yan-weimin/releases/tag/v1.0.0)
+- [本版 PDF（v1.0.2，282 页）](https://github.com/ai-npee/data-structures-yan-weimin/releases/tag/v1.0.2)
+- [历史版本：信息页在卷末（v1.0.1，282 页）](https://github.com/ai-npee/data-structures-yan-weimin/releases/tag/v1.0.1)
+- [历史版本：未加信息页（v1.0.0，281 页）](https://github.com/ai-npee/data-structures-yan-weimin/releases/tag/v1.0.0)
 
 Windows 安装 TeX Live（含 XeLaTeX、fontspec、xeCJK、Fandol、TikZ、hyperref、xurl）和 Python 3.11 或更新版本。正文随仓所带字体及其许可不变。信息页优先使用可用的宋体、黑体，缺少系统字体时回退到 TeX Live 的 Fandol。
 
@@ -18,11 +19,11 @@ python -m pip install -r .\project-info\requirements.txt
 
 build.ps1 先把 [main.tex](main.tex) 从可编辑 LaTeX 编译三遍，再编译 [project-info/book-info.tex](project-info/book-info.tex) 并把那一张附到本次刚编好的正文中。**普通源码构建不需要下载旧版 PDF。** 如果省略 -OutputDirectory，输出写到 dist/；要保留已下载的发行 PDF，请另用上面的 dist-local/。
 
-## v1.0.1 的新增页
+## v1.0.2 的信息页
 
-只在原书封底前加入一张「开源信息与交流」（新版物理第 281 页）；蓝色链接指向本项目，QQ群号与入群网址在矢量二维码下方，二维码和文字链接均可点击。公开发行附件以核准的上一版 PDF 逐字节为前缀，仅追加新页及必需页树／页签记录。原有页的内容、书签及原印页码不变。Windows 空目录三遍复编与上一版的 281/281 原页在 96 dpi 下像素一致；本次默认构建的正文与旧源码复编逐页一致。完整复编仍可能因 PDF 元数据或其他环境产生不同的字节；请勿用重编文件的散列校验发行附件。
+已批准的“开源信息与交流”页从卷末移至原外封之后（PDF 物理第 2 页），总页数仍为 282。原内封和其他前置页的先后不变，卷末不再重复放信息页，原真实封底仍最后。 信息页的开源链接、QQ群号及矢量二维码不改。
 
-精确凭据见 [PDF-SHA256.txt](PDF-SHA256.txt)；发行增量拼页步骤另见 [project-info/release-recipe.md](project-info/release-recipe.md)。整册 PDF、dist/ 和中间成果不进入 Git。
+正式发行 PDF 以 v1.0.0 的 281 页 PDF 为底稿，仅增量插入一页，原页内容、图、可选文字、页面尺寸、PDF 页签、书签和链接的真实目标保留。默认构建从项目 LaTeX 重新排版整书，卷前纳入同一页，不依赖旧发行 PDF；校样和正式发行文件的构建元数据可能使 SHA-256 不同。
 
 ## 内容与版式
 

@@ -76,7 +76,7 @@ def add_one(source,companion,output,expected_sha,info_physical,label="开源信�
     if r.is_encrypted or "/AcroForm" in r.root_object or "/DSS" in r.root_object:
         raise ValueError("Encrypted/form-bearing/signed books require a separate workflow.")
     n=len(r.pages); i=info_physical-1
-    if not 0<i<=n: raise ValueError("The insertion must be at a confirmed book-end physical location.")
+    if not 0<i<=n: raise ValueError("The insertion must use a confirmed physical position after the original first page.")
     oldx=page_xrefs(r); lbl=r.page_labels
     with source.open("rb") as infile, output.open("xb") as outfile:
         shutil.copyfileobj(infile,outfile,1<<20)

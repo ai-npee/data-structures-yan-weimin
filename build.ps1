@@ -39,9 +39,9 @@ try {
     $leaf=Join-Path $infoBuild 'book-info.pdf'
     $final=Join-Path $run 'merged.pdf'
     $hash=(Get-FileHash -LiteralPath $main -Algorithm SHA256).Hash.ToLowerInvariant()
-    & $python (Join-Path $info 'insert-one-page.py') --input $main --sheet $leaf --output $final --input-sha $hash --position 'before-final' |
+    & $python (Join-Path $info 'insert-one-page.py') --input $main --sheet $leaf --output $final --input-sha $hash --info-physical 2 |
         Tee-Object -FilePath (Join-Path $run 'insertion.json')
-    if($LASTEXITCODE -or !(Test-Path -LiteralPath $final -PathType Leaf)){throw '书末拼页未通过，未覆盖原输出。'}
+    if($LASTEXITCODE -or !(Test-Path -LiteralPath $final -PathType Leaf)){throw '卷前拼页未通过，未覆盖原输出。'}
     [void][IO.Directory]::CreateDirectory($dist)
     $dst=Join-Path $dist '数据结构（C语言版·第2版）.pdf'
     Copy-Item -LiteralPath $final -Destination $dst
