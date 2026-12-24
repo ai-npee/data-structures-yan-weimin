@@ -1,12 +1,14 @@
 # 《数据结构（C语言版·第2版）》LaTeX 重建
 
+> **最新修正版 [v1.0.3](https://github.com/ai-npee/data-structures-yan-weimin/releases/tag/v1.0.3)**：已更正信息页 QQ 群邀请链接及二维码，其他内容保持原样。旧 Release 保留。
+
 原书作者：严蔚敏、李冬梅、吴伟民。
 
 这是可编辑的排版重建工程，不是出版社制作的电子版。
 
 ## 下载与编译
 
-- [本版 PDF（v1.0.2，282 页）](https://github.com/ai-npee/data-structures-yan-weimin/releases/tag/v1.0.2)
+- [本版 PDF（v1.0.3，282 页）](https://github.com/ai-npee/data-structures-yan-weimin/releases/tag/v1.0.3)
 - [历史版本：信息页在卷末（v1.0.1，282 页）](https://github.com/ai-npee/data-structures-yan-weimin/releases/tag/v1.0.1)
 - [历史版本：未加信息页（v1.0.0，281 页）](https://github.com/ai-npee/data-structures-yan-weimin/releases/tag/v1.0.0)
 
